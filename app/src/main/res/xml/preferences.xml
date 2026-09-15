@@ -154,6 +154,11 @@
             android:title="@string/title_xiaomi_touchpad_scroll_speed"
             android:summary="@string/summary_xiaomi_touchpad_scroll_speed"
             android:text="@string/suffix_percent" />
+        <CheckBoxPreference
+            android:key="xiaomi_touchpad_scroll_inertia"
+            android:title="@string/title_xiaomi_touchpad_scroll_inertia"
+            android:summary="@string/summary_xiaomi_touchpad_scroll_inertia"
+            android:defaultValue="true" />
     </PreferenceCategory>
     <PreferenceCategory android:title="@string/category_on_screen_controls_settings"
         android:key="category_onscreen_controls">

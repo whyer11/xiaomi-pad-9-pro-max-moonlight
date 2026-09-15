@@ -203,6 +203,8 @@
     <string name="summary_checkbox_mouse_nav_buttons">Enabling this option may break right clicking on some buggy devices</string>
     <string name="title_xiaomi_touchpad_scroll_speed">Xiaomi touchpad scroll speed</string>
     <string name="summary_xiaomi_touchpad_scroll_speed">100% is the corrected baseline, not the original Moonlight speed. Only affects two-finger scrolling from Xiaomi Touch.</string>
+    <string name="title_xiaomi_touchpad_scroll_inertia">Xiaomi touchpad scroll inertia</string>
+    <string name="summary_xiaomi_touchpad_scroll_inertia">Keep scrolling briefly after lifting two fingers, like macOS trackpad coasting. Only affects Xiaomi Touch.</string>
     <string name="suffix_percent">%</string>
 
     <string name="category_on_screen_controls_settings">On-screen Controls Settings</string>

@@ -5,6 +5,7 @@ import com.limelight.binding.PlatformBinding;
 import com.limelight.binding.audio.AndroidAudioRenderer;
 import com.limelight.binding.input.ControllerHandler;
 import com.limelight.binding.input.ExternalPointerNormalizer;
+import com.limelight.binding.input.ScrollMomentumEngine;
 import com.limelight.binding.input.KeyboardTranslator;
 import com.limelight.binding.input.capture.InputCaptureManager;
 import com.limelight.binding.input.capture.InputCaptureProvider;
@@ -60,6 +61,8 @@ import android.net.wifi.WifiManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
 import android.os.IBinder;
 import android.util.Rational;
 import android.view.Display;
@@ -116,6 +119,9 @@ public class Game extends Activity implements SurfaceHolder.Callback,
 
     private PreferenceConfiguration prefConfig;
     private ExternalPointerNormalizer externalPointerNormalizer;
+    private ScrollMomentumEngine scrollMomentumEngine;
+    private Handler scrollMomentumHandler;
+    private long lastXiaomiScrollUptimeMs;
     private SharedPreferences tombstonePrefs;
 
     private NvConnection conn;
@@ -221,6 +227,8 @@ public class Game extends Activity implements SurfaceHolder.Callback,
         prefConfig = PreferenceConfiguration.readPreferences(this);
         externalPointerNormalizer =
                 new ExternalPointerNormalizer(prefConfig.xiaomiTouchpadScrollPercent);
+        scrollMomentumEngine = new ScrollMomentumEngine();
+        scrollMomentumHandler = new Handler(Looper.getMainLooper());
         tombstonePrefs = Game.this.getSharedPreferences("DecoderTombstone", 0);
 
         // Enter landscape unless we're on a square screen
@@ -1044,6 +1052,8 @@ public class Game extends Activity implements SurfaceHolder.Callback,
     protected void onDestroy() {
         super.onDestroy();
 
+        cancelScrollMomentum();
+
         if (controllerHandler != null) {
             controllerHandler.destroy();
         }
@@ -1180,7 +1190,66 @@ public class Game extends Activity implements SurfaceHolder.Callback,
         grabbedInput = grab;
     }
 
+    private void cancelScrollMomentum() {
+        if (scrollMomentumHandler != null) {
+            scrollMomentumHandler.removeCallbacksAndMessages(null);
+        }
+        if (scrollMomentumEngine != null) {
+            scrollMomentumEngine.cancel();
+        }
+    }
+
+    private void noteXiaomiScrollAndScheduleCoast() {
+        if (scrollMomentumEngine == null || scrollMomentumHandler == null
+                || !prefConfig.xiaomiTouchpadScrollInertia) {
+            return;
+        }
+        lastXiaomiScrollUptimeMs = SystemClock.uptimeMillis();
+        scrollMomentumHandler.removeCallbacks(scrollMomentumIdleCheck);
+        scrollMomentumHandler.removeCallbacks(scrollMomentumTick);
+        scrollMomentumHandler.postDelayed(scrollMomentumIdleCheck,
+                ScrollMomentumEngine.DEFAULT_IDLE_TIMEOUT_MS);
+    }
+
+    private final Runnable scrollMomentumIdleCheck = new Runnable() {
+        @Override
+        public void run() {
+            if (scrollMomentumEngine == null || conn == null
+                    || !prefConfig.xiaomiTouchpadScrollInertia) {
+                return;
+            }
+            if (!scrollMomentumEngine.beginCoastIfReady(SystemClock.uptimeMillis())) {
+                return;
+            }
+            scrollMomentumHandler.removeCallbacks(scrollMomentumTick);
+            scrollMomentumHandler.post(scrollMomentumTick);
+        }
+    };
+
+    private final Runnable scrollMomentumTick = new Runnable() {
+        @Override
+        public void run() {
+            if (scrollMomentumEngine == null || conn == null
+                    || !scrollMomentumEngine.isCoasting()) {
+                return;
+            }
+            long now = SystemClock.uptimeMillis();
+            int[] delta = scrollMomentumEngine.tick(now, 16);
+            if (delta == null) {
+                return;
+            }
+            if (delta[0] != 0) {
+                conn.sendMouseHighResScroll((short) delta[0]);
+            }
+            if (delta[1] != 0) {
+                conn.sendMouseHighResHScroll((short) delta[1]);
+            }
+            scrollMomentumHandler.postDelayed(this, 16);
+        }
+    };
+
     private void resetExternalPointerState() {
+        cancelScrollMomentum();
         if (externalPointerNormalizer == null || !externalPointerNormalizer.reset()) {
             return;
         }
@@ -1935,10 +2004,17 @@ public class Game extends Activity implements SurfaceHolder.Callback,
                 if (event.getActionMasked() == MotionEvent.ACTION_SCROLL) {
                     if (externalPointerNormalizer.isXiaomiCapturedTouchpad(
                             deviceName, capturedRelative)) {
-                        conn.sendMouseHighResScroll(externalPointerNormalizer
-                                .normalizeVerticalScroll(event.getAxisValue(MotionEvent.AXIS_VSCROLL)));
-                        conn.sendMouseHighResHScroll(externalPointerNormalizer
-                                .normalizeHorizontalScroll(event.getAxisValue(MotionEvent.AXIS_HSCROLL)));
+                        short normV = externalPointerNormalizer
+                                .normalizeVerticalScroll(event.getAxisValue(MotionEvent.AXIS_VSCROLL));
+                        short normH = externalPointerNormalizer
+                                .normalizeHorizontalScroll(event.getAxisValue(MotionEvent.AXIS_HSCROLL));
+                        conn.sendMouseHighResScroll(normV);
+                        conn.sendMouseHighResHScroll(normH);
+                        if (prefConfig.xiaomiTouchpadScrollInertia && scrollMomentumEngine != null) {
+                            scrollMomentumEngine.observeScroll(normV, normH,
+                                    SystemClock.uptimeMillis(), 16);
+                            noteXiaomiScrollAndScheduleCoast();
+                        }
                     }
                     else {
                         // Preserve the original behavior for ordinary mice and other devices.
