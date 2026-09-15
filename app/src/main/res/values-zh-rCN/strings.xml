@@ -57,6 +57,7 @@
     <string name="conn_starting">启动中</string>
     <string name="conn_error_title"> 连接错误 </string>
     <string name="conn_error_msg"> 启动失败 </string>
+    <string name="conn_network_changed">网络已切换，请返回电脑列表后重新连接。</string>
     <string name="conn_terminated_title"> 连接终结 </string>
     <string name="conn_terminated_msg">连接已被终结.</string>
     <!-- General strings -->

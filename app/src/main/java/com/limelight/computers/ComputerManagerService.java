@@ -746,6 +746,9 @@ public class ComputerManagerService extends Service {
                     LimeLog.info("Resetting PC state for new available network");
                     synchronized (pollingTuples) {
                         for (PollingTuple tuple : pollingTuples) {
+                            // Drop the address chosen on the previous network so the
+                            // next poll/start uses a freshly validated path.
+                            tuple.computer.activeAddress = null;
                             tuple.computer.state = ComputerDetails.State.UNKNOWN;
                             if (listener != null) {
                                 listener.notifyComputerUpdated(tuple.computer);

@@ -57,6 +57,8 @@ import android.graphics.Rect;
 import android.hardware.input.InputManager;
 import android.media.AudioManager;
 import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
 import android.net.wifi.WifiManager;
 import android.os.Build;
 import android.os.Bundle;
@@ -122,6 +124,9 @@ public class Game extends Activity implements SurfaceHolder.Callback,
     private ScrollMomentumEngine scrollMomentumEngine;
     private Handler scrollMomentumHandler;
     private long lastXiaomiScrollUptimeMs;
+    private ConnectivityManager.NetworkCallback defaultNetworkCallback;
+    private long lastDefaultNetworkHandle;
+    private boolean networkSwitchHandled;
     private SharedPreferences tombstonePrefs;
 
     private NvConnection conn;
@@ -500,6 +505,7 @@ public class Game extends Activity implements SurfaceHolder.Callback,
                 PlatformBinding.getCryptoProvider(this), serverCert);
         controllerHandler = new ControllerHandler(this, conn, this, prefConfig);
         keyboardTranslator = new KeyboardTranslator();
+        registerDefaultNetworkWatcher();
 
         InputManager inputManager = (InputManager) getSystemService(Context.INPUT_SERVICE);
         inputManager.registerInputDeviceListener(keyboardTranslator, null);
@@ -1053,6 +1059,7 @@ public class Game extends Activity implements SurfaceHolder.Callback,
         super.onDestroy();
 
         cancelScrollMomentum();
+        unregisterDefaultNetworkWatcher();
 
         if (controllerHandler != null) {
             controllerHandler.destroy();
@@ -1188,6 +1195,92 @@ public class Game extends Activity implements SurfaceHolder.Callback,
         setMetaKeyCaptureState(grab);
 
         grabbedInput = grab;
+    }
+
+    private void registerDefaultNetworkWatcher() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) {
+            return;
+        }
+        ConnectivityManager connMgr = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+        if (connMgr == null) {
+            return;
+        }
+        Network active = connMgr.getActiveNetwork();
+        lastDefaultNetworkHandle = active != null ? active.getNetworkHandle() : 0L;
+        defaultNetworkCallback = new ConnectivityManager.NetworkCallback() {
+            @Override
+            public void onAvailable(Network network) {
+                long handle = network.getNetworkHandle();
+                if (networkSwitchHandled || isFinishing()) {
+                    return;
+                }
+                if (lastDefaultNetworkHandle == 0L) {
+                    lastDefaultNetworkHandle = handle;
+                    return;
+                }
+                if (handle == lastDefaultNetworkHandle) {
+                    return;
+                }
+                lastDefaultNetworkHandle = handle;
+                handleDefaultNetworkSwitch();
+            }
+
+            @Override
+            public void onLost(Network network) {
+                // Wait for the next onAvailable; do not tear down on a brief Wi-Fi blip.
+            }
+        };
+        try {
+            connMgr.registerDefaultNetworkCallback(defaultNetworkCallback);
+        } catch (RuntimeException e) {
+            e.printStackTrace();
+            defaultNetworkCallback = null;
+        }
+    }
+
+    private void unregisterDefaultNetworkWatcher() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N || defaultNetworkCallback == null) {
+            return;
+        }
+        ConnectivityManager connMgr = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+        if (connMgr != null) {
+            try {
+                connMgr.unregisterNetworkCallback(defaultNetworkCallback);
+            } catch (RuntimeException e) {
+                e.printStackTrace();
+            }
+        }
+        defaultNetworkCallback = null;
+    }
+
+    private void handleDefaultNetworkSwitch() {
+        networkSwitchHandled = true;
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                if (isFinishing()) {
+                    return;
+                }
+                LimeLog.info("Default network changed; aborting in-progress Moonlight session");
+                if (conn != null) {
+                    new Thread(new Runnable() {
+                        @Override
+                        public void run() {
+                            conn.stop();
+                        }
+                    }).start();
+                }
+                Toast.makeText(Game.this,
+                        getResources().getString(R.string.conn_network_changed),
+                        Toast.LENGTH_LONG).show();
+                if (spinner != null) {
+                    spinner.dismiss();
+                    spinner = null;
+                }
+                displayedFailureDialog = true;
+                finish();
+            }
+        });
     }
 
     private void cancelScrollMomentum() {

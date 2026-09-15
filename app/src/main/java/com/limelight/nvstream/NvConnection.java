@@ -403,8 +403,13 @@ public class NvConnection {
                     return;
                 } catch (XmlPullParserException | IOException e) {
                     e.printStackTrace();
-                    context.connListener.displayMessage(e.getMessage());
-                    context.connListener.stageFailed(appName, MoonBridge.ML_PORT_FLAG_TCP_47984 | MoonBridge.ML_PORT_FLAG_TCP_47989, 0);
+                    // Do not claim a firewall/port problem: any HTTP failure (including
+                    // network switches) lands here. Surface the real exception instead.
+                    String detail = e.getMessage() != null && !e.getMessage().isEmpty()
+                            ? e.getMessage()
+                            : e.getClass().getSimpleName();
+                    context.connListener.displayMessage(detail);
+                    context.connListener.stageFailed(appName, 0, 0);
                     return;
                 }
 
