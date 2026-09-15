@@ -89,7 +89,8 @@
     <string name="conn_starting">Starting</string>
     <string name="conn_error_title">Connection Error</string>
     <string name="conn_error_msg">Failed to start</string>
-    <string name="conn_network_changed">Network changed. Reconnect from the computer list.</string>
+    <string name="conn_network_changed">Network changed. Reconnecting…</string>
+    <string name="conn_network_reconnect_failed">Reconnect failed. Return to the computer list and try again.</string>
     <string name="conn_terminated_title">Connection Terminated</string>
     <string name="conn_terminated_msg">The connection was terminated.</string>
     <string name="error_code_prefix">Error code:</string>

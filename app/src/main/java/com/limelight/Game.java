@@ -1261,26 +1261,112 @@ public class Game extends Activity implements SurfaceHolder.Callback,
                 if (isFinishing()) {
                     return;
                 }
-                LimeLog.info("Default network changed; aborting in-progress Moonlight session");
+                LimeLog.info("Default network changed; stopping session and attempting reconnect");
+                showNetworkReconnectStatus();
                 if (conn != null) {
                     new Thread(new Runnable() {
                         @Override
                         public void run() {
                             conn.stop();
+                            waitForValidatedNetworkAndRelaunch();
                         }
                     }).start();
                 }
-                Toast.makeText(Game.this,
-                        getResources().getString(R.string.conn_network_changed),
-                        Toast.LENGTH_LONG).show();
-                if (spinner != null) {
-                    spinner.dismiss();
-                    spinner = null;
+                else {
+                    waitForValidatedNetworkAndRelaunch();
                 }
-                displayedFailureDialog = true;
-                finish();
             }
         });
+    }
+
+    private void showNetworkReconnectStatus() {
+        String message = getResources().getString(R.string.conn_network_changed);
+        if (spinner != null) {
+            spinner.setMessage(message);
+        }
+        if (notificationOverlayView != null) {
+            notificationOverlayView.setText(message);
+            requestedNotificationOverlayVisibility = View.VISIBLE;
+            notificationOverlayView.setVisibility(View.VISIBLE);
+        }
+        if (spinner == null && notificationOverlayView == null) {
+            Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void waitForValidatedNetworkAndRelaunch() {
+        ConnectivityManager connMgr =
+                (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+        boolean validated = false;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && connMgr != null) {
+            final long deadline = SystemClock.elapsedRealtime() + 10000;
+            while (SystemClock.elapsedRealtime() < deadline) {
+                if (isFinishing()) {
+                    return;
+                }
+                Network network = connMgr.getActiveNetwork();
+                if (network != null) {
+                    NetworkCapabilities caps = connMgr.getNetworkCapabilities(network);
+                    if (caps != null && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)) {
+                        validated = true;
+                        break;
+                    }
+                }
+                try {
+                    Thread.sleep(200);
+                } catch (InterruptedException e) {
+                    return;
+                }
+            }
+        }
+        else {
+            // Pre-M: no NET_CAPABILITY_VALIDATED; brief pause then reconnect.
+            try {
+                Thread.sleep(1500);
+            } catch (InterruptedException e) {
+                return;
+            }
+            validated = true;
+        }
+
+        final boolean ok = validated;
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                if (isFinishing()) {
+                    return;
+                }
+                if (!ok) {
+                    LimeLog.warning("Network did not become validated in time; giving up reconnect");
+                    Toast.makeText(Game.this,
+                            getResources().getString(R.string.conn_network_reconnect_failed),
+                            Toast.LENGTH_LONG).show();
+                    displayedFailureDialog = true;
+                    finish();
+                    return;
+                }
+                LimeLog.info("Network validated; relaunching Game to reconnect");
+                relaunchGameForReconnect();
+            }
+        });
+    }
+
+    private void relaunchGameForReconnect() {
+        Intent restart = new Intent(getIntent());
+        restart.setClass(this, Game.class);
+        restart.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+        // Drop any singleTop reuse so we always get a fresh Game + NvConnection.
+        restart.setAction(Intent.ACTION_MAIN);
+        finish();
+        try {
+            startActivity(restart);
+        } catch (RuntimeException e) {
+            e.printStackTrace();
+            Toast.makeText(this,
+                    getResources().getString(R.string.conn_network_reconnect_failed),
+                    Toast.LENGTH_LONG).show();
+        }
+        overridePendingTransition(0, 0);
     }
 
     private void cancelScrollMomentum() {
