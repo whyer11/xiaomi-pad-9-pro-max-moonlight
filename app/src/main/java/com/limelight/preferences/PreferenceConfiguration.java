@@ -74,6 +74,14 @@ public class PreferenceConfiguration {
             "xiaomi_touchpad_scroll_inertia";
     private static final String XIAOMI_TOUCHPAD_POINTER_PERCENT_PREF_STRING =
             "xiaomi_touchpad_pointer_percent";
+    private static final String XIAOMI_TOUCHPAD_SWIPE_NAV_PREF_STRING =
+            "xiaomi_touchpad_swipe_nav";
+    private static final String XIAOMI_TOUCHPAD_SWIPE_SPEED_PERCENT_PREF_STRING =
+            "xiaomi_touchpad_swipe_speed_percent";
+    private static final String XIAOMI_TOUCHPAD_SWIPE_WINDOW_PREF_STRING =
+            "xiaomi_touchpad_swipe_window_ms";
+    private static final String XIAOMI_TOUCHPAD_SWIPE_COOLDOWN_PREF_STRING =
+            "xiaomi_touchpad_swipe_cooldown_ms";
 
     static final String DEFAULT_RESOLUTION = "1280x720";
     static final String DEFAULT_FPS = "60";
@@ -117,6 +125,10 @@ public class PreferenceConfiguration {
     private static final int DEFAULT_XIAOMI_TOUCHPAD_SCROLL_PERCENT = 100;
     private static final boolean DEFAULT_XIAOMI_TOUCHPAD_SCROLL_INERTIA = true;
     private static final int DEFAULT_XIAOMI_TOUCHPAD_POINTER_PERCENT = 150;
+    private static final boolean DEFAULT_XIAOMI_TOUCHPAD_SWIPE_NAV = true;
+    private static final int DEFAULT_XIAOMI_TOUCHPAD_SWIPE_SPEED_PERCENT = 100;
+    private static final int DEFAULT_XIAOMI_TOUCHPAD_SWIPE_WINDOW_MS = 200;
+    private static final int DEFAULT_XIAOMI_TOUCHPAD_SWIPE_COOLDOWN_MS = 400;
 
     public static final int FRAME_PACING_MIN_LATENCY = 0;
     public static final int FRAME_PACING_BALANCED = 1;
@@ -167,6 +179,10 @@ public class PreferenceConfiguration {
     public int xiaomiTouchpadScrollPercent;
     public boolean xiaomiTouchpadScrollInertia;
     public int xiaomiTouchpadPointerPercent;
+    public boolean xiaomiTouchpadSwipeNav;
+    public int xiaomiTouchpadSwipeSpeedPercent;
+    public int xiaomiTouchpadSwipeWindowMs;
+    public int xiaomiTouchpadSwipeCooldownMs;
 
     public static boolean isNativeResolution(int width, int height) {
         // It's not a native resolution if it matches an existing resolution option
@@ -622,6 +638,18 @@ public class PreferenceConfiguration {
         config.xiaomiTouchpadPointerPercent = Math.max(25, Math.min(300,
                 prefs.getInt(XIAOMI_TOUCHPAD_POINTER_PERCENT_PREF_STRING,
                         DEFAULT_XIAOMI_TOUCHPAD_POINTER_PERCENT)));
+        config.xiaomiTouchpadSwipeNav = prefs.getBoolean(
+                XIAOMI_TOUCHPAD_SWIPE_NAV_PREF_STRING,
+                DEFAULT_XIAOMI_TOUCHPAD_SWIPE_NAV);
+        config.xiaomiTouchpadSwipeSpeedPercent = Math.max(25, Math.min(300,
+                prefs.getInt(XIAOMI_TOUCHPAD_SWIPE_SPEED_PERCENT_PREF_STRING,
+                        DEFAULT_XIAOMI_TOUCHPAD_SWIPE_SPEED_PERCENT)));
+        config.xiaomiTouchpadSwipeWindowMs = Math.max(50, Math.min(500,
+                prefs.getInt(XIAOMI_TOUCHPAD_SWIPE_WINDOW_PREF_STRING,
+                        DEFAULT_XIAOMI_TOUCHPAD_SWIPE_WINDOW_MS)));
+        config.xiaomiTouchpadSwipeCooldownMs = Math.max(0, Math.min(1000,
+                prefs.getInt(XIAOMI_TOUCHPAD_SWIPE_COOLDOWN_PREF_STRING,
+                        DEFAULT_XIAOMI_TOUCHPAD_SWIPE_COOLDOWN_MS)));
 
         return config;
     }

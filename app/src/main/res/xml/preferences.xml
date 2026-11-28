@@ -169,6 +169,41 @@
             android:title="@string/title_xiaomi_touchpad_pointer_speed"
             android:summary="@string/summary_xiaomi_touchpad_pointer_speed"
             android:text="@string/suffix_percent" />
+        <CheckBoxPreference
+            android:key="xiaomi_touchpad_swipe_nav"
+            android:title="@string/title_xiaomi_touchpad_swipe_nav"
+            android:summary="@string/summary_xiaomi_touchpad_swipe_nav"
+            android:defaultValue="true" />
+        <com.limelight.preferences.SeekBarPreference
+            android:key="xiaomi_touchpad_swipe_speed_percent"
+            android:defaultValue="100"
+            seekbar:min="25"
+            android:max="300"
+            seekbar:step="5"
+            seekbar:keyStep="5"
+            android:title="@string/title_xiaomi_touchpad_swipe_speed"
+            android:summary="@string/summary_xiaomi_touchpad_swipe_speed"
+            android:text="@string/suffix_percent" />
+        <com.limelight.preferences.SeekBarPreference
+            android:key="xiaomi_touchpad_swipe_window_ms"
+            android:defaultValue="200"
+            seekbar:min="50"
+            android:max="500"
+            seekbar:step="10"
+            seekbar:keyStep="10"
+            android:title="@string/title_xiaomi_touchpad_swipe_window"
+            android:summary="@string/summary_xiaomi_touchpad_swipe_window"
+            android:text="@string/suffix_ms" />
+        <com.limelight.preferences.SeekBarPreference
+            android:key="xiaomi_touchpad_swipe_cooldown_ms"
+            android:defaultValue="400"
+            seekbar:min="0"
+            android:max="1000"
+            seekbar:step="25"
+            seekbar:keyStep="25"
+            android:title="@string/title_xiaomi_touchpad_swipe_cooldown"
+            android:summary="@string/summary_xiaomi_touchpad_swipe_cooldown"
+            android:text="@string/suffix_ms" />
         <Preference
             android:key="workbuddy_bridge"
             android:title="@string/bridge_title"

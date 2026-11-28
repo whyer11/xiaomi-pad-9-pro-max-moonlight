@@ -5,6 +5,7 @@ import com.limelight.binding.PlatformBinding;
 import com.limelight.binding.audio.AndroidAudioRenderer;
 import com.limelight.binding.input.ControllerHandler;
 import com.limelight.binding.input.ExternalPointerNormalizer;
+import com.limelight.binding.input.HorizontalSwipeDetector;
 import com.limelight.binding.input.ScrollMomentumEngine;
 import com.limelight.binding.input.KeyboardTranslator;
 import com.limelight.binding.input.capture.InputCaptureManager;
@@ -121,6 +122,11 @@ public class Game extends Activity implements SurfaceHolder.Callback,
 
     private PreferenceConfiguration prefConfig;
     private ExternalPointerNormalizer externalPointerNormalizer;
+    private HorizontalSwipeDetector horizontalSwipeDetector;
+
+    // Baseline flick speed (normalized horizontal scroll units per second)
+    // for the 100% swipe trigger speed setting.
+    private static final double SWIPE_BASE_VELOCITY_PER_SEC = 25.0;
     private ScrollMomentumEngine scrollMomentumEngine;
     private Handler scrollMomentumHandler;
     private long lastXiaomiScrollUptimeMs;
@@ -233,6 +239,10 @@ public class Game extends Activity implements SurfaceHolder.Callback,
         externalPointerNormalizer =
                 new ExternalPointerNormalizer(prefConfig.xiaomiTouchpadScrollPercent,
                         prefConfig.xiaomiTouchpadPointerPercent);
+        horizontalSwipeDetector = new HorizontalSwipeDetector(
+                SWIPE_BASE_VELOCITY_PER_SEC * prefConfig.xiaomiTouchpadSwipeSpeedPercent / 100.0,
+                prefConfig.xiaomiTouchpadSwipeWindowMs,
+                prefConfig.xiaomiTouchpadSwipeCooldownMs);
         scrollMomentumEngine = new ScrollMomentumEngine();
         scrollMomentumHandler = new Handler(Looper.getMainLooper());
         tombstonePrefs = Game.this.getSharedPreferences("DecoderTombstone", 0);
@@ -2199,10 +2209,28 @@ public class Game extends Activity implements SurfaceHolder.Callback,
                         short normH = externalPointerNormalizer
                                 .normalizeHorizontalScroll(event.getAxisValue(MotionEvent.AXIS_HSCROLL));
                         conn.sendMouseHighResScroll(normV);
-                        conn.sendMouseHighResHScroll(normH);
+                        long scrollNow = SystemClock.uptimeMillis();
+                        short forwardH = normH;
+                        if (prefConfig.xiaomiTouchpadSwipeNav) {
+                            HorizontalSwipeDetector.Result swipe =
+                                    horizontalSwipeDetector.observe(normH, scrollNow);
+                            forwardH = swipe.scrollDelta;
+                            if (swipe.action == HorizontalSwipeDetector.Action.BACK) {
+                                cancelScrollMomentum();
+                                conn.sendMouseButtonDown(MouseButtonPacket.BUTTON_X1);
+                                conn.sendMouseButtonUp(MouseButtonPacket.BUTTON_X1);
+                            } else if (swipe.action == HorizontalSwipeDetector.Action.FORWARD) {
+                                cancelScrollMomentum();
+                                conn.sendMouseButtonDown(MouseButtonPacket.BUTTON_X2);
+                                conn.sendMouseButtonUp(MouseButtonPacket.BUTTON_X2);
+                            }
+                        }
+                        if (forwardH != 0) {
+                            conn.sendMouseHighResHScroll(forwardH);
+                        }
                         if (prefConfig.xiaomiTouchpadScrollInertia && scrollMomentumEngine != null) {
-                            scrollMomentumEngine.observeScroll(normV, normH,
-                                    SystemClock.uptimeMillis(), 16);
+                            scrollMomentumEngine.observeScroll(normV, forwardH,
+                                    scrollNow, 16);
                             noteXiaomiScrollAndScheduleCoast();
                         }
                     }

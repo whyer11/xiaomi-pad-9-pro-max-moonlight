@@ -132,6 +132,15 @@
     <string name="summary_xiaomi_touchpad_scroll_inertia">双指抬起后短暂续滑，类似 macOS 触控板惯性。仅影响 Xiaomi Touch。</string>
     <string name="title_xiaomi_touchpad_pointer_speed">小米触控板指针速度</string>
     <string name="summary_xiaomi_touchpad_pointer_speed">缩放串流时 Xiaomi Touch 触控板的指针位移；100% 为原速直通，觉得指针慢就调高。仅影响 Xiaomi Touch。</string>
+    <string name="title_xiaomi_touchpad_swipe_nav">双指横划前进后退</string>
+    <string name="summary_xiaomi_touchpad_swipe_nav">双指快速横划触发鼠标前进/后退；慢速横划仍然是横向滚动。</string>
+    <string name="title_xiaomi_touchpad_swipe_speed">横划触发速度</string>
+    <string name="summary_xiaomi_touchpad_swipe_speed">判定为划动的速度阈值；百分比越低越容易触发，慢划仍是滚动。</string>
+    <string name="title_xiaomi_touchpad_swipe_window">横划判定窗口</string>
+    <string name="summary_xiaomi_touchpad_swipe_window">手势开始后在该时间内超速即判定为前进/后退，否则判定为横向滚动。</string>
+    <string name="title_xiaomi_touchpad_swipe_cooldown">横划冷却时间</string>
+    <string name="summary_xiaomi_touchpad_swipe_cooldown">触发前进/后退后吞并横划输入的时长，防止惯性尾巴重复触发。</string>
+    <string name="suffix_ms"> ms</string>
     <string name="suffix_percent">%</string>
     <string name="title_checkbox_multi_controller"> 自动检测手柄 </string>
     <string name="summary_checkbox_multi_controller"> 禁用此项所有手柄将视为一个手柄 </string>

@@ -209,6 +209,15 @@
     <string name="summary_xiaomi_touchpad_scroll_inertia">Keep scrolling briefly after lifting two fingers, like macOS trackpad coasting. Only affects Xiaomi Touch.</string>
     <string name="title_xiaomi_touchpad_pointer_speed">Xiaomi touchpad pointer speed</string>
     <string name="summary_xiaomi_touchpad_pointer_speed">Scales pointer movement from Xiaomi Touch during streaming. 100% is raw pass-through; raise it if the cursor feels slow.</string>
+    <string name="title_xiaomi_touchpad_swipe_nav">Two-finger swipe back/forward</string>
+    <string name="summary_xiaomi_touchpad_swipe_nav">Fast two-finger horizontal swipes click the mouse back/forward buttons; slow drags still scroll horizontally.</string>
+    <string name="title_xiaomi_touchpad_swipe_speed">Swipe trigger speed</string>
+    <string name="summary_xiaomi_touchpad_swipe_speed">Flick speed threshold for navigation. Lower is easier to trigger; slow drags stay scroll.</string>
+    <string name="title_xiaomi_touchpad_swipe_window">Swipe decision window</string>
+    <string name="summary_xiaomi_touchpad_swipe_window">How long after a gesture starts the speed must exceed the threshold to count as navigation.</string>
+    <string name="title_xiaomi_touchpad_swipe_cooldown">Swipe cooldown</string>
+    <string name="summary_xiaomi_touchpad_swipe_cooldown">Horizontal motion is ignored after a navigation click to absorb the momentum tail.</string>
+    <string name="suffix_ms"> ms</string>
     <string name="suffix_percent">%</string>
 
     <string name="category_on_screen_controls_settings">On-screen Controls Settings</string>
