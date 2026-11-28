@@ -130,6 +130,8 @@
     <string name="summary_xiaomi_touchpad_scroll_speed">100% 是修正后的基准值，不是原版速度；只影响 Xiaomi Touch 双指滚动。</string>
     <string name="title_xiaomi_touchpad_scroll_inertia">小米触控板滚动惯性</string>
     <string name="summary_xiaomi_touchpad_scroll_inertia">双指抬起后短暂续滑，类似 macOS 触控板惯性。仅影响 Xiaomi Touch。</string>
+    <string name="title_xiaomi_touchpad_pointer_speed">小米触控板指针速度</string>
+    <string name="summary_xiaomi_touchpad_pointer_speed">缩放串流时 Xiaomi Touch 触控板的指针位移；100% 为原速直通，觉得指针慢就调高。仅影响 Xiaomi Touch。</string>
     <string name="suffix_percent">%</string>
     <string name="title_checkbox_multi_controller"> 自动检测手柄 </string>
     <string name="summary_checkbox_multi_controller"> 禁用此项所有手柄将视为一个手柄 </string>

@@ -293,4 +293,6 @@
     <string name="gesture_moonlight_help">落下容错允许三根手指在短时间内依次落下；一指或两指发生移动仍会立即结束续拖。续拖大于 0 ms 时请配合 Moonlight WorkBuddy 使用。</string>
     <string name="bridge_rules_title">桥接规则</string>
     <string name="bridge_settings_summary">Alt+Tab 桥接、三指拖动与状态页</string>
+    <string name="title_xiaomi_touchpad_pointer_speed">小米触控板指针速度</string>
+    <string name="summary_xiaomi_touchpad_pointer_speed">缩放串流时 Xiaomi Touch 触控板的指针位移；100% 为原速直通，觉得指针慢就调高。仅影响 Xiaomi Touch。</string>
 </resources>

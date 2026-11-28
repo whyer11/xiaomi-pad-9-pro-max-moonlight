@@ -97,4 +97,18 @@ public final class ExternalPointerNormalizerTest {
         assertFalse(normalizer.reset());
         assertEquals(0, normalizer.normalizeVerticalScroll(1));
     }
+
+    @Test
+    public void scalesPointerDeltasWithConfigurableGain() {
+        ExternalPointerNormalizer boosted = new ExternalPointerNormalizer(25, 150);
+
+        assertEquals(1, boosted.normalizePointerDeltaX(1));
+        assertEquals(2, boosted.normalizePointerDeltaX(1));
+        assertEquals(-1, boosted.normalizePointerDeltaY(-1));
+        assertEquals(-2, boosted.normalizePointerDeltaY(-1));
+        assertEquals(0, boosted.normalizeVerticalScroll(1));
+
+        ExternalPointerNormalizer passthrough = new ExternalPointerNormalizer(100);
+        assertEquals(2, passthrough.normalizePointerDeltaX(2));
+    }
 }

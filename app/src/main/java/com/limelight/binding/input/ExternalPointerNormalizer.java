@@ -8,14 +8,26 @@ public final class ExternalPointerNormalizer {
     private static final int MAX_SCROLL_PERCENT = 300;
 
     private final double scrollGain;
+    private final double pointerGain;
     private final AxisAccumulator verticalScroll = new AxisAccumulator();
     private final AxisAccumulator horizontalScroll = new AxisAccumulator();
+    private final AxisAccumulator pointerX = new AxisAccumulator();
+    private final AxisAccumulator pointerY = new AxisAccumulator();
     private boolean workBuddyPrimaryDown;
 
     public ExternalPointerNormalizer(int scrollPercent) {
+        this(scrollPercent, 100);
+    }
+
+    public ExternalPointerNormalizer(int scrollPercent, int pointerPercent) {
+        scrollGain = boundedGain(scrollPercent);
+        pointerGain = boundedGain(pointerPercent);
+    }
+
+    private static double boundedGain(int percent) {
         int boundedPercent = Math.max(MIN_SCROLL_PERCENT,
-                Math.min(MAX_SCROLL_PERCENT, scrollPercent));
-        scrollGain = boundedPercent / 100.0;
+                Math.min(MAX_SCROLL_PERCENT, percent));
+        return boundedPercent / 100.0;
     }
 
     public boolean isXiaomiCapturedTouchpad(String deviceName,
@@ -45,11 +57,21 @@ public final class ExternalPointerNormalizer {
         return horizontalScroll.scale(rawAxis, scrollGain);
     }
 
+    public short normalizePointerDeltaX(float rawAxis) {
+        return pointerX.scale(rawAxis, pointerGain);
+    }
+
+    public short normalizePointerDeltaY(float rawAxis) {
+        return pointerY.scale(rawAxis, pointerGain);
+    }
+
     public boolean reset() {
         boolean primaryWasDown = workBuddyPrimaryDown;
         workBuddyPrimaryDown = false;
         verticalScroll.reset();
         horizontalScroll.reset();
+        pointerX.reset();
+        pointerY.reset();
         return primaryWasDown;
     }
 

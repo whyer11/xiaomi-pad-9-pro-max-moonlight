@@ -231,7 +231,8 @@ public class Game extends Activity implements SurfaceHolder.Callback,
         // Read the stream preferences
         prefConfig = PreferenceConfiguration.readPreferences(this);
         externalPointerNormalizer =
-                new ExternalPointerNormalizer(prefConfig.xiaomiTouchpadScrollPercent);
+                new ExternalPointerNormalizer(prefConfig.xiaomiTouchpadScrollPercent,
+                        prefConfig.xiaomiTouchpadPointerPercent);
         scrollMomentumEngine = new ScrollMomentumEngine();
         scrollMomentumHandler = new Handler(Looper.getMainLooper());
         tombstonePrefs = Game.this.getSharedPreferences("DecoderTombstone", 0);
@@ -2131,8 +2132,18 @@ public class Game extends Activity implements SurfaceHolder.Callback,
                 // significantly different than before.
                 if (inputCaptureProvider.eventHasRelativeMouseAxes(event)) {
                     // Send the deltas straight from the motion event
-                    short deltaX = (short)inputCaptureProvider.getRelativeAxisX(event);
-                    short deltaY = (short)inputCaptureProvider.getRelativeAxisY(event);
+                    short deltaX;
+                    short deltaY;
+                    if (externalPointerNormalizer.isXiaomiCapturedTouchpad(
+                            deviceName, capturedRelative)) {
+                        deltaX = externalPointerNormalizer.normalizePointerDeltaX(
+                                inputCaptureProvider.getRelativeAxisX(event));
+                        deltaY = externalPointerNormalizer.normalizePointerDeltaY(
+                                inputCaptureProvider.getRelativeAxisY(event));
+                    } else {
+                        deltaX = (short)inputCaptureProvider.getRelativeAxisX(event);
+                        deltaY = (short)inputCaptureProvider.getRelativeAxisY(event);
+                    }
 
                     if (deltaX != 0 || deltaY != 0) {
                         if (prefConfig.absoluteMouseMode) {

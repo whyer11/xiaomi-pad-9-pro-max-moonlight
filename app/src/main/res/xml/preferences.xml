@@ -159,6 +159,16 @@
             android:title="@string/title_xiaomi_touchpad_scroll_inertia"
             android:summary="@string/summary_xiaomi_touchpad_scroll_inertia"
             android:defaultValue="true" />
+        <com.limelight.preferences.SeekBarPreference
+            android:key="xiaomi_touchpad_pointer_percent"
+            android:defaultValue="150"
+            seekbar:min="25"
+            android:max="300"
+            seekbar:step="5"
+            seekbar:keyStep="5"
+            android:title="@string/title_xiaomi_touchpad_pointer_speed"
+            android:summary="@string/summary_xiaomi_touchpad_pointer_speed"
+            android:text="@string/suffix_percent" />
         <Preference
             android:key="workbuddy_bridge"
             android:title="@string/bridge_title"
