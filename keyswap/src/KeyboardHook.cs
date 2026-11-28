@@ -24,7 +24,6 @@ namespace KeySwap
         public bool KeepAltTab { get { return preserve; } set { preserve = value; } }
         public bool BridgeEnabled { get { return bridge; } set { bridge = value; } }
         public bool SwapEnabled { get; set; }
-        public bool InputSwapped { get; set; }
         public event Action<string> Error;
         public event Action<Native.KBDLLHOOKSTRUCT, bool> KeyObserved;
         public KeyboardHook() { SwapEnabled = true; }
@@ -50,7 +49,7 @@ namespace KeySwap
                             hook = Native.SetWindowsHookEx(Native.WH_KEYBOARD_LL, callback,
                                 Native.GetModuleHandle(module.ModuleName), 0);
                         state = new KeyboardState((GetAsyncKeyState(0xA4) & 0x8000) != 0,
-                            (GetAsyncKeyState(0xA2) & 0x8000) != 0, InputSwapped, SwapEnabled,
+                            (GetAsyncKeyState(0xA2) & 0x8000) != 0, SwapEnabled,
                             (GetAsyncKeyState(0xA5) & 0x8000) != 0,
                             (GetAsyncKeyState(0x5B) & 0x8000) != 0,
                             (GetAsyncKeyState(0x7B) & 0x8000) != 0,

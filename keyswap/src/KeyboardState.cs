@@ -23,7 +23,6 @@ namespace KeySwap
     {
         private bool leftAlt, leftCtrl, switching, outputAlt, outputCtrl, outputTab;
         private bool recoveryAlt, recoveryCtrl, recoveryTab, waitingForRelease;
-        private bool inputSwapped;
         private bool swapEnabled = true;
         private bool directTabDown, bridgeF12Down;
         private bool rawF12Down, rawScrollDown, bridgeScrollDown;
@@ -35,11 +34,10 @@ namespace KeySwap
             leftAlt = initialAlt; leftCtrl = initialCtrl;
             waitingForRelease = initialAlt || initialCtrl;
         }
-        public KeyboardState(bool initialAlt, bool initialCtrl, bool swapped, bool swapEnabled = true,
+        public KeyboardState(bool initialAlt, bool initialCtrl, bool swapEnabled = true,
             bool initialRightAlt = false, bool initialWin = false, bool initialF12 = false, bool initialScroll = false)
             : this(initialAlt, initialCtrl)
         {
-            inputSwapped = swapped;
             this.swapEnabled = swapEnabled;
             rightAltDown = initialRightAlt;
             nativeWinDown = initialWin;
@@ -73,14 +71,6 @@ namespace KeySwap
                 if (nativeWin) nativeWinDown = !up;
                 waitingForRelease = leftAlt || leftCtrl;
                 return new KeyAction(false, events.ToArray());
-            }
-            // Driver/firmware mapping affects device events, but SendInput does
-            // not traverse that input path. Normalize only the calibrated source.
-            if (swapEnabled && inputSwapped && (flags & 0x10) == 0)
-            {
-                bool sourceAlt = alt;
-                alt = ctrl;
-                ctrl = sourceAlt;
             }
             // Keep prior ownership until the OS confirms the complete batch.
             recoveryAlt = outputAlt; recoveryCtrl = outputCtrl; recoveryTab = outputTab;

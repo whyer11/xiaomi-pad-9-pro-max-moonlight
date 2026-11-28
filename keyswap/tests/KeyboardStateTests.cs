@@ -49,12 +49,6 @@ internal static class KeyboardStateTests
         Test("disabled preservation maps Alt Tab to Ctrl Tab", delegate { Alt(false); Check(!Key(9,15,false,0,false).Handled,"Tab must pass"); Check(down.Contains(0x1D) && !down.Contains(0x38),"must remain Ctrl"); Tab(true); Alt(true); });
         Test("ordinary letters pass while swapped Ctrl is down", delegate { Alt(false); Check(!Key(0x43,0x2E,false).Handled,"C swallowed"); Check(down.Contains(0x1D),"lost Ctrl"); Alt(true); });
         Test("bare Tab passes unchanged", delegate { Check(!Key(9,15,false).Handled,"bare Tab swallowed"); });
-#if !LEGACY
-        Test("calibrated physical Alt already reporting Ctrl stays Ctrl", delegate { state=new KeyboardState(false,false,true); Ctrl(false); Check(down.SetEquals(new ushort[]{0x1D}),"double-swapped physical Alt"); Ctrl(true); Check(down.Count==0,"release"); });
-        Test("calibrated physical Ctrl already reporting Alt stays Alt", delegate { state=new KeyboardState(false,false,true); Alt(false); Check(down.SetEquals(new ushort[]{0x38}),"double-swapped physical Ctrl"); Alt(true); Check(down.Count==0,"release"); });
-        Test("calibrated physical Alt Tab enters preservation path", delegate { state=new KeyboardState(false,false,true); Ctrl(false); Check(Key(9,15,false).Handled,"native Ctrl-reporting Alt skipped preservation"); Tab(true); Check(down.SetEquals(new ushort[]{0x38}),"switcher Alt not held"); Ctrl(true); Check(down.Count==0,"release"); });
-        Test("injected input bypasses hardware-only calibration", delegate { state=new KeyboardState(false,false,true); Key(0xA4,0x38,false,0x10); Check(down.SetEquals(new ushort[]{0x1D}),"synthetic input incorrectly calibrated"); Key(0xA4,0x38,true,0x90); Check(down.Count==0,"release"); });
-#endif
         Test("unpaired modifier release passes through", delegate { Check(!Key(0xA2,0x1D,true).Handled,"swallowed native Ctrl release after enabling"); Check(!Key(0xA4,0x38,true).Handled,"swallowed native Alt release after enabling"); });
         Test("failed Ctrl release remains available for cleanup", delegate { Alt(false); state.Handle(0xA4,0x38,0,true,true); Apply(state.ReleaseAll()); Check(down.Count==0,"failed key-up lost from recovery"); });
         #if !LEGACY
@@ -175,17 +169,13 @@ internal static class KeyboardStateTests
             RemoteAlt(true); Check(down.Count==0, "release");
         });
         Test("swap off keeps left modifiers native", delegate {
-            state=new KeyboardState(false,false,false,false);
+            state=new KeyboardState(false,false,false);
             Alt(false); Check(down.SetEquals(new ushort[]{0x38}), "swap-off Alt became Ctrl"); Alt(true);
             Ctrl(false); Check(down.SetEquals(new ushort[]{0x1D}), "swap-off Ctrl became Alt"); Ctrl(true);
             Check(down.Count==0, "native modifiers left held");
         });
-        Test("swap off does not apply boot input calibration", delegate {
-            state=new KeyboardState(false,false,true,false);
-            Alt(false); Check(down.SetEquals(new ushort[]{0x38}), "swap-off calibrated native Alt"); Alt(true);
-        });
         Test("swap off bridge Alt F12 works with preservation off", delegate {
-            state=new KeyboardState(false,false,false,false);
+            state=new KeyboardState(false,false,false);
             RemoteAlt(false); Check(BridgeF12(false,false,true).Handled, "standalone bridge did not decode");
             Check(down.SetEquals(new ushort[]{0x38,15}), "standalone bridge must hold Alt Tab");
             RemoteAlt(true); Check(down.SetEquals(new ushort[]{15}), "fast Alt release lost pending Tab");
@@ -240,7 +230,7 @@ internal static class KeyboardStateTests
             Key(0x91,0x46,true,0x90,true,true); Check(down.Count==0, "release");
         });
         Test("bridge Windows key works with swap disabled", delegate {
-            state=new KeyboardState(false,false,false,false);
+            state=new KeyboardState(false,false,false);
             Check(Key(0x91,0,false,0x10,false,true).Handled, "standalone scan-zero ScrollLock not decoded");
             Check(down.SetEquals(new ushort[]{0x5B}), "standalone Windows key absent");
             Key(0x91,0,true,0x90,false,true); Check(down.Count==0, "release");
@@ -268,16 +258,11 @@ internal static class KeyboardStateTests
             }
         });
         Test("swap off direct Alt Tab retains ordered Tab ownership", delegate {
-            state=new KeyboardState(false,false,false,false); RemoteAlt(false);
+            state=new KeyboardState(false,false,false); RemoteAlt(false);
             Check(Key(9,15,false,0x10,false,true).Handled, "native-mode Tab-down not owned");
             RemoteAlt(true); Check(down.SetEquals(new ushort[]{15}), "Alt-up must follow owned Tab-down");
             Check(Key(9,15,true,0x90,false,true).Handled, "native-mode Tab-up not paired");
             Check(down.Count==0, "native-mode fast release left Tab held");
-        });
-        Test("swap off calibration cannot turn source Ctrl into bridge Alt", delegate {
-            state=new KeyboardState(false,false,true,false); Ctrl(false);
-            Check(!BridgeF12(false).Handled, "swap-off source Ctrl was incorrectly normalized to Alt");
-            BridgeF12(true); Ctrl(true); Check(down.Count==0, "release");
         });
         Test("shutdown leaves ordinary native right Alt untouched", delegate {
             Key(0xA5,0x38,false,0x11,true,true);
@@ -330,7 +315,7 @@ internal static class KeyboardStateTests
             Key(0x91,0x46,true,0x90,true,true); Check(down.Count==0, "release");
         });
         Test("startup-held right Alt can enter bridge with ordered release", delegate {
-            state=new KeyboardState(false,false,false,true,true);
+            state=new KeyboardState(false,false,true,true);
             Check(BridgeF12(false).Handled, "startup-held right Alt not recognized");
             Check(down.SetEquals(new ushort[]{15}), "right Alt bridge changed left modifiers");
             var release=Key(0xA5,0x38,true,0x91,true,true);
@@ -338,13 +323,13 @@ internal static class KeyboardStateTests
             BridgeF12(true); Check(down.Count==0, "seeded right Alt bridge left Tab held");
         });
         Test("startup-held right Alt release stays native without a bridge chord", delegate {
-            state=new KeyboardState(false,false,false,true,true);
+            state=new KeyboardState(false,false,true,true);
             Check(!Key(0xA5,0x38,true,0x91,true,true).Handled, "unclaimed seeded right Alt-up swallowed");
             Check(!BridgeF12(false).Handled, "released seeded right Alt remained active");
             Check(state.ReleaseAll().Events.Length==0, "unclaimed right Alt owned at cleanup");
         });
         Test("startup-held native Win survives bridge press and release", delegate {
-            state=new KeyboardState(false,false,false,true,false,true); down.Add(0x5B);
+            state=new KeyboardState(false,false,true,false,true); down.Add(0x5B);
             var press=Key(0x91,0x46,false,0x10,true,true);
             Check(press.Handled && press.Events.Length==0, "seeded native Win was redundantly pressed");
             var release=Key(0x91,0x46,true,0x90,true,true);
@@ -354,14 +339,14 @@ internal static class KeyboardStateTests
             Check(down.Count==0, "seeded native Win stuck");
         });
         Test("startup-held F12 cannot be adopted on its first observed repeat", delegate {
-            state=new KeyboardState(false,false,false,true,false,false,true); RemoteAlt(false);
+            state=new KeyboardState(false,false,true,false,false,true); RemoteAlt(false);
             Check(!BridgeF12(false).Handled, "seeded held F12 adopted on repeat");
             Check(!BridgeF12(true).Handled, "seeded held F12-up swallowed");
             Check(BridgeF12(false).Handled, "fresh F12 press not decoded after seeded release");
             BridgeF12(true); RemoteAlt(true); Check(down.Count==0, "release");
         });
         Test("startup-held ScrollLock cannot be adopted on first observed repeat", delegate {
-            state=new KeyboardState(false,false,false,true,false,false,false,true);
+            state=new KeyboardState(false,false,true,false,false,false,true);
             Check(!Key(0x91,0x46,false,0x10,true,true).Handled, "seeded held ScrollLock adopted on repeat");
             Check(!Key(0x91,0x46,true,0x90,true,true).Handled, "seeded held ScrollLock-up swallowed");
             Check(Key(0x91,0x46,false,0x10,true,true).Handled, "fresh ScrollLock not decoded after seeded release");

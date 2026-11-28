@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Drawing;
@@ -186,25 +186,10 @@ namespace KeySwap
 
     internal sealed class MainForm : Form
     {
-        private const string RegPath = @"SYSTEM\CurrentControlSet\Control\Keyboard Layout";
-        private const string RegName = "Scancode Map";
-
-        private static readonly byte[] SwapValue = new byte[]
-        {
-            0,0,0,0, 0,0,0,0, 3,0,0,0,
-            0x1D,0, 0x38,0,
-            0x38,0, 0x1D,0,
-            0,0,0,0
-        };
-
         private readonly CheckBox chkRuntime;
         private readonly CheckBox chkKeepAltTab;
-        private readonly CheckBox chkInputSwapped;
         private readonly CheckBox chkBridge;
-        private readonly Label lblSysState;
         private readonly Label lblWarn;
-        private readonly Button btnWrite;
-        private readonly Button btnRemove;
 
         private KeyboardHook _keyboard;
         private bool _wantEnabled;
@@ -239,7 +224,7 @@ namespace KeySwap
             Text = "KeySwap — 键盘与小米 Pad 桥接";
             // 关掉自动缩放，改为在 OnLoad 里按实际 DPI 显式缩放整个窗体
             AutoScaleMode = AutoScaleMode.None;
-            ClientSize = new Size(470, 402);
+            ClientSize = new Size(470, 232);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             StartPosition = FormStartPosition.CenterScreen;
@@ -248,7 +233,7 @@ namespace KeySwap
             GroupBox gbRuntime = new GroupBox();
             gbRuntime.Text = "键盘功能（立即生效，仅本程序运行期间）";
             gbRuntime.Location = new Point(14, 12);
-            gbRuntime.Size = new Size(442, 174);
+            gbRuntime.Size = new Size(442, 148);
             Controls.Add(gbRuntime);
 
             chkRuntime = new CheckBox();
@@ -265,22 +250,9 @@ namespace KeySwap
             chkKeepAltTab.Checked = true;
             gbRuntime.Controls.Add(chkKeepAltTab);
 
-            chkInputSwapped = new CheckBox();
-            chkInputSwapped.Text = "输入端已互换 Alt/Ctrl（仅本次开机校准）";
-            chkInputSwapped.Location = new Point(36, 76);
-            chkInputSwapped.Size = new Size(390, 24);
-            chkInputSwapped.Checked = InputCalibration.IsSwapped();
-            chkInputSwapped.CheckedChanged += delegate
-            {
-                bool saved = InputCalibration.SetSwapped(chkInputSwapped.Checked);
-                if (_settingsLoaded) ReconfigureInput();
-                if (!saved) lblWarn.Text = "校准已用于当前程序，但保存失败；重新打开程序后需再次勾选。";
-            };
-            gbRuntime.Controls.Add(chkInputSwapped);
-
             chkBridge = new CheckBox();
             chkBridge.Text = "小米 Pad 键盘桥接（Alt+Tab / Command→Win）";
-            chkBridge.Location = new Point(16, 102);
+            chkBridge.Location = new Point(16, 76);
             chkBridge.Size = new Size(410, 24);
             chkBridge.CheckedChanged += OnRuntimeToggled;
             gbRuntime.Controls.Add(chkBridge);
@@ -288,51 +260,17 @@ namespace KeySwap
             Label lblRtHint = new Label();
             lblRtHint.Text = "右侧 Ctrl / Alt 不做互换";
             lblRtHint.ForeColor = Color.Gray;
-            lblRtHint.Location = new Point(36, 138);
+            lblRtHint.Location = new Point(36, 112);
             lblRtHint.Size = new Size(390, 20);
             gbRuntime.Controls.Add(lblRtHint);
-
-            GroupBox gbSystem = new GroupBox();
-            gbSystem.Text = "系统级映射（驱动层，重启后生效，游戏/登录界面也生效）";
-            gbSystem.Location = new Point(14, 196);
-            gbSystem.Size = new Size(442, 112);
-            Controls.Add(gbSystem);
-
-            lblSysState = new Label();
-            lblSysState.Text = "状态：检测中…";
-            lblSysState.Location = new Point(16, 26);
-            lblSysState.Size = new Size(410, 22);
-            gbSystem.Controls.Add(lblSysState);
-
-            btnWrite = new Button();
-            btnWrite.Text = "写入映射";
-            btnWrite.Location = new Point(16, 60);
-            btnWrite.Size = new Size(110, 32);
-            btnWrite.Click += OnWrite;
-            gbSystem.Controls.Add(btnWrite);
-
-            btnRemove = new Button();
-            btnRemove.Text = "移除映射";
-            btnRemove.Location = new Point(136, 60);
-            btnRemove.Size = new Size(110, 32);
-            btnRemove.Click += OnRemove;
-            gbSystem.Controls.Add(btnRemove);
 
             lblWarn = new Label();
             lblWarn.Text = "";
             lblWarn.ForeColor = Color.Firebrick;
-            lblWarn.Location = new Point(14, 316);
+            lblWarn.Location = new Point(14, 170);
             lblWarn.Size = new Size(442, 42);
             Controls.Add(lblWarn);
 
-            Label lblFoot = new Label();
-            lblFoot.Text = "提示：两种方式不要同时开启，否则会二次交换而恢复原状。";
-            lblFoot.ForeColor = Color.DimGray;
-            lblFoot.Location = new Point(14, 368);
-            lblFoot.Size = new Size(442, 20);
-            Controls.Add(lblFoot);
-
-            RefreshSystemState();
             var options = StartupOptions.Parse(Environment.GetCommandLineArgs(),
                 UserPreferences.Get("Enabled", true), UserPreferences.Get("KeepAltTab", true),
                 UserPreferences.Get("BridgeEnabled", false));
@@ -349,41 +287,13 @@ namespace KeySwap
                 _logTimer.Interval = 500;
                 _logTimer.Tick += FlushKeyLog;
                 _logTimer.Start();
-                _keyLog.Enqueue("=== KeySwap modifier diagnostics " + DateTime.Now + " calibrated=" + chkInputSwapped.Checked + " ===");
+                _keyLog.Enqueue("=== KeySwap modifier diagnostics " + DateTime.Now + " ===");
             }
             BuildTray();
             _statusTimer = new Timer();
             _statusTimer.Interval = 5000;
             _statusTimer.Tick += delegate { if (chkBridge.Checked && _keyboard != null && _keyboard.IsRunning) StartBridgeStatus(); };
             _statusTimer.Start();
-        }
-
-        private static bool IsSystemMapSet()
-        {
-            try
-            {
-                using (RegistryKey k = Registry.LocalMachine.OpenSubKey(RegPath, false))
-                {
-                    if (k == null) return false;
-                    return k.GetValue(RegName) != null;
-                }
-            }
-            catch
-            {
-                return false;
-            }
-        }
-
-        private void RefreshSystemState()
-        {
-            bool set = IsSystemMapSet();
-            lblSysState.Text = set
-                ? "状态：已设置 — 重启后由驱动层生效"
-                : "状态：未设置";
-            lblSysState.ForeColor = set ? Color.SeaGreen : Color.Black;
-            btnWrite.Enabled = !set;
-            btnRemove.Enabled = set;
-            UpdateWarning();
         }
 
         private void UpdateWarning()
@@ -393,14 +303,7 @@ namespace KeySwap
                 lblWarn.Text = "键盘桥接正常；平板状态服务暂不可用，将自动重试。";
                 return;
             }
-            if (chkRuntime.Checked && IsSystemMapSet())
-            {
-                lblWarn.Text = "警告：系统级映射和运行时互换同时开启，会交换两次等于没交换。请关闭其中一种。";
-            }
-            else
-            {
-                lblWarn.Text = "";
-            }
+            lblWarn.Text = "";
         }
 
         private void OnRuntimeToggled(object sender, EventArgs e)
@@ -439,7 +342,6 @@ namespace KeySwap
                     keyboard.KeepAltTab = chkKeepAltTab.Checked;
                     keyboard.SwapEnabled = chkRuntime.Checked;
                     keyboard.BridgeEnabled = chkBridge.Checked;
-                    keyboard.InputSwapped = chkInputSwapped.Checked;
                     if (_logKeys) keyboard.KeyObserved += LogKey;
                     keyboard.Error += delegate(string error)
                     {
@@ -548,46 +450,6 @@ namespace KeySwap
             while (_keyLog.TryDequeue(out line)) sb.AppendLine(line);
             try { File.AppendAllText(_logPath, sb.ToString(), Encoding.UTF8); }
             catch { }
-        }
-
-        private void OnWrite(object sender, EventArgs e)
-        {
-            try
-            {
-                using (RegistryKey k = Registry.LocalMachine.CreateSubKey(RegPath))
-                {
-                    k.SetValue(RegName, SwapValue, RegistryValueKind.Binary);
-                }
-                RefreshSystemState();
-                MessageBox.Show(this,
-                    "已写入系统级映射。重启后生效。\r\n\r\n注意：系统级映射在驱动层完成，"
-                    + "无法保留原生 Alt+Tab 行为。",
-                    "完成", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(this, "写入失败（需要管理员权限）：" + ex.Message, "错误",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
-        private void OnRemove(object sender, EventArgs e)
-        {
-            try
-            {
-                using (RegistryKey k = Registry.LocalMachine.OpenSubKey(RegPath, true))
-                {
-                    if (k != null) k.DeleteValue(RegName, false);
-                }
-                RefreshSystemState();
-                MessageBox.Show(this, "已移除系统级映射。同样需要重启才恢复原始按键。", "完成",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(this, "移除失败（需要管理员权限）：" + ex.Message, "错误",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
         }
 
         protected override void OnFormClosing(FormClosingEventArgs e)
