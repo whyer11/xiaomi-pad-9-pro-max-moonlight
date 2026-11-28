@@ -106,10 +106,51 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  keyswap:
+    name: KeySwap package
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Read KeySwap version
+        id: keyswapversion
+        shell: pwsh
+        run: |
+          $v = (Get-Content keyswap/VERSION -Raw).Trim()
+          if (-not $v) { throw 'Unable to read keyswap/VERSION' }
+          "version=$v" >> $env:GITHUB_OUTPUT
+
+      - name: Build KeySwap
+        shell: pwsh
+        run: ./keyswap/build.ps1
+
+      - name: Run KeySwap regression tests
+        shell: pwsh
+        run: ./keyswap/test.ps1
+
+      - name: Package KeySwap
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          $v = '${{ steps.keyswapversion.outputs.version }}'
+          Copy-Item keyswap/dist/KeySwap.exe "dist/KeySwap-$v.exe"
+          Compress-Archive -Path keyswap/dist/KeySwap.exe `
+            -DestinationPath "dist/KeySwap-$v.zip" -Force
+
+      - name: Upload KeySwap release artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: keyswap-release
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
+
   publish:
     name: Publish GitHub Release
     if: github.ref_type == 'tag'
-    needs: android
+    needs: [android, keyswap]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -119,6 +160,12 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: moonlight-workbuddy-release
+          path: dist
+
+      - name: Download KeySwap artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: keyswap-release
           path: dist
 
       - name: Create checksum
@@ -142,5 +189,5 @@ jobs:
           gh release create "$GITHUB_REF_NAME" dist/* \
             --repo "$GITHUB_REPOSITORY" \
             --verify-tag \
-            --title "Moonlight WorkBuddy ${GITHUB_REF_NAME#v}" \
+            --title "WorkBuddy Suite ${GITHUB_REF_NAME#v}" \
             --generate-notes

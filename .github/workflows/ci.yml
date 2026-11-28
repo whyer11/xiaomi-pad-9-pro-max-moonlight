@@ -1,4 +1,4 @@
-name: Moonlight WorkBuddy CI
+name: WorkBuddy CI
 
 on:
   workflow_dispatch:
@@ -55,5 +55,35 @@ jobs:
         with:
           name: Moonlight-WorkBuddy-debug-apk
           path: app/build/outputs/apk/nonRoot/debug/app-nonRoot-debug.apk
+          if-no-files-found: error
+          retention-days: 7
+
+  keyswap:
+    name: KeySwap build and tests
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Verify compiler
+        shell: pwsh
+        run: |
+          $csc = "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          if (-not (Test-Path $csc)) { throw "csc.exe not found on runner" }
+
+      - name: Build KeySwap
+        shell: pwsh
+        run: ./keyswap/build.ps1
+
+      - name: Run KeySwap regression tests
+        shell: pwsh
+        run: ./keyswap/test.ps1
+
+      - name: Upload KeySwap exe
+        uses: actions/upload-artifact@v7
+        with:
+          name: KeySwap-exe
+          path: keyswap/dist/KeySwap.exe
           if-no-files-found: error
           retention-days: 7
