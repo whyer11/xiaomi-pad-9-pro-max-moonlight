@@ -48,3 +48,15 @@ app/.externalNativeBuild/
 
 # NDK stuff
 .cxx/
+
+# --- merged from AltTabBridge ---
+.tools/
+.worktrees/
+local.properties
+config/config.json
+*.user
+*.jks
+*.keystore
+*.p12
+.signing/
+build/ci/
