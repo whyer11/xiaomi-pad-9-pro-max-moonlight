@@ -303,5 +303,11 @@
     <string name="summary_xiaomi_touchpad_swipe_window">手势开始后在该时间内超速即判定为前进/后退，否则判定为横向滚动。</string>
     <string name="title_xiaomi_touchpad_swipe_cooldown">横划冷却时间</string>
     <string name="summary_xiaomi_touchpad_swipe_cooldown">触发前进/后退后吞并横划输入的时长，防止惯性尾巴重复触发。</string>
+    <string name="title_xiaomi_touchpad_settings">小米触控板设置</string>
+    <string name="summary_xiaomi_touchpad_settings">指针、双指滚动、横划导航与三指拖动的全部调校。</string>
+    <string name="category_xiaomi_pointer">指针</string>
+    <string name="category_xiaomi_scroll">双指滚动</string>
+    <string name="category_xiaomi_swipe">双指横划导航</string>
+    <string name="category_xiaomi_three_finger">三指拖动（底层桥接）</string>
     <string name="suffix_ms"> ms</string>
 </resources>

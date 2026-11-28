@@ -217,6 +217,12 @@
     <string name="summary_xiaomi_touchpad_swipe_window">How long after a gesture starts the speed must exceed the threshold to count as navigation.</string>
     <string name="title_xiaomi_touchpad_swipe_cooldown">Swipe cooldown</string>
     <string name="summary_xiaomi_touchpad_swipe_cooldown">Horizontal motion is ignored after a navigation click to absorb the momentum tail.</string>
+    <string name="title_xiaomi_touchpad_settings">Xiaomi touchpad settings</string>
+    <string name="summary_xiaomi_touchpad_settings">Pointer, two-finger scroll, swipe navigation and three-finger drag.</string>
+    <string name="category_xiaomi_pointer">Pointer</string>
+    <string name="category_xiaomi_scroll">Two-finger scroll</string>
+    <string name="category_xiaomi_swipe">Two-finger swipe navigation</string>
+    <string name="category_xiaomi_three_finger">Three-finger drag (bridge)</string>
     <string name="suffix_ms"> ms</string>
     <string name="suffix_percent">%</string>
 

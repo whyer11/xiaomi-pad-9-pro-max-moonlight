@@ -2,6 +2,7 @@ package com.limelight.workbuddy.bridge.adapters;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.preference.PreferenceManager;
 
 import java.util.Objects;
 
@@ -9,7 +10,6 @@ import com.limelight.workbuddy.bridge.domain.GestureConfig;
 import com.limelight.workbuddy.bridge.ports.GestureSettings;
 
 public final class SharedPreferencesGestureSettings implements GestureSettings {
-    private static final String PREFERENCES_NAME = "gesture-settings";
     private static final String SPEED_KEY = "three_finger_speed_percent";
     private static final String CONTINUATION_KEY = "three_finger_continuation_ms";
     private static final String REACQUIRE_KEY = "three_finger_reacquire_ms";
@@ -24,9 +24,10 @@ public final class SharedPreferencesGestureSettings implements GestureSettings {
     private final Storage storage;
 
     public SharedPreferencesGestureSettings(Context context) {
-        this(new AndroidStorage(Objects.requireNonNull(context, "context")
-                .getApplicationContext()
-                .getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)));
+        // Default preferences: the Xiaomi touchpad settings screen persists
+        // the same keys through its sliders, keeping one source of truth.
+        this(new AndroidStorage(PreferenceManager.getDefaultSharedPreferences(
+                Objects.requireNonNull(context, "context").getApplicationContext())));
     }
 
     SharedPreferencesGestureSettings(Storage storage) {

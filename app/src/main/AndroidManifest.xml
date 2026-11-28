@@ -197,6 +197,12 @@
             android:resizeableActivity="true"
             android:theme="@android:style/Theme.Material.Light.NoActionBar" />
 
+        <activity
+            android:name="com.limelight.preferences.XiaomiTouchpadSettings"
+            android:exported="false"
+            android:resizeableActivity="true"
+            android:label="@string/title_xiaomi_touchpad_settings" />
+
         <receiver
             android:name="com.limelight.workbuddy.bridge.BootReceiver"
             android:exported="false">

@@ -285,6 +285,13 @@ public class StreamSettings extends Activity {
                     return true;
                 });
             }
+            Preference touchpadPref = findPreference("xiaomi_touchpad_settings");
+            if (touchpadPref != null) {
+                touchpadPref.setOnPreferenceClickListener(preference -> {
+                    startActivity(new Intent(getActivity(), XiaomiTouchpadSettings.class));
+                    return true;
+                });
+            }
 
             // hide on-screen controls category on non touch screen devices
             if (!getActivity().getPackageManager().hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN)) {
