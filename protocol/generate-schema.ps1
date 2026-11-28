@@ -30,7 +30,7 @@ $javaRules = foreach ($rule in $schema.rules) {
 }
 $javaRuleList = $javaRules -join ",`n"
 $java = @"
-package local.workbuddy.alttab.generated;
+package com.limelight.workbuddy.bridge.generated;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -115,6 +115,6 @@ $header = @"
 #endif
 "@
 
-Write-Generated 'android-bridge\app\src\main\java\local\workbuddy\alttab\generated\GeneratedBridgeSchema.java' $java
-Write-Generated 'native-bridge\src\generated_bridge_schema.h' $header
+Write-Generated 'app\src\main\java\com\limelight\workbuddy\bridge\generated\GeneratedBridgeSchema.java' $java
+Write-Generated 'bridge\src\generated_bridge_schema.h' $header
 Write-Generated 'windows-host\src\GeneratedBridgeSchema.h' $header

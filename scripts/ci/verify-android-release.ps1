@@ -11,7 +11,7 @@ if ([string]::IsNullOrWhiteSpace($env:RELEASE_TAG)) {
     throw 'RELEASE_TAG is required'
 }
 
-$expectedPackage = 'local.workbuddy.alttab'
+$expectedPackage = 'com.limelight.workbuddy'
 $expectedCertificate = 'E2ECAC920270F8949C97397AECE57B4FB6104F99D0DAD0471810613F1431273F'
 $expectedVersion = $env:RELEASE_TAG.TrimStart('v')
 

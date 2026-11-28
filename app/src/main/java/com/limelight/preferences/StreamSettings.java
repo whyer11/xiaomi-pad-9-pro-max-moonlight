@@ -277,6 +277,15 @@ public class StreamSettings extends Activity {
             addPreferencesFromResource(R.xml.preferences);
             PreferenceScreen screen = getPreferenceScreen();
 
+            Preference bridgePref = findPreference("workbuddy_bridge");
+            if (bridgePref != null) {
+                bridgePref.setOnPreferenceClickListener(preference -> {
+                    startActivity(new Intent(getActivity(),
+                            com.limelight.workbuddy.bridge.ProbeActivity.class));
+                    return true;
+                });
+            }
+
             // hide on-screen controls category on non touch screen devices
             if (!getActivity().getPackageManager().hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN)) {
                 PreferenceCategory category =

@@ -29,13 +29,13 @@ output="$out_dir/alttab_evdev_bridge"
 
 "$compiler" \
   -std=c11 -O2 -Wall -Wextra -Werror -pedantic \
-  -I native-bridge/src \
-  native-bridge/src/alttab_evdev_bridge.c \
-  native-bridge/src/bridge_options.c \
-  native-bridge/src/key_remap.c \
-  native-bridge/src/native_protocol.c \
-  native-bridge/src/touchpad_drag_state.c \
-  native-bridge/src/touchpad_bridge.c \
+  -I bridge/src \
+  bridge/src/alttab_evdev_bridge.c \
+  bridge/src/bridge_options.c \
+  bridge/src/key_remap.c \
+  bridge/src/native_protocol.c \
+  bridge/src/touchpad_drag_state.c \
+  bridge/src/touchpad_bridge.c \
   -o "$output"
 
 if command -v file >/dev/null 2>&1; then

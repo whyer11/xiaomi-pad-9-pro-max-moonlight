@@ -159,6 +159,11 @@
             android:title="@string/title_xiaomi_touchpad_scroll_inertia"
             android:summary="@string/summary_xiaomi_touchpad_scroll_inertia"
             android:defaultValue="true" />
+        <Preference
+            android:key="workbuddy_bridge"
+            android:title="@string/bridge_title"
+            android:summary="@string/bridge_settings_summary"
+            android:selectable="true" />
     </PreferenceCategory>
     <PreferenceCategory android:title="@string/category_on_screen_controls_settings"
         android:key="category_onscreen_controls">

@@ -35,8 +35,8 @@ New-Item -ItemType Directory -Path $temporary | Out-Null
 try {
     & $generatorPath -OutputRoot $temporary
     $outputs = @(
-        'android-bridge\app\src\main\java\local\workbuddy\alttab\generated\GeneratedBridgeSchema.java',
-        'native-bridge\src\generated_bridge_schema.h',
+        'app\src\main\java\com\limelight\workbuddy\bridge\generated\GeneratedBridgeSchema.java',
+        'bridge\src\generated_bridge_schema.h',
         'windows-host\src\GeneratedBridgeSchema.h'
     )
     foreach ($relativePath in $outputs) {
