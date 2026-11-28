@@ -44,7 +44,9 @@ if ($badgingText -notmatch "versionName='$([regex]::Escape($expectedVersion))'")
 $null = Invoke-CheckedNative -Executable $Zipalign -Arguments @('-c', '-P', '16', '-v', '4', $ApkPath)
 $signature = Invoke-CheckedNative -Executable $Apksigner -Arguments @('verify', '--verbose', '--print-certs', $ApkPath)
 $signatureText = $signature -join "`n"
-foreach ($scheme in @('v1 scheme \(JAR signing\)', 'v2 scheme \(APK Signature Scheme v2\)', 'v3 scheme \(APK Signature Scheme v3\)')) {
+# v1 (JAR) signing is only used by API < 24 devices; with minSdk 26 the
+# platform never relies on it, so only the v2/v3 schemes are mandatory.
+foreach ($scheme in @('v2 scheme \(APK Signature Scheme v2\)', 'v3 scheme \(APK Signature Scheme v3\)')) {
     if ($signatureText -notmatch "Verified using $scheme`: true") {
         throw "APK signature verification failed for $scheme"
     }
