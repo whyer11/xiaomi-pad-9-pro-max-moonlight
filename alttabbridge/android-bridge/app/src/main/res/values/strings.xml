@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WorkBuddy Alt+Tab</string>
+    <string name="bridge_title">Moonlight 键盘桥接</string>
+    <string name="bridge_description">集中查看已配置的按键转换，以及 Pad 底层桥接和 Windows Host 的实时运行状态。</string>
+    <string name="start_bridge">授权并启动底层桥接</string>
+    <string name="pause_bridge">暂停键盘拦截</string>
+    <string name="resume_bridge">恢复键盘拦截</string>
+    <string name="computer_status_title">电脑端实时状态</string>
+    <string name="computer_host_hint">电脑 Tailscale IPv4 或 MagicDNS 名称</string>
+    <string name="save_computer_host">保存</string>
+    <string name="computer_host_saved">电脑地址已保存</string>
+    <string name="computer_host_help">状态探测只读取版本和规则列表，不提供远程控制；按键串流不依赖此探测。</string>
+    <string name="gesture_settings_title">触控板手势</string>
+    <string name="three_finger_speed">三指拖动速度</string>
+    <string name="three_finger_continuation">三指续拖时间</string>
+    <string name="three_finger_reacquire">三指落下容错</string>
+    <string name="gesture_moonlight_help">落下容错允许三根手指在短时间内依次落下；一指或两指发生移动仍会立即结束续拖。续拖大于 0 ms 时请配合 Moonlight WorkBuddy 使用。</string>
+    <string name="bridge_rules_title">桥接规则</string>
+</resources>

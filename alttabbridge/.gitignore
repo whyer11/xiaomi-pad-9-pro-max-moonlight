@@ -1,0 +1,16 @@
+.tools/
+.worktrees/
+.gradle/
+android-sdk/
+**/build/
+**/obj/
+**/bin/
+local.properties
+config/config.json
+*.user
+*.exe
+*.jks
+*.keystore
+*.p12
+.signing/
+build/ci/

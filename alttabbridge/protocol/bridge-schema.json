@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": 2,
+  "productVersion": "0.9.3",
+  "statusPort": 57420,
+  "nonceHexLength": 32,
+  "maxDatagramBytes": 512,
+  "gestureSettings": {
+    "threeFingerSpeedPercent": {"default":25,"min":10,"max":100,"step":5},
+    "threeFingerContinuationMs": {"default":1000,"min":0,"max":2000,"step":100},
+    "threeFingerReacquireMs": {"default":150,"min":0,"max":500,"step":1}
+  },
+  "rules": [
+    {"id":"alt_tab","title":"Alt+Tab 窗口切换","padInput":"Alt+Tab","padOutput":"Alt+F12","windowsAction":"Windows Alt+Tab","pad":true,"windows":true},
+    {"id":"windows_key","title":"Command 作为 Windows 键","padInput":"Command / Left Meta","padOutput":"Scroll Lock","windowsAction":"左 Windows 键","pad":true,"windows":true},
+    {"id":"arrow_keys","title":"方向键兼容修复","padInput":"上 / 下 / 左 / 右","padOutput":"原键值直通","windowsAction":"Windows 方向键","pad":true,"windows":false},
+    {"id":"three_finger_drag","title":"三指拖动","padInput":"三指移动","padOutput":"虚拟鼠标左键拖动","windowsAction":"Windows 左键拖动","pad":true,"windows":false}
+  ]
+}
