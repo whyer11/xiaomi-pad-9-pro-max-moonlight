@@ -1,4 +1,4 @@
-name: Moonlight WorkBuddy Release
+﻿name: WorkBuddy Release
 
 on:
   workflow_dispatch:
