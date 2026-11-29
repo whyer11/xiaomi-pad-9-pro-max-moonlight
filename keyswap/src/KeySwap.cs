@@ -265,7 +265,7 @@ namespace KeySwap
 
             chkBridge = new CheckBox();
             chkBridge.Text = "启用键盘桥接（Alt+Tab / Command→Win）";
-            chkBridge.Location = new Point(16, 76);
+            chkBridge.Location = new Point(16, 24);
             chkBridge.Size = new Size(410, 24);
             chkBridge.CheckedChanged += OnRuntimeToggled;
             gbBridge.Controls.Add(chkBridge);
