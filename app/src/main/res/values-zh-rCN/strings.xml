@@ -299,7 +299,7 @@
     <string name="summary_analog_scrolling">在鼠标模式下选择用哪个摇杆控制鼠标移动</string>
     <string name="summary_seekbar_vibrate_fallback_strength">增强或减弱设备的震动强度</string>
     <string name="analogscroll_none">默认 (两个摇杆都控制鼠标)</string>
-    <string name="bridge_title">Moonlight 键盘桥接</string>
+    <string name="bridge_title">键盘桥接与状态</string>
     <string name="bridge_description">集中查看已配置的按键转换，以及 Pad 底层桥接和 Windows Host 的实时运行状态。</string>
     <string name="start_bridge">授权并启动底层桥接</string>
     <string name="pause_bridge">暂停键盘拦截</string>

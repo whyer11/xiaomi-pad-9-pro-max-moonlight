@@ -224,51 +224,60 @@ namespace KeySwap
             Text = "KeySwap — 键盘与小米 Pad 桥接";
             // 关掉自动缩放，改为在 OnLoad 里按实际 DPI 显式缩放整个窗体
             AutoScaleMode = AutoScaleMode.None;
-            ClientSize = new Size(470, 232);
+            ClientSize = new Size(470, 262);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             StartPosition = FormStartPosition.CenterScreen;
             Font = new Font("Microsoft YaHei UI", 9F);
 
-            GroupBox gbRuntime = new GroupBox();
-            gbRuntime.Text = "键盘功能（立即生效，仅本程序运行期间）";
-            gbRuntime.Location = new Point(14, 12);
-            gbRuntime.Size = new Size(442, 148);
-            Controls.Add(gbRuntime);
+            GroupBox gbSwap = new GroupBox();
+            gbSwap.Text = "互换（立即生效，仅本程序运行期间）";
+            gbSwap.Location = new Point(14, 12);
+            gbSwap.Size = new Size(442, 116);
+            Controls.Add(gbSwap);
 
             chkRuntime = new CheckBox();
             chkRuntime.Text = "交换左侧 Alt 与左侧 Ctrl";
             chkRuntime.Location = new Point(16, 24);
             chkRuntime.Size = new Size(400, 24);
             chkRuntime.CheckedChanged += OnRuntimeToggled;
-            gbRuntime.Controls.Add(chkRuntime);
+            gbSwap.Controls.Add(chkRuntime);
 
             chkKeepAltTab = new CheckBox();
             chkKeepAltTab.Text = "物理 Alt + Tab 仍触发原生 Alt + Tab";
             chkKeepAltTab.Location = new Point(36, 50);
             chkKeepAltTab.Size = new Size(390, 24);
             chkKeepAltTab.Checked = true;
-            gbRuntime.Controls.Add(chkKeepAltTab);
-
-            chkBridge = new CheckBox();
-            chkBridge.Text = "小米 Pad 键盘桥接（Alt+Tab / Command→Win）";
-            chkBridge.Location = new Point(16, 76);
-            chkBridge.Size = new Size(410, 24);
-            chkBridge.CheckedChanged += OnRuntimeToggled;
-            gbRuntime.Controls.Add(chkBridge);
+            gbSwap.Controls.Add(chkKeepAltTab);
 
             Label lblRtHint = new Label();
             lblRtHint.Text = "右侧 Ctrl / Alt 不做互换";
             lblRtHint.ForeColor = Color.Gray;
-            lblRtHint.Location = new Point(36, 112);
+            lblRtHint.Location = new Point(36, 80);
             lblRtHint.Size = new Size(390, 20);
-            gbRuntime.Controls.Add(lblRtHint);
+            gbSwap.Controls.Add(lblRtHint);
+
+            GroupBox gbBridge = new GroupBox();
+            gbBridge.Text = "小米 Pad 键盘桥接";
+            gbBridge.Location = new Point(14, 138);
+            gbBridge.Size = new Size(442, 66);
+            Controls.Add(gbBridge);
+
+            chkBridge = new CheckBox();
+            chkBridge.Text = "启用键盘桥接（Alt+Tab / Command→Win）";
+            chkBridge.Location = new Point(16, 76);
+            chkBridge.Size = new Size(410, 24);
+            chkBridge.CheckedChanged += OnRuntimeToggled;
+            gbBridge.Controls.Add(chkBridge);
+
+            
 
             lblWarn = new Label();
             lblWarn.Text = "";
             lblWarn.ForeColor = Color.Firebrick;
-            lblWarn.Location = new Point(14, 170);
+            lblWarn.Location = new Point(14, 212);
             lblWarn.Size = new Size(442, 42);
+            lblWarn.Visible = false;
             Controls.Add(lblWarn);
 
             var options = StartupOptions.Parse(Environment.GetCommandLineArgs(),
@@ -301,9 +310,11 @@ namespace KeySwap
             if (!string.IsNullOrEmpty(_bridgeStatusError))
             {
                 lblWarn.Text = "键盘桥接正常；平板状态服务暂不可用，将自动重试。";
+                lblWarn.Visible = true;
                 return;
             }
             lblWarn.Text = "";
+            lblWarn.Visible = false;
         }
 
         private void OnRuntimeToggled(object sender, EventArgs e)
@@ -531,7 +542,7 @@ namespace KeySwap
 
             _tray = new NotifyIcon();
             if (appIcon != null) _tray.Icon = appIcon;
-            _tray.Text = "KeySwap — Alt / Ctrl 互换";
+            _tray.Text = "KeySwap — 键盘与小米 Pad 桥接";
             _tray.ContextMenuStrip = _menu;
             _tray.Visible = true;
             _tray.DoubleClick += delegate { ShowMainWindow(); };
@@ -557,6 +568,7 @@ namespace KeySwap
             ShowInTaskbar = true;
             Show();
             if (WindowState == FormWindowState.Minimized) WindowState = FormWindowState.Normal;
+            CenterToScreen();
             Activate();
             BringToFront();
         }
@@ -654,6 +666,7 @@ namespace KeySwap
         {
             base.OnLoad(e);
             ApplyCurrentDpi();
+            CenterToScreen();
         }
 
         protected override void OnShown(EventArgs e)

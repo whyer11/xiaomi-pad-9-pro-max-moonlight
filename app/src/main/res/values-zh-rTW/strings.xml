@@ -276,7 +276,7 @@
     <string name="summary_checkbox_gamepad_motion_fallback">如果您連線的手把或 Android 版本不支援手把感測器，請使用裝置內建的動態感測器。
 \n注意：啟用此選項可能會導致您的手把在主機被辨識為 PlayStation 控制器。</string>
     <string name="title_checkbox_gamepad_motion_fallback">模擬手把動態感測器支援</string>
-    <string name="bridge_title">Moonlight 键盘桥接</string>
+    <string name="bridge_title">键盘桥接与状态</string>
     <string name="bridge_description">集中查看已配置的按键转换，以及 Pad 底层桥接和 Windows Host 的实时运行状态。</string>
     <string name="start_bridge">授权并启动底层桥接</string>
     <string name="pause_bridge">暂停键盘拦截</string>

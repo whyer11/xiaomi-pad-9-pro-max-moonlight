@@ -318,7 +318,7 @@
     <string name="analogscroll_none">None (both sticks move the mouse)</string>
     <string name="analogscroll_right">Right analog stick</string>
     <string name="analogscroll_left">Left analog stick</string>
-    <string name="bridge_title">Moonlight Keyboard Bridge</string>
+    <string name="bridge_title">Keyboard bridge &amp; status</string>
     <string name="bridge_description">Review configured key mappings and live status of the Pad bridge and Windows host.</string>
     <string name="start_bridge">Authorize and start the bridge</string>
     <string name="pause_bridge">Pause keyboard capture</string>
