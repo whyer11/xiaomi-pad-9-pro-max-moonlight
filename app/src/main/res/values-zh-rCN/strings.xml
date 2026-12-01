@@ -59,6 +59,9 @@
     <string name="conn_error_msg"> 启动失败 </string>
     <string name="conn_network_changed">网络变化，正在自动重连…</string>
     <string name="conn_network_reconnect_failed">自动重连失败，请返回列表后重试。</string>
+    <string name="conn_resuming">正在恢复串流…</string>
+    <string name="conn_restore_failed">无法恢复串流，请返回列表后重试。</string>
+    <string name="conn_restore_other_session">电脑上正在运行其他串流，请先在电脑或原设备上结束它。</string>
     <string name="conn_terminated_title"> 连接终结 </string>
     <string name="conn_terminated_msg">连接已被终结.</string>
     <!-- General strings -->

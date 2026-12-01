@@ -91,6 +91,9 @@
     <string name="conn_error_msg">Failed to start</string>
     <string name="conn_network_changed">Network changed. Reconnecting…</string>
     <string name="conn_network_reconnect_failed">Reconnect failed. Return to the computer list and try again.</string>
+    <string name="conn_resuming">Resuming stream…</string>
+    <string name="conn_restore_failed">Unable to resume the stream. Return to the computer list and try again.</string>
+    <string name="conn_restore_other_session">Another stream session is running on the PC. End it on the PC or the original device first.</string>
     <string name="conn_terminated_title">Connection Terminated</string>
     <string name="conn_terminated_msg">The connection was terminated.</string>
     <string name="error_code_prefix">Error code:</string>

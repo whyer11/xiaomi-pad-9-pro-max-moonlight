@@ -34,7 +34,11 @@ import com.limelight.preferences.PreferenceConfiguration;
 import com.limelight.ui.GameGestures;
 import com.limelight.ui.StreamView;
 import com.limelight.utils.Dialog;
+import com.limelight.utils.LaunchSnapshot;
+import com.limelight.utils.PendingResumeStore;
+import com.limelight.utils.ResumeDecision;
 import com.limelight.utils.ServerHelper;
+import com.limelight.utils.SharedPreferencesResumeStorage;
 import com.limelight.utils.ShortcutHelper;
 import com.limelight.utils.SpinnerDialog;
 import com.limelight.utils.UiHelper;
@@ -138,6 +142,16 @@ public class Game extends Activity implements SurfaceHolder.Callback,
     private boolean surfaceCreated = false;
     private boolean attemptedConnection = false;
     private int suppressPipRefCount = 0;
+
+    // Background/lock auto-restore state (see docs/superpowers/plans/2026-12-01-background-resume-plan.md)
+    private PendingResumeStore resumeStore;
+    private boolean autoRestoreMode = false;
+    private boolean resumePending = false;
+    private boolean attemptInFlight = false;
+    private int restoreRetryIndex = 0;
+    private final Handler restoreRetryHandler = new Handler(Looper.getMainLooper());
+    private static final long[] RESTORE_RETRY_DELAYS_MS = {1000, 3000, 5000, 10000, 15000};
+    private boolean willStreamHdr;
     private String pcName;
     private String appName;
     private NvApp app;
@@ -162,6 +176,17 @@ public class Game extends Activity implements SurfaceHolder.Callback,
 
     private MediaCodecDecoderRenderer decoderRenderer;
     private boolean reportedCrash;
+    private final CrashListener crashListener = new CrashListener() {
+        @Override
+        public void notifyCrash(Exception e) {
+            // The MediaCodec instance is going down due to a crash
+            // let's tell the user something when they open the app again
+
+            // We must use commit because the app will crash when we return from this function
+            tombstonePrefs.edit().putInt("CrashCount", tombstonePrefs.getInt("CrashCount", 0) + 1).commit();
+            reportedCrash = true;
+        }
+    };
 
     private WifiManager.WifiLock highPerfWifiLock;
     private WifiManager.WifiLock lowLatencyWifiLock;
@@ -193,6 +218,7 @@ public class Game extends Activity implements SurfaceHolder.Callback,
     public static final String EXTRA_PC_NAME = "PcName";
     public static final String EXTRA_APP_HDR = "HDR";
     public static final String EXTRA_SERVER_CERT = "ServerCert";
+    public static final String EXTRA_AUTO_RESTORE = "AutoRestore";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -224,8 +250,24 @@ public class Game extends Activity implements SurfaceHolder.Callback,
         // Inflate the content
         setContentView(R.layout.activity_game);
 
+        // Determine whether this run is an automatic restore of an interrupted
+        // session. Either the caller marked the intent, or the system recreated
+        // this activity after process death while a resume was pending.
+        resumeStore = new PendingResumeStore(new SharedPreferencesResumeStorage(this));
+        autoRestoreMode = getIntent().getBooleanExtra(EXTRA_AUTO_RESTORE, false);
+        LaunchSnapshot storedResume = resumeStore.peek();
+        if (storedResume != null && storedResume.appId ==
+                getIntent().getIntExtra(EXTRA_APP_ID, StreamConfiguration.INVALID_APP_ID)) {
+            autoRestoreMode = true;
+        }
+        if (!autoRestoreMode) {
+            // A fresh manual session supersedes any stale resume request
+            resumeStore.clear();
+        }
+
         // Start the spinner
-        spinner = SpinnerDialog.displayDialog(this, getResources().getString(R.string.conn_establishing_title),
+        spinner = SpinnerDialog.displayDialog(this,
+                getResources().getString(autoRestoreMode ? R.string.conn_resuming : R.string.conn_establishing_title),
                 getResources().getString(R.string.conn_establishing_msg), true);
 
         // Read the stream preferences
@@ -358,7 +400,7 @@ public class Game extends Activity implements SurfaceHolder.Callback,
         MediaCodecHelper.initialize(this, glPrefs.glRenderer);
 
         // Check if the user has enabled HDR
-        boolean willStreamHdr = false;
+        willStreamHdr = false;
         if (prefConfig.enableHdr) {
             // Start our HDR checklist
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
@@ -391,25 +433,7 @@ public class Game extends Activity implements SurfaceHolder.Callback,
             performanceOverlayView.setVisibility(View.VISIBLE);
         }
 
-        decoderRenderer = new MediaCodecDecoderRenderer(
-                this,
-                prefConfig,
-                new CrashListener() {
-                    @Override
-                    public void notifyCrash(Exception e) {
-                        // The MediaCodec instance is going down due to a crash
-                        // let's tell the user something when they open the app again
-
-                        // We must use commit because the app will crash when we return from this function
-                        tombstonePrefs.edit().putInt("CrashCount", tombstonePrefs.getInt("CrashCount", 0) + 1).commit();
-                        reportedCrash = true;
-                    }
-                },
-                tombstonePrefs.getInt("CrashCount", 0),
-                connMgr.isActiveNetworkMetered(),
-                willStreamHdr,
-                glPrefs.glRenderer,
-                this);
+        decoderRenderer = createDecoderRenderer();
 
         // Don't stream HDR if the decoder can't support it
         if (willStreamHdr && !decoderRenderer.isHevcMain10Hdr10Supported() && !decoderRenderer.isAv1Main10Supported()) {
@@ -1060,6 +1084,7 @@ public class Game extends Activity implements SurfaceHolder.Callback,
         super.onDestroy();
 
         cancelScrollMomentum();
+        restoreRetryHandler.removeCallbacksAndMessages(null);
         unregisterDefaultNetworkWatcher();
 
         if (controllerHandler != null) {
@@ -1102,6 +1127,17 @@ public class Game extends Activity implements SurfaceHolder.Callback,
     }
 
     @Override
+    protected void onStart() {
+        super.onStart();
+
+        // Returning to the foreground with a session we stopped on the way out
+        // (Home, lock screen): resume immediately, with no navigation or delay.
+        if (resumePending) {
+            performResume();
+        }
+    }
+
+    @Override
     protected void onStop() {
         super.onStop();
 
@@ -1112,52 +1148,62 @@ public class Game extends Activity implements SurfaceHolder.Callback,
             virtualController.hide();
         }
 
-        if (conn != null) {
-            int videoFormat = decoderRenderer.getActiveVideoFormat();
+        // Decide before any state is torn down whether this backgrounding
+        // should leave a resume request behind (deliberate exits never do).
+        boolean persistResume = ResumeDecision.shouldPersistResume(
+                isFinishing(), attemptedConnection, displayedFailureDialog);
 
+        if (conn != null && (attemptInFlight || connected)) {
             displayedFailureDialog = true;
             stopConnection();
+        }
 
-            if (prefConfig.enableLatencyToast) {
-                int averageEndToEndLat = decoderRenderer.getAverageEndToEndLatency();
-                int averageDecoderLat = decoderRenderer.getAverageDecoderLatency();
-                String message = null;
-                if (averageEndToEndLat > 0) {
-                    message = getResources().getString(R.string.conn_client_latency)+" "+averageEndToEndLat+" ms";
-                    if (averageDecoderLat > 0) {
-                        message += " ("+getResources().getString(R.string.conn_client_latency_hw)+" "+averageDecoderLat+" ms)";
-                    }
-                }
-                else if (averageDecoderLat > 0) {
-                    message = getResources().getString(R.string.conn_hardware_latency)+" "+averageDecoderLat+" ms";
-                }
+        if (isFinishing()) {
+            // Deliberate end of this run: post-stream toast and tombstone cleanup
+            if (conn != null) {
+                int videoFormat = decoderRenderer.getActiveVideoFormat();
 
-                // Add the video codec to the post-stream toast
-                if (message != null) {
-                    message += " [";
-
-                    if ((videoFormat & MoonBridge.VIDEO_FORMAT_MASK_H264) != 0) {
-                        message += "H.264";
+                if (prefConfig.enableLatencyToast) {
+                    int averageEndToEndLat = decoderRenderer.getAverageEndToEndLatency();
+                    int averageDecoderLat = decoderRenderer.getAverageDecoderLatency();
+                    String message = null;
+                    if (averageEndToEndLat > 0) {
+                        message = getResources().getString(R.string.conn_client_latency)+" "+averageEndToEndLat+" ms";
+                        if (averageDecoderLat > 0) {
+                            message += " ("+getResources().getString(R.string.conn_client_latency_hw)+" "+averageDecoderLat+" ms)";
+                        }
                     }
-                    else if ((videoFormat & MoonBridge.VIDEO_FORMAT_MASK_H265) != 0) {
-                        message += "HEVC";
-                    }
-                    else if ((videoFormat & MoonBridge.VIDEO_FORMAT_MASK_AV1) != 0) {
-                        message += "AV1";
-                    }
-                    else {
-                        message += "UNKNOWN";
+                    else if (averageDecoderLat > 0) {
+                        message = getResources().getString(R.string.conn_hardware_latency)+" "+averageDecoderLat+" ms";
                     }
 
-                    if ((videoFormat & MoonBridge.VIDEO_FORMAT_MASK_10BIT) != 0) {
-                        message += " HDR";
+                    // Add the video codec to the post-stream toast
+                    if (message != null) {
+                        message += " [";
+
+                        if ((videoFormat & MoonBridge.VIDEO_FORMAT_MASK_H264) != 0) {
+                            message += "H.264";
+                        }
+                        else if ((videoFormat & MoonBridge.VIDEO_FORMAT_MASK_H265) != 0) {
+                            message += "HEVC";
+                        }
+                        else if ((videoFormat & MoonBridge.VIDEO_FORMAT_MASK_AV1) != 0) {
+                            message += "AV1";
+                        }
+                        else {
+                            message += "UNKNOWN";
+                        }
+
+                        if ((videoFormat & MoonBridge.VIDEO_FORMAT_MASK_10BIT) != 0) {
+                            message += " HDR";
+                        }
+
+                        message += "]";
                     }
 
-                    message += "]";
-                }
-
-                if (message != null) {
-                    Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+                    if (message != null) {
+                        Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+                    }
                 }
             }
 
@@ -1168,9 +1214,191 @@ public class Game extends Activity implements SurfaceHolder.Callback,
                         .putInt("LastNotifiedCrashCount", 0)
                         .apply();
             }
+
+            resumeStore.clear();
+        }
+        else if (persistResume) {
+            // The system backgrounded us mid-session (Home/lock). Remember it so
+            // coming back - even after process death - restores the same session.
+            resumePending = true;
+            resumeStore.save(snapshotFromIntent(getIntent(), System.currentTimeMillis()));
+        }
+    }
+
+    //
+    // Background/lock auto-restore
+    //
+
+    @Override
+    public void finish() {
+        // Deliberate exit: drop any pending resume right now. The list screen
+        // below sees its onResume before our onStop runs, so clearing there
+        // would be too late and would relaunch us after an intentional exit.
+        resumePending = false;
+        if (resumeStore != null) {
+            resumeStore.clear();
+        }
+        super.finish();
+    }
+
+    /** Snapshot of the extras identifying one stream launch (for persistence). */
+    static LaunchSnapshot snapshotFromIntent(Intent intent, long savedAtMillis) {
+        return new LaunchSnapshot(
+                intent.getStringExtra(EXTRA_HOST),
+                intent.getIntExtra(EXTRA_PORT, NvHTTP.DEFAULT_HTTP_PORT),
+                intent.getIntExtra(EXTRA_HTTPS_PORT, 0),
+                intent.getIntExtra(EXTRA_APP_ID, StreamConfiguration.INVALID_APP_ID),
+                intent.getStringExtra(EXTRA_APP_NAME),
+                intent.getStringExtra(EXTRA_UNIQUEID),
+                intent.getStringExtra(EXTRA_PC_UUID),
+                intent.getStringExtra(EXTRA_PC_NAME),
+                intent.getBooleanExtra(EXTRA_APP_HDR, false),
+                intent.getByteArrayExtra(EXTRA_SERVER_CERT),
+                savedAtMillis);
+    }
+
+    /** Builds a restore-mode Game intent for the stored session. */
+    public static Intent buildRestoreIntent(Context context, LaunchSnapshot snapshot) {
+        Intent intent = new Intent(context, Game.class);
+        intent.putExtra(EXTRA_HOST, snapshot.host);
+        intent.putExtra(EXTRA_PORT, snapshot.port);
+        intent.putExtra(EXTRA_HTTPS_PORT, snapshot.httpsPort);
+        intent.putExtra(EXTRA_APP_ID, snapshot.appId);
+        intent.putExtra(EXTRA_APP_NAME, snapshot.appName);
+        intent.putExtra(EXTRA_UNIQUEID, snapshot.uniqueId);
+        intent.putExtra(EXTRA_PC_UUID, snapshot.pcUuid);
+        intent.putExtra(EXTRA_PC_NAME, snapshot.pcName);
+        intent.putExtra(EXTRA_APP_HDR, snapshot.hdr);
+        if (snapshot.serverCert != null) {
+            intent.putExtra(EXTRA_SERVER_CERT, snapshot.serverCert);
+        }
+        intent.putExtra(EXTRA_AUTO_RESTORE, true);
+        return intent;
+    }
+
+    /**
+     * If a backgrounded session is waiting to be restored (including after
+     * process death), immediately launch Game to restore it. Called when the
+     * list screens become the foreground.
+     */
+    public static void maybeLaunchPendingRestore(Activity activity) {
+        PendingResumeStore store =
+                new PendingResumeStore(new SharedPreferencesResumeStorage(activity));
+        LaunchSnapshot snapshot = store.peek();
+        if (snapshot == null) {
+            return;
+        }
+        try {
+            activity.startActivity(buildRestoreIntent(activity, snapshot));
+        } catch (RuntimeException e) {
+            // Never let a stale entry loop the list screen
+            e.printStackTrace();
+            store.clear();
+        }
+    }
+
+    /**
+     * Rebuilds the decoder + connection attempt for the same launch, right now.
+     * Called from onStart() when a backgrounded session wants resuming, and by
+     * the network-switch reconnect path. No probing, no artificial delay.
+     */
+    private void performResume() {
+        resumePending = false;
+
+        if (connected || attemptInFlight) {
+            // Already running (e.g. the network-switch path beat us to it)
+            return;
         }
 
+        restoreRetryIndex = 0;
+        displayedFailureDialog = false;
+        autoRestoreMode = true;
+        attemptedConnection = false;
+
+        // Fresh decoder for a clean codec state; the connection object is reused.
+        decoderRenderer = createDecoderRenderer();
+        conn.setAutoRestore(true);
+
+        spinner = SpinnerDialog.displayDialog(this,
+                getResources().getString(R.string.conn_resuming),
+                getResources().getString(R.string.conn_establishing_msg), true);
+
+        if (streamView.getHolder().getSurface().isValid()) {
+            startConnectionAttempt();
+        }
+        // else surfaceChanged() starts the attempt once the surface is back
+    }
+
+    /** One connection attempt for the current decoder/conn pair. */
+    private void startConnectionAttempt() {
+        if (attemptedConnection) {
+            return;
+        }
+        attemptedConnection = true;
+        attemptInFlight = true;
+
+        // Update GameManager state to indicate we're "loading" while connecting
+        UiHelper.notifyStreamConnecting(Game.this);
+
+        decoderRenderer.setRenderTarget(streamView.getHolder());
+        conn.setAutoRestore(autoRestoreMode);
+        conn.start(new AndroidAudioRenderer(Game.this, prefConfig.enableAudioFx),
+                decoderRenderer, Game.this);
+    }
+
+    /**
+     * A restore attempt failed. Retry patiently and silently - the host may be
+     * temporarily unresponsive (observed: 7s+ request timeouts after Steam
+     * session teardown) - and only surface an error when retries are exhausted.
+     */
+    private void scheduleRestoreRetry() {
+        if (isFinishing()) {
+            return;
+        }
+        if (restoreRetryIndex >= RESTORE_RETRY_DELAYS_MS.length) {
+            giveUpRestore();
+            return;
+        }
+
+        long delay = RESTORE_RETRY_DELAYS_MS[restoreRetryIndex++];
+        restoreRetryHandler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                if (isFinishing() || connected || attemptInFlight) {
+                    return;
+                }
+                LimeLog.info("Retrying stream restore, attempt " + (restoreRetryIndex + 1));
+                attemptedConnection = false;
+                decoderRenderer = createDecoderRenderer();
+                if (streamView.getHolder().getSurface().isValid()) {
+                    startConnectionAttempt();
+                }
+                // else surfaceChanged() starts the attempt once the surface is back
+            }
+        }, delay);
+    }
+
+    private void giveUpRestore() {
+        resumePending = false;
+        displayedFailureDialog = true;
+        resumeStore.clear();
+        Toast.makeText(this,
+                getResources().getString(R.string.conn_restore_failed), Toast.LENGTH_LONG).show();
         finish();
+    }
+
+    private MediaCodecDecoderRenderer createDecoderRenderer() {
+        ConnectivityManager connMgr = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+        GlPreferences glPrefs = GlPreferences.readPreferences(this);
+        return new MediaCodecDecoderRenderer(
+                this,
+                prefConfig,
+                crashListener,
+                tombstonePrefs.getInt("CrashCount", 0),
+                connMgr.isActiveNetworkMetered(),
+                willStreamHdr,
+                glPrefs.glRenderer,
+                this);
     }
 
     private void setInputGrabState(boolean grab) {
@@ -1346,28 +1574,10 @@ public class Game extends Activity implements SurfaceHolder.Callback,
                     finish();
                     return;
                 }
-                LimeLog.info("Network validated; relaunching Game to reconnect");
-                relaunchGameForReconnect();
+                LimeLog.info("Network validated; resuming stream");
+                performResume();
             }
         });
-    }
-
-    private void relaunchGameForReconnect() {
-        Intent restart = new Intent(getIntent());
-        restart.setClass(this, Game.class);
-        restart.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
-        // Drop any singleTop reuse so we always get a fresh Game + NvConnection.
-        restart.setAction(Intent.ACTION_MAIN);
-        finish();
-        try {
-            startActivity(restart);
-        } catch (RuntimeException e) {
-            e.printStackTrace();
-            Toast.makeText(this,
-                    getResources().getString(R.string.conn_network_reconnect_failed),
-                    Toast.LENGTH_LONG).show();
-        }
-        overridePendingTransition(0, 0);
     }
 
     private void cancelScrollMomentum() {
@@ -2540,8 +2750,9 @@ public class Game extends Activity implements SurfaceHolder.Callback,
     }
 
     private void stopConnection() {
-        if (connecting || connected) {
+        if (connecting || connected || attemptInFlight) {
             connecting = connected = false;
+            attemptInFlight = false;
             updatePipAutoEnter();
 
             controllerHandler.stop();
@@ -2564,6 +2775,20 @@ public class Game extends Activity implements SurfaceHolder.Callback,
 
     @Override
     public void stageFailed(final String stage, final int portFlags, final int errorCode) {
+        attemptInFlight = false;
+
+        if (autoRestoreMode) {
+            // Restore attempts fail silently with patient retries instead of
+            // an error dialog (the host may just be temporarily unreachable).
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    scheduleRestoreRetry();
+                }
+            });
+            return;
+        }
+
         // Perform a connection test if the failure could be due to a blocked port
         // This does network I/O, so don't do it on the main thread.
         final int portTestResult = MoonBridge.testClientConnectivity(ServerHelper.CONNECTION_TEST_SERVER, 443, portFlags);
@@ -2604,6 +2829,19 @@ public class Game extends Activity implements SurfaceHolder.Callback,
 
     @Override
     public void connectionTerminated(final int errorCode) {
+        attemptInFlight = false;
+
+        if (autoRestoreMode) {
+            // Restore-mode termination: keep retrying silently
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    scheduleRestoreRetry();
+                }
+            });
+            return;
+        }
+
         // Perform a connection test if the failure could be due to a blocked port
         // This does network I/O, so don't do it on the main thread.
         final int portFlags = MoonBridge.getPortFlagsFromTerminationErrorCode(errorCode);
@@ -2727,6 +2965,9 @@ public class Game extends Activity implements SurfaceHolder.Callback,
 
                 connected = true;
                 connecting = false;
+                attemptInFlight = false;
+                restoreRetryIndex = 0;
+                resumeStore.clear();
                 updatePipAutoEnter();
 
                 // Hide the mouse cursor now after a short delay.
@@ -2766,6 +3007,12 @@ public class Game extends Activity implements SurfaceHolder.Callback,
 
     @Override
     public void displayMessage(final String message) {
+        if (autoRestoreMode && !connected) {
+            // Restore attempts retry silently; host-side messages here can be
+            // misleading while the host is unreachable (e.g. "not paired").
+            LimeLog.info("Suppressed message during restore: " + message);
+            return;
+        }
         runOnUiThread(new Runnable() {
             @Override
             public void run() {
@@ -2776,6 +3023,10 @@ public class Game extends Activity implements SurfaceHolder.Callback,
 
     @Override
     public void displayTransientMessage(final String message) {
+        if (autoRestoreMode && !connected) {
+            LimeLog.info("Suppressed message during restore: " + message);
+            return;
+        }
         if (!prefConfig.disableWarnings) {
             runOnUiThread(new Runnable() {
                 @Override
@@ -2822,15 +3073,12 @@ public class Game extends Activity implements SurfaceHolder.Callback,
             throw new IllegalStateException("Surface changed before creation!");
         }
 
+        // Always rebind the render target; this also fires again after the
+        // surface is recreated when returning from background.
+        decoderRenderer.setRenderTarget(holder);
+
         if (!attemptedConnection) {
-            attemptedConnection = true;
-
-            // Update GameManager state to indicate we're "loading" while connecting
-            UiHelper.notifyStreamConnecting(Game.this);
-
-            decoderRenderer.setRenderTarget(holder);
-            conn.start(new AndroidAudioRenderer(Game.this, prefConfig.enableAudioFx),
-                    decoderRenderer, Game.this);
+            startConnectionAttempt();
         }
     }
 

@@ -29,6 +29,7 @@ import javax.crypto.SecretKey;
 import org.xmlpull.v1.XmlPullParserException;
 
 import com.limelight.LimeLog;
+import com.limelight.R;
 import com.limelight.nvstream.av.audio.AudioRenderer;
 import com.limelight.nvstream.av.video.VideoDecoderRenderer;
 import com.limelight.nvstream.http.ComputerDetails;
@@ -48,6 +49,9 @@ public class NvConnection {
     private static Semaphore connectionAllowed = new Semaphore(1);
     private final boolean isMonkey;
     private final Context appContext;
+    // Set by stop() so a start() thread that is still in the HTTP phase aborts
+    // instead of bringing up a connection we already asked to stop.
+    private volatile boolean stopRequested = false;
 
     public NvConnection(Context appContext, ComputerDetails.AddressTuple host, int httpsPort, String uniqueId, StreamConfiguration config, LimelightCryptoProvider cryptoProvider, X509Certificate serverCert)
     {
@@ -87,6 +91,8 @@ public class NvConnection {
     }
 
     public void stop() {
+        stopRequested = true;
+
         // Interrupt any pending connection. This is thread-safe.
         MoonBridge.interruptConnection();
 
@@ -99,6 +105,14 @@ public class NvConnection {
 
         // Now a pending connection can be processed
         connectionAllowed.release();
+    }
+
+    /**
+     * Marks the next start() attempt as an automatic restore of a previously
+     * interrupted session. Must be called before start().
+     */
+    public void setAutoRestore(boolean autoRestore) {
+        this.context.autoRestore = autoRestore;
     }
 
     private InetAddress resolveServerAddress() throws IOException {
@@ -307,40 +321,51 @@ public class NvConnection {
             }
         }
         
-        // If there's a game running, resume it
-        if (h.getCurrentGame(serverInfo) != 0) {
-            try {
-                if (h.getCurrentGame(serverInfo) == app.getAppId()) {
+        // Decide between resuming a running session, launching this app fresh,
+        // or (for normal launches only) replacing our own previous session.
+        int currentGame = h.getCurrentGame(serverInfo);
+        RestoreModeDecision.Action action = RestoreModeDecision.decide(
+                context.autoRestore, currentGame != 0, currentGame == app.getAppId());
+
+        switch (action) {
+            case ABORT_OTHER_SESSION:
+                context.connListener.displayMessage(
+                        appContext.getString(R.string.conn_restore_other_session));
+                return false;
+
+            case LAUNCH_SAME_APP:
+                return launchNotRunningApp(h, context);
+
+            case QUIT_AND_LAUNCH:
+                return quitAndLaunch(h, context);
+
+            case RESUME:
+            default:
+                try {
                     if (!h.launchApp(context, "resume", app.getAppId(), context.negotiatedHdr)) {
                         context.connListener.displayMessage("Failed to resume existing session");
                         return false;
                     }
-                } else {
-                    return quitAndLaunch(h, context);
+                } catch (HostHttpResponseException e) {
+                    if (e.getErrorCode() == 470) {
+                        // This is the error you get when you try to resume a session that's not yours.
+                        // Because this is fairly common, we'll display a more detailed message.
+                        context.connListener.displayMessage("This session wasn't started by this device," +
+                                " so it cannot be resumed. End streaming on the original " +
+                                "device or the PC itself and try again. (Error code: "+e.getErrorCode()+")");
+                        return false;
+                    }
+                    else if (e.getErrorCode() == 525) {
+                        context.connListener.displayMessage("The application is minimized. Resume it on the PC manually or " +
+                                "quit the session and start streaming again.");
+                        return false;
+                    } else {
+                        throw e;
+                    }
                 }
-            } catch (HostHttpResponseException e) {
-                if (e.getErrorCode() == 470) {
-                    // This is the error you get when you try to resume a session that's not yours.
-                    // Because this is fairly common, we'll display a more detailed message.
-                    context.connListener.displayMessage("This session wasn't started by this device," +
-                            " so it cannot be resumed. End streaming on the original " +
-                            "device or the PC itself and try again. (Error code: "+e.getErrorCode()+")");
-                    return false;
-                }
-                else if (e.getErrorCode() == 525) {
-                    context.connListener.displayMessage("The application is minimized. Resume it on the PC manually or " +
-                            "quit the session and start streaming again.");
-                    return false;
-                } else {
-                    throw e;
-                }
-            }
-            
-            LimeLog.info("Resumed existing game session");
-            return true;
-        }
-        else {
-            return launchNotRunningApp(h, context);
+
+                LimeLog.info("Resumed existing game session");
+                return true;
         }
     }
 
@@ -381,6 +406,8 @@ public class NvConnection {
 
     public void start(final AudioRenderer audioRenderer, final VideoDecoderRenderer videoDecoderRenderer, final NvConnectionListener connectionListener)
     {
+        stopRequested = false;
+
         new Thread(new Runnable() {
             public void run() {
                 context.connListener = connectionListener;
@@ -429,6 +456,15 @@ public class NvConnection {
                 // Moonlight-core is not thread-safe with respect to connection start and stop, so
                 // we must not invoke that functionality in parallel.
                 synchronized (MoonBridge.class) {
+                    if (stopRequested) {
+                        // stop() was called while we were still in the HTTP phase.
+                        // Do not bring up a connection that was already cancelled,
+                        // but report the failure so callers can retry or clean up.
+                        connectionAllowed.release();
+                        context.connListener.stageFailed(appName, 0, 0);
+                        return;
+                    }
+
                     MoonBridge.setupBridge(videoDecoderRenderer, audioRenderer, connectionListener);
                     int ret = MoonBridge.startConnection(context.serverAddress.address,
                             context.serverAppVersion, context.serverGfeVersion, context.rtspSessionUrl,

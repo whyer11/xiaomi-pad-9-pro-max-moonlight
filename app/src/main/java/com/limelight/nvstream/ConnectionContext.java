@@ -31,4 +31,9 @@ public class ConnectionContext {
     public int negotiatedPacketSize;
 
     public int videoCapabilities;
+
+    // True when this attempt is an automatic restore of a backgrounded/locked
+    // session. Restores must land on the same app and must never quit a
+    // session they do not own (see RestoreModeDecision).
+    public boolean autoRestore;
 }

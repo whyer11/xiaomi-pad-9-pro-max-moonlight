@@ -306,6 +306,9 @@ public class PcView extends Activity implements AdapterFragmentCallbacks {
         // Display a decoder crash notification if we've returned after a crash
         UiHelper.showDecoderCrashDialog(this);
 
+        // A backgrounded/locked session is waiting to be restored: do it now
+        Game.maybeLaunchPendingRestore(this);
+
         inForeground = true;
         startComputerUpdates();
     }
