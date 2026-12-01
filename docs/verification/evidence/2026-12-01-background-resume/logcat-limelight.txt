@@ -1,0 +1,1115 @@
+12-01 08:29:34.650 I/com.limelight.LimeLog(29824): NSD: Service discovery stopped
+12-01 08:29:34.665 I/com.limelight.LimeLog(29824): Art scaling divisor: 1.0
+12-01 08:29:34.666 I/com.limelight.LimeLog(29824): Loaded applist from cache
+12-01 08:29:34.668 I/com.limelight.LimeLog(29824): NSD: Service discovery started
+12-01 08:29:34.668 I/com.limelight.LimeLog(29824): NSD: Machine appeared: DESKTOP-C63PMNP
+12-01 08:29:34.669 I/com.limelight.LimeLog(29824): NSD: Machine resolved: DESKTOP-C63PMNP
+12-01 08:29:34.669 I/com.limelight.LimeLog(29824): mDNS: DESKTOP-C63PMNP has 1 IPv4 addresses
+12-01 08:29:34.669 I/com.limelight.LimeLog(29824): mDNS: DESKTOP-C63PMNP has 4 IPv6 addresses
+12-01 08:29:34.669 I/com.limelight.LimeLog(29824): Found link-local address: fe80::96ad:9725:ca1e:2810%wlan0
+12-01 08:29:34.669 I/com.limelight.LimeLog(29824): Ignoring non-matching global address: 2408:8240:e18:c6c0::1001
+12-01 08:29:34.669 I/com.limelight.LimeLog(29824): Ignoring non-matching global address: 2408:8240:e19:4000:a42:27d5:c500:9bc4
+12-01 08:29:34.669 I/com.limelight.LimeLog(29824): Ignoring non-matching global address: 2408:8240:e19:4000:fc42:cea6:802e:6519
+12-01 08:29:34.669 I/com.limelight.LimeLog(29824): Ignoring non-global address: fe80::96ad:9725:ca1e:2810%wlan0
+12-01 08:29:34.707 I/com.limelight.LimeLog(29824): LRU cache hit for tuple: (3390DB54-128E-242E-6E84-105C60B55F23, 881448767)
+12-01 08:29:34.707 I/com.limelight.LimeLog(29824): LRU cache hit for tuple: (3390DB54-128E-242E-6E84-105C60B55F23, 881448767)
+12-01 08:29:34.720 I/com.limelight.LimeLog(29824): https://192.168.0.115:47984/applist?uniqueid=0123456789ABCDEF&uuid=36a52770-5de4-4ebf-a3c6-54b43ba30eaf -> <?xml version="1.0" encoding="utf-8"?>
+12-01 08:29:34.720 I/com.limelight.LimeLog(29824): <root status_code="200"><App><IsHdrSupported>1</IsHdrSupported><AppTitle>Desktop</AppTitle><ID>881448767</ID></App><App><IsHdrSupported>1</IsHdrSupported><AppTitle>Steam Big Picture</AppTitle><ID>1093255277</ID></App></root>
+12-01 08:30:04.761 I/com.limelight.LimeLog(29824): https://192.168.0.115:47984/applist?uniqueid=0123456789ABCDEF&uuid=07ffd5c0-48e1-42d3-8289-8287ce47d5f5 -> <?xml version="1.0" encoding="utf-8"?>
+12-01 08:30:04.761 I/com.limelight.LimeLog(29824): <root status_code="200"><App><IsHdrSupported>1</IsHdrSupported><AppTitle>Desktop</AppTitle><ID>881448767</ID></App><App><IsHdrSupported>1</IsHdrSupported><AppTitle>Steam Big Picture</AppTitle><ID>1093255277</ID></App></root>
+12-01 08:30:23.966 I/com.limelight.LimeLog(29824): NSD: Service discovery stopped
+12-01 08:30:23.974 I/com.limelight.LimeLog(29824): Using Android O+ native mouse capture
+12-01 08:30:23.976 I/com.limelight.LimeLog(29824): Examining decoder capabilities of c2.xring.avc.decoder (round 1)
+12-01 08:30:23.976 I/com.limelight.LimeLog(29824): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:30:23.976 I/com.limelight.LimeLog(29824): Decoder c2.xring.avc.decoder supports required profile
+12-01 08:30:23.976 I/com.limelight.LimeLog(29824): Selected AVC decoder: c2.xring.avc.decoder
+12-01 08:30:23.976 I/com.limelight.LimeLog(29824): Examining decoder capabilities of c2.xring.hevc.decoder (round 1)
+12-01 08:30:23.976 I/com.limelight.LimeLog(29824): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:30:23.976 I/com.limelight.LimeLog(29824): Media performance class: 0
+12-01 08:30:23.976 I/com.limelight.LimeLog(29824): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:30:23.976 I/com.limelight.LimeLog(29824): Allowing HEVC based on FEATURE_LowLatency support
+12-01 08:30:23.976 I/com.limelight.LimeLog(29824): Selected HEVC decoder: c2.xring.hevc.decoder
+12-01 08:30:23.976 I/com.limelight.LimeLog(29824): Examining decoder capabilities of c2.xring.av1.decoder (round 1)
+12-01 08:30:23.976 I/com.limelight.LimeLog(29824): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:30:23.976 I/com.limelight.LimeLog(29824): Found AV1 decoder, but it's not whitelisted - c2.xring.av1.decoder
+12-01 08:30:23.976 I/com.limelight.LimeLog(29824): Forcing AV1 enabled despite non-whitelisted decoder
+12-01 08:30:23.976 I/com.limelight.LimeLog(29824): Selected AV1 decoder: c2.xring.av1.decoder
+12-01 08:30:23.977 I/com.limelight.LimeLog(29824): Decoder c2.xring.avc.decoder will use direct submit
+12-01 08:30:23.977 I/com.limelight.LimeLog(29824): Decoder c2.xring.avc.decoder wants 1 slices per frame
+12-01 08:30:23.977 I/com.limelight.LimeLog(29824): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:30:23.977 I/com.limelight.LimeLog(29824): Enabling HEVC RFI based on low latency option support
+12-01 08:30:23.977 I/com.limelight.LimeLog(29824): Decoder c2.xring.hevc.decoder will use reference frame invalidation for HEVC
+12-01 08:30:23.977 I/com.limelight.LimeLog(29824): Decoder c2.xring.hevc.decoder wants 1 slices per frame
+12-01 08:30:23.977 I/com.limelight.LimeLog(29824): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:30:23.977 I/com.limelight.LimeLog(29824): Enabling AV1 RFI based on low latency option support
+12-01 08:30:23.977 I/com.limelight.LimeLog(29824): Decoder c2.xring.av1.decoder will use reference frame invalidation for AV1
+12-01 08:30:23.977 I/com.limelight.LimeLog(29824): Requesting 1 slices per frame
+12-01 08:30:23.977 I/com.limelight.LimeLog(29824): Enumerated 0 gamepads
+12-01 08:30:23.977 I/com.limelight.LimeLog(29824): Current display mode: 2272x3408x120.00001
+12-01 08:30:23.977 I/com.limelight.LimeLog(29824): Examining display mode: 2272x3408x120.00001
+12-01 08:30:23.977 I/com.limelight.LimeLog(29824): Examining display mode: 2272x3408x144.00002
+12-01 08:30:23.977 I/com.limelight.LimeLog(29824): Examining display mode: 2272x3408x90.0
+12-01 08:30:23.977 I/com.limelight.LimeLog(29824): Examining display mode: 2272x3408x60.000004
+12-01 08:30:23.977 I/com.limelight.LimeLog(29824): Examining display mode: 2272x3408x50.0
+12-01 08:30:23.977 I/com.limelight.LimeLog(29824): Examining display mode: 2272x3408x48.000004
+12-01 08:30:23.977 I/com.limelight.LimeLog(29824): Examining display mode: 2272x3408x30.000002
+12-01 08:30:23.977 I/com.limelight.LimeLog(29824): Best display mode: 2272x3408x144.00002
+12-01 08:30:23.977 I/com.limelight.LimeLog(29824): Using setFrameRate() instead of preferredDisplayModeId due to matching resolution
+12-01 08:30:23.977 I/com.limelight.LimeLog(29824): Display refresh rate: 120.00001
+12-01 08:30:23.979 I/com.limelight.LimeLog(29824): Enumerated 0 gamepads
+12-01 08:30:25.509 I/com.limelight.LimeLog(29824): https://192.168.0.115:47984/resume?appid=881448767&mode=3408x2272x144&additionalStates=1&sops=1&rikey=0E048A9FE4EDCDEE87C1799D86E07801&rikeyid=-635002920&localAudioPlayMode=0&surroundAudioInfo=196610&remoteControllersBitmap=0&gcmap=0&gcpersist=0&corever=1&uniqueid=0123456789ABCDEF&uuid=fbd8b8a4-41dd-473f-8f0d-8121e2c9000b -> <?xml version="1.0" encoding="utf-8"?>
+12-01 08:30:25.509 I/com.limelight.LimeLog(29824): <root status_code="200"><sessionUrl0>rtspenc://192.168.0.115:48010</sessionUrl0><resume>1</resume></root>
+12-01 08:30:25.509 I/com.limelight.LimeLog(29824): Resumed existing game session
+12-01 08:30:25.510 I/moonlight-common-c(29824): RTSP port: 48010
+12-01 08:30:25.510 I/moonlight-common-c(29824): Initializing platform...
+12-01 08:30:25.510 I/moonlight-common-c(29824): done
+12-01 08:30:25.510 I/moonlight-common-c(29824): Resolving host name...
+12-01 08:30:25.511 I/moonlight-common-c(29824): done
+12-01 08:30:25.511 I/moonlight-common-c(29824): Initializing audio stream...
+12-01 08:30:25.512 I/moonlight-common-c(29824): done
+12-01 08:30:25.512 I/moonlight-common-c(29824): Starting RTSP handshake...
+12-01 08:30:25.525 I/moonlight-common-c(29824): Reference frame invalidation is not supported by this host
+12-01 08:30:25.533 I/moonlight-common-c(29824): Audio port: 48000
+12-01 08:30:25.541 I/moonlight-common-c(29824): Video port: 47998
+12-01 08:30:25.550 I/moonlight-common-c(29824): Control port: 47999
+12-01 08:30:25.573 I/moonlight-common-c(29824): done
+12-01 08:30:25.573 I/moonlight-common-c(29824): Initializing control stream...
+12-01 08:30:25.573 I/moonlight-common-c(29824): done
+12-01 08:30:25.574 I/moonlight-common-c(29824): Initializing video stream...
+12-01 08:30:25.574 I/moonlight-common-c(29824): done
+12-01 08:30:25.574 I/moonlight-common-c(29824): Initializing input stream...
+12-01 08:30:25.574 I/moonlight-common-c(29824): done
+12-01 08:30:25.574 I/moonlight-common-c(29824): Starting control stream...
+12-01 08:30:25.578 I/moonlight-common-c(29824): done
+12-01 08:30:25.578 I/moonlight-common-c(29824): Starting video stream...
+12-01 08:30:25.578 I/com.limelight.LimeLog(29824): Adaptive playback supported (FEATURE_AdaptivePlayback)
+12-01 08:30:25.578 I/com.limelight.LimeLog(29824): Decoder supports fused IDR frames (FEATURE_AdaptivePlayback)
+12-01 08:30:25.578 I/com.limelight.LimeLog(29824): Decoder configuration try: 0
+12-01 08:30:25.579 I/com.limelight.LimeLog(29824): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:30:25.611 I/com.limelight.LimeLog(29824): Configuring with format: {max-height=2272, color-transfer=3, max-width=3408, low-latency=1, mime=video/av01, width=3408, color-range=2, frame-rate=144, color-standard=1, height=2272}
+12-01 08:30:25.619 I/com.limelight.LimeLog(29824): Input format: {crop-right=175, crop-bottom=143, level=65536, mime=video/av01, profile=1, width=3408, crop-left=0, priority=-1, crop-top=0, frame-rate=144, max-input-size=12582912, height=2272}
+12-01 08:30:25.630 I/com.limelight.LimeLog(29824): Using codec c2.xring.av1.decoder for hardware decoding video/av01
+12-01 08:30:25.630 I/moonlight-common-c(29824): Selected receive buffer size: 2883584
+12-01 08:30:25.630 I/moonlight-common-c(29824): Actual receive buffer size: 5767168
+12-01 08:30:25.631 I/moonlight-common-c(29824): done
+12-01 08:30:25.631 I/moonlight-common-c(29824): Starting audio stream...
+12-01 08:30:25.631 I/com.limelight.LimeLog(29824): Audio channel config: 0xC
+12-01 08:30:25.645 I/com.limelight.LimeLog(29824): Audio track configuration: 1920 true
+12-01 08:30:25.645 I/moonlight-common-c(29824): done
+12-01 08:30:25.645 I/moonlight-common-c(29824): Starting input stream...
+12-01 08:30:25.645 I/moonlight-common-c(29824): done
+12-01 08:30:25.790 I/com.limelight.LimeLog(29824): Display HDR mode: disabled
+12-01 08:30:25.985 I/moonlight-common-c(29824): Received first video packet after 300 ms
+12-01 08:30:26.011 I/com.limelight.LimeLog(29824): Output format changed
+12-01 08:30:26.012 I/com.limelight.LimeLog(29824): New output format: {vendor.x.ext.vpu.surface.info.tuner.isSurface=1, max-height=2272, crop-right=3407, vendor.x.ext.vpu.surface.info.tuner.surfaceUsage=2304, vendor.x.ext.vdec.AppInfo.tuner.app-name=com.limelight.workbuddy.debug, sar-width=1, color-format=2130708361, mime=video/raw, hdr-static-info=java.nio.HeapByteBuffer[pos=0 lim=25 cap=25], priority=-1, color-standard=1, color-transfer=3, sar-height=1, hdr10-plus-info=java.nio.HeapByteBuffer[pos=0 lim=0 cap=0], crop-bottom=2271, max-width=3408, width=3408, crop-left=0, color-range=2, crop-top=0, rotation-degrees=0, frame-rate=144, height=2272}
+12-01 08:30:26.077 I/moonlight-common-c(29824): Received first audio packet after 400 ms
+12-01 08:30:26.077 I/moonlight-common-c(29824): Initial audio resync period: 500 milliseconds
+12-01 08:30:42.529 I/moonlight-common-c(29824): Stopping input stream...
+12-01 08:30:42.530 I/moonlight-common-c(29824): done
+12-01 08:30:42.530 I/moonlight-common-c(29824): Stopping audio stream...
+12-01 08:30:42.539 I/moonlight-common-c(29824): done
+12-01 08:30:42.539 I/moonlight-common-c(29824): Stopping video stream...
+12-01 08:30:42.540 I/moonlight-common-c(29824): ENet wait interrupted
+12-01 08:30:42.540 I/moonlight-common-c(29824): Control stream connection failed: 4
+12-01 08:30:42.553 I/moonlight-common-c(29824): done
+12-01 08:30:42.553 I/moonlight-common-c(29824): Stopping control stream...
+12-01 08:30:42.592 I/moonlight-common-c(29824): ENet peer acknowledged disconnection
+12-01 08:30:42.592 I/moonlight-common-c(29824): done
+12-01 08:30:42.592 I/moonlight-common-c(29824): Cleaning up input stream...
+12-01 08:30:42.592 I/moonlight-common-c(29824): done
+12-01 08:30:42.592 I/moonlight-common-c(29824): Cleaning up video stream...
+12-01 08:30:42.592 I/moonlight-common-c(29824): done
+12-01 08:30:42.592 I/moonlight-common-c(29824): Cleaning up control stream...
+12-01 08:30:42.592 I/moonlight-common-c(29824): done
+12-01 08:30:42.592 I/moonlight-common-c(29824): Cleaning up audio stream...
+12-01 08:30:42.640 I/moonlight-common-c(29824): done
+12-01 08:30:42.640 I/moonlight-common-c(29824): Cleaning up platform...
+12-01 08:30:42.640 I/moonlight-common-c(29824): done
+12-01 08:31:07.052 I/com.limelight.LimeLog(29824): Cached GL Renderer: Mali-G2-Ultra-NX MC16
+12-01 08:31:07.070 I/com.limelight.LimeLog(29824): Timing out polled state for Stream-PC
+12-01 08:31:07.072 I/com.limelight.LimeLog(29824): NSD: Service discovery started
+12-01 08:31:07.080 I/com.limelight.LimeLog(29824): NSD: Machine appeared: DESKTOP-C63PMNP
+12-01 08:31:07.081 I/com.limelight.LimeLog(29824): NSD: Machine resolved: DESKTOP-C63PMNP
+12-01 08:31:07.081 I/com.limelight.LimeLog(29824): mDNS: DESKTOP-C63PMNP has 1 IPv4 addresses
+12-01 08:31:07.081 I/com.limelight.LimeLog(29824): mDNS: DESKTOP-C63PMNP has 4 IPv6 addresses
+12-01 08:31:07.081 I/com.limelight.LimeLog(29824): Found link-local address: fe80::96ad:9725:ca1e:2810%wlan0
+12-01 08:31:07.081 I/com.limelight.LimeLog(29824): Ignoring non-matching global address: 2408:8240:e18:c6c0::1001
+12-01 08:31:07.081 I/com.limelight.LimeLog(29824): Ignoring non-matching global address: 2408:8240:e19:4000:a42:27d5:c500:9bc4
+12-01 08:31:07.081 I/com.limelight.LimeLog(29824): Ignoring non-matching global address: 2408:8240:e19:4000:fc42:cea6:802e:6519
+12-01 08:31:07.081 I/com.limelight.LimeLog(29824): Ignoring non-global address: fe80::96ad:9725:ca1e:2810%wlan0
+12-01 08:31:14.715 I/com.limelight.LimeLog(29824): NSD: Service discovery stopped
+12-01 08:31:14.731 I/com.limelight.LimeLog(29824): Art scaling divisor: 1.0
+12-01 08:31:14.733 I/com.limelight.LimeLog(29824): Loaded applist from cache
+12-01 08:31:14.734 I/com.limelight.LimeLog(29824): NSD: Service discovery started
+12-01 08:31:14.734 I/com.limelight.LimeLog(29824): NSD: Machine appeared: DESKTOP-C63PMNP
+12-01 08:31:14.734 I/com.limelight.LimeLog(29824): NSD: Machine resolved: DESKTOP-C63PMNP
+12-01 08:31:14.734 I/com.limelight.LimeLog(29824): mDNS: DESKTOP-C63PMNP has 1 IPv4 addresses
+12-01 08:31:14.734 I/com.limelight.LimeLog(29824): mDNS: DESKTOP-C63PMNP has 4 IPv6 addresses
+12-01 08:31:14.734 I/com.limelight.LimeLog(29824): Found link-local address: fe80::96ad:9725:ca1e:2810%wlan0
+12-01 08:31:14.734 I/com.limelight.LimeLog(29824): Ignoring non-matching global address: 2408:8240:e18:c6c0::1001
+12-01 08:31:14.734 I/com.limelight.LimeLog(29824): Ignoring non-matching global address: 2408:8240:e19:4000:a42:27d5:c500:9bc4
+12-01 08:31:14.734 I/com.limelight.LimeLog(29824): Ignoring non-matching global address: 2408:8240:e19:4000:fc42:cea6:802e:6519
+12-01 08:31:14.734 I/com.limelight.LimeLog(29824): Ignoring non-global address: fe80::96ad:9725:ca1e:2810%wlan0
+12-01 08:31:14.773 I/com.limelight.LimeLog(29824): LRU cache hit for tuple: (3390DB54-128E-242E-6E84-105C60B55F23, 881448767)
+12-01 08:31:14.773 I/com.limelight.LimeLog(29824): LRU cache hit for tuple: (3390DB54-128E-242E-6E84-105C60B55F23, 881448767)
+12-01 08:31:14.791 I/com.limelight.LimeLog(29824): https://192.168.0.115:47984/applist?uniqueid=0123456789ABCDEF&uuid=f6bd7ea7-b25a-4f7e-b6dd-76f17637b825 -> <?xml version="1.0" encoding="utf-8"?>
+12-01 08:31:14.791 I/com.limelight.LimeLog(29824): <root status_code="200"><App><IsHdrSupported>1</IsHdrSupported><AppTitle>Desktop</AppTitle><ID>881448767</ID></App><App><IsHdrSupported>1</IsHdrSupported><AppTitle>Steam Big Picture</AppTitle><ID>1093255277</ID></App></root>
+12-01 08:31:18.020 I/com.limelight.LimeLog(29824): NSD: Service discovery stopped
+12-01 08:31:18.030 I/com.limelight.LimeLog(29824): Using Android O+ native mouse capture
+12-01 08:31:18.032 I/com.limelight.LimeLog(29824): Examining decoder capabilities of c2.xring.avc.decoder (round 1)
+12-01 08:31:18.032 I/com.limelight.LimeLog(29824): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:31:18.032 I/com.limelight.LimeLog(29824): Decoder c2.xring.avc.decoder supports required profile
+12-01 08:31:18.032 I/com.limelight.LimeLog(29824): Selected AVC decoder: c2.xring.avc.decoder
+12-01 08:31:18.033 I/com.limelight.LimeLog(29824): Examining decoder capabilities of c2.xring.hevc.decoder (round 1)
+12-01 08:31:18.033 I/com.limelight.LimeLog(29824): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:31:18.033 I/com.limelight.LimeLog(29824): Media performance class: 0
+12-01 08:31:18.033 I/com.limelight.LimeLog(29824): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:31:18.033 I/com.limelight.LimeLog(29824): Allowing HEVC based on FEATURE_LowLatency support
+12-01 08:31:18.033 I/com.limelight.LimeLog(29824): Selected HEVC decoder: c2.xring.hevc.decoder
+12-01 08:31:18.033 I/com.limelight.LimeLog(29824): Examining decoder capabilities of c2.xring.av1.decoder (round 1)
+12-01 08:31:18.033 I/com.limelight.LimeLog(29824): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:31:18.033 I/com.limelight.LimeLog(29824): Found AV1 decoder, but it's not whitelisted - c2.xring.av1.decoder
+12-01 08:31:18.033 I/com.limelight.LimeLog(29824): Forcing AV1 enabled despite non-whitelisted decoder
+12-01 08:31:18.033 I/com.limelight.LimeLog(29824): Selected AV1 decoder: c2.xring.av1.decoder
+12-01 08:31:18.033 I/com.limelight.LimeLog(29824): Decoder c2.xring.avc.decoder will use direct submit
+12-01 08:31:18.033 I/com.limelight.LimeLog(29824): Decoder c2.xring.avc.decoder wants 1 slices per frame
+12-01 08:31:18.033 I/com.limelight.LimeLog(29824): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:31:18.033 I/com.limelight.LimeLog(29824): Enabling HEVC RFI based on low latency option support
+12-01 08:31:18.033 I/com.limelight.LimeLog(29824): Decoder c2.xring.hevc.decoder will use reference frame invalidation for HEVC
+12-01 08:31:18.033 I/com.limelight.LimeLog(29824): Decoder c2.xring.hevc.decoder wants 1 slices per frame
+12-01 08:31:18.033 I/com.limelight.LimeLog(29824): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:31:18.033 I/com.limelight.LimeLog(29824): Enabling AV1 RFI based on low latency option support
+12-01 08:31:18.033 I/com.limelight.LimeLog(29824): Decoder c2.xring.av1.decoder will use reference frame invalidation for AV1
+12-01 08:31:18.033 I/com.limelight.LimeLog(29824): Requesting 1 slices per frame
+12-01 08:31:18.034 I/com.limelight.LimeLog(29824): Enumerated 0 gamepads
+12-01 08:31:18.034 I/com.limelight.LimeLog(29824): Current display mode: 2272x3408x120.00001
+12-01 08:31:18.034 I/com.limelight.LimeLog(29824): Examining display mode: 2272x3408x120.00001
+12-01 08:31:18.034 I/com.limelight.LimeLog(29824): Examining display mode: 2272x3408x144.00002
+12-01 08:31:18.034 I/com.limelight.LimeLog(29824): Examining display mode: 2272x3408x90.0
+12-01 08:31:18.034 I/com.limelight.LimeLog(29824): Examining display mode: 2272x3408x60.000004
+12-01 08:31:18.034 I/com.limelight.LimeLog(29824): Examining display mode: 2272x3408x50.0
+12-01 08:31:18.034 I/com.limelight.LimeLog(29824): Examining display mode: 2272x3408x48.000004
+12-01 08:31:18.034 I/com.limelight.LimeLog(29824): Examining display mode: 2272x3408x30.000002
+12-01 08:31:18.034 I/com.limelight.LimeLog(29824): Best display mode: 2272x3408x144.00002
+12-01 08:31:18.034 I/com.limelight.LimeLog(29824): Using setFrameRate() instead of preferredDisplayModeId due to matching resolution
+12-01 08:31:18.034 I/com.limelight.LimeLog(29824): Display refresh rate: 120.00001
+12-01 08:31:18.035 I/com.limelight.LimeLog(29824): Enumerated 0 gamepads
+12-01 08:31:19.712 I/com.limelight.LimeLog(29824): https://192.168.0.115:47984/resume?appid=881448767&mode=3408x2272x144&additionalStates=1&sops=1&rikey=42F47CCD9779BA5CBE62B14E166D1BB4&rikeyid=943647542&localAudioPlayMode=0&surroundAudioInfo=196610&remoteControllersBitmap=0&gcmap=0&gcpersist=0&corever=1&uniqueid=0123456789ABCDEF&uuid=5107f4b0-c96b-4c4a-bea9-31b795c34a3a -> <?xml version="1.0" encoding="utf-8"?>
+12-01 08:31:19.712 I/com.limelight.LimeLog(29824): <root status_code="200"><sessionUrl0>rtspenc://192.168.0.115:48010</sessionUrl0><resume>1</resume></root>
+12-01 08:31:19.713 I/com.limelight.LimeLog(29824): Resumed existing game session
+12-01 08:31:19.713 I/moonlight-common-c(29824): RTSP port: 48010
+12-01 08:31:19.713 I/moonlight-common-c(29824): Initializing platform...
+12-01 08:31:19.713 I/moonlight-common-c(29824): done
+12-01 08:31:19.713 I/moonlight-common-c(29824): Resolving host name...
+12-01 08:31:19.714 I/moonlight-common-c(29824): done
+12-01 08:31:19.714 I/moonlight-common-c(29824): Initializing audio stream...
+12-01 08:31:19.715 I/moonlight-common-c(29824): done
+12-01 08:31:19.715 I/moonlight-common-c(29824): Starting RTSP handshake...
+12-01 08:31:19.727 I/moonlight-common-c(29824): Reference frame invalidation is not supported by this host
+12-01 08:31:19.732 I/moonlight-common-c(29824): Audio port: 48000
+12-01 08:31:19.743 I/moonlight-common-c(29824): Video port: 47998
+12-01 08:31:19.755 I/moonlight-common-c(29824): Control port: 47999
+12-01 08:31:19.783 I/moonlight-common-c(29824): done
+12-01 08:31:19.783 I/moonlight-common-c(29824): Initializing control stream...
+12-01 08:31:19.783 I/moonlight-common-c(29824): done
+12-01 08:31:19.783 I/moonlight-common-c(29824): Initializing video stream...
+12-01 08:31:19.783 I/moonlight-common-c(29824): done
+12-01 08:31:19.783 I/moonlight-common-c(29824): Initializing input stream...
+12-01 08:31:19.783 I/moonlight-common-c(29824): done
+12-01 08:31:19.783 I/moonlight-common-c(29824): Starting control stream...
+12-01 08:31:19.792 I/moonlight-common-c(29824): done
+12-01 08:31:19.792 I/moonlight-common-c(29824): Starting video stream...
+12-01 08:31:19.793 I/com.limelight.LimeLog(29824): Adaptive playback supported (FEATURE_AdaptivePlayback)
+12-01 08:31:19.793 I/com.limelight.LimeLog(29824): Decoder supports fused IDR frames (FEATURE_AdaptivePlayback)
+12-01 08:31:19.793 I/com.limelight.LimeLog(29824): Decoder configuration try: 0
+12-01 08:31:19.793 I/com.limelight.LimeLog(29824): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:31:19.832 I/com.limelight.LimeLog(29824): Configuring with format: {max-height=2272, color-transfer=3, max-width=3408, low-latency=1, mime=video/av01, width=3408, color-range=2, frame-rate=144, color-standard=1, height=2272}
+12-01 08:31:19.846 I/com.limelight.LimeLog(29824): Input format: {crop-right=175, crop-bottom=143, level=65536, mime=video/av01, profile=1, width=3408, crop-left=0, priority=-1, crop-top=0, frame-rate=144, max-input-size=12582912, height=2272}
+12-01 08:31:19.863 I/com.limelight.LimeLog(29824): Using codec c2.xring.av1.decoder for hardware decoding video/av01
+12-01 08:31:19.864 I/moonlight-common-c(29824): Selected receive buffer size: 2883584
+12-01 08:31:19.864 I/moonlight-common-c(29824): Actual receive buffer size: 5767168
+12-01 08:31:19.864 I/moonlight-common-c(29824): done
+12-01 08:31:19.864 I/moonlight-common-c(29824): Starting audio stream...
+12-01 08:31:19.864 I/com.limelight.LimeLog(29824): Audio channel config: 0xC
+12-01 08:31:19.882 I/com.limelight.LimeLog(29824): Audio track configuration: 1920 true
+12-01 08:31:19.882 I/moonlight-common-c(29824): done
+12-01 08:31:19.882 I/moonlight-common-c(29824): Starting input stream...
+12-01 08:31:19.882 I/moonlight-common-c(29824): done
+12-01 08:31:20.101 I/com.limelight.LimeLog(29824): Display HDR mode: disabled
+12-01 08:31:20.220 I/moonlight-common-c(29824): Received first video packet after 300 ms
+12-01 08:31:20.248 I/com.limelight.LimeLog(29824): Output format changed
+12-01 08:31:20.249 I/com.limelight.LimeLog(29824): New output format: {vendor.x.ext.vpu.surface.info.tuner.isSurface=1, max-height=2272, crop-right=3407, vendor.x.ext.vpu.surface.info.tuner.surfaceUsage=2304, vendor.x.ext.vdec.AppInfo.tuner.app-name=com.limelight.workbuddy.debug, sar-width=1, color-format=2130708361, mime=video/raw, hdr-static-info=java.nio.HeapByteBuffer[pos=0 lim=25 cap=25], priority=-1, color-standard=1, color-transfer=3, sar-height=1, hdr10-plus-info=java.nio.HeapByteBuffer[pos=0 lim=0 cap=0], crop-bottom=2271, max-width=3408, width=3408, crop-left=0, color-range=2, crop-top=0, rotation-degrees=0, frame-rate=144, height=2272}
+12-01 08:31:20.274 I/moonlight-common-c(29824): Received first audio packet after 300 ms
+12-01 08:31:20.274 I/moonlight-common-c(29824): Initial audio resync period: 500 milliseconds
+12-01 08:31:37.036 I/moonlight-common-c(29824): Stopping input stream...
+12-01 08:31:37.036 I/moonlight-common-c(29824): done
+12-01 08:31:37.036 I/moonlight-common-c(29824): Stopping audio stream...
+12-01 08:31:37.038 I/moonlight-common-c(29824): ENet wait interrupted
+12-01 08:31:37.039 I/moonlight-common-c(29824): Control stream connection failed: 4
+12-01 08:31:37.048 I/moonlight-common-c(29824): done
+12-01 08:31:37.048 I/moonlight-common-c(29824): Stopping video stream...
+12-01 08:31:37.077 I/moonlight-common-c(29824): done
+12-01 08:31:37.077 I/moonlight-common-c(29824): Stopping control stream...
+12-01 08:31:37.109 I/moonlight-common-c(29824): ENet peer acknowledged disconnection
+12-01 08:31:37.109 I/moonlight-common-c(29824): done
+12-01 08:31:37.109 I/moonlight-common-c(29824): Cleaning up input stream...
+12-01 08:31:37.109 I/moonlight-common-c(29824): done
+12-01 08:31:37.109 I/moonlight-common-c(29824): Cleaning up video stream...
+12-01 08:31:37.109 I/moonlight-common-c(29824): done
+12-01 08:31:37.109 I/moonlight-common-c(29824): Cleaning up control stream...
+12-01 08:31:37.109 I/moonlight-common-c(29824): done
+12-01 08:31:37.109 I/moonlight-common-c(29824): Cleaning up audio stream...
+12-01 08:31:37.141 I/moonlight-common-c(29824): done
+12-01 08:31:37.141 I/moonlight-common-c(29824): Cleaning up platform...
+12-01 08:31:37.141 I/moonlight-common-c(29824): done
+12-01 08:32:05.302 I/com.limelight.LimeLog(29824): Cached GL Renderer: Mali-G2-Ultra-NX MC16
+12-01 08:32:05.317 I/com.limelight.LimeLog(29824): Timing out polled state for Stream-PC
+12-01 08:32:05.318 I/com.limelight.LimeLog(29824): NSD: Service discovery started
+12-01 08:32:05.356 I/com.limelight.LimeLog(29824): NSD: Machine appeared: DESKTOP-C63PMNP
+12-01 08:32:05.358 I/com.limelight.LimeLog(29824): NSD: Machine resolved: DESKTOP-C63PMNP
+12-01 08:32:05.358 I/com.limelight.LimeLog(29824): mDNS: DESKTOP-C63PMNP has 1 IPv4 addresses
+12-01 08:32:05.358 I/com.limelight.LimeLog(29824): mDNS: DESKTOP-C63PMNP has 4 IPv6 addresses
+12-01 08:32:05.358 I/com.limelight.LimeLog(29824): Found link-local address: fe80::96ad:9725:ca1e:2810%wlan0
+12-01 08:32:05.358 I/com.limelight.LimeLog(29824): Ignoring non-matching global address: 2408:8240:e18:c6c0::1001
+12-01 08:32:05.358 I/com.limelight.LimeLog(29824): Ignoring non-matching global address: 2408:8240:e19:4000:a42:27d5:c500:9bc4
+12-01 08:32:05.358 I/com.limelight.LimeLog(29824): Ignoring non-matching global address: 2408:8240:e19:4000:fc42:cea6:802e:6519
+12-01 08:32:05.358 I/com.limelight.LimeLog(29824): Ignoring non-global address: fe80::96ad:9725:ca1e:2810%wlan0
+12-01 08:32:06.951 I/com.limelight.LimeLog(29824): NSD: Service discovery stopped
+12-01 08:32:06.964 I/com.limelight.LimeLog(29824): Art scaling divisor: 1.0
+12-01 08:32:06.966 I/com.limelight.LimeLog(29824): Loaded applist from cache
+12-01 08:32:06.967 I/com.limelight.LimeLog(29824): NSD: Service discovery started
+12-01 08:32:06.967 I/com.limelight.LimeLog(29824): NSD: Machine appeared: DESKTOP-C63PMNP
+12-01 08:32:06.968 I/com.limelight.LimeLog(29824): NSD: Machine resolved: DESKTOP-C63PMNP
+12-01 08:32:06.968 I/com.limelight.LimeLog(29824): mDNS: DESKTOP-C63PMNP has 1 IPv4 addresses
+12-01 08:32:06.968 I/com.limelight.LimeLog(29824): mDNS: DESKTOP-C63PMNP has 4 IPv6 addresses
+12-01 08:32:06.968 I/com.limelight.LimeLog(29824): Found link-local address: fe80::96ad:9725:ca1e:2810%wlan0
+12-01 08:32:06.968 I/com.limelight.LimeLog(29824): Ignoring non-matching global address: 2408:8240:e18:c6c0::1001
+12-01 08:32:06.968 I/com.limelight.LimeLog(29824): Ignoring non-matching global address: 2408:8240:e19:4000:a42:27d5:c500:9bc4
+12-01 08:32:06.968 I/com.limelight.LimeLog(29824): Ignoring non-matching global address: 2408:8240:e19:4000:fc42:cea6:802e:6519
+12-01 08:32:06.968 I/com.limelight.LimeLog(29824): Ignoring non-global address: fe80::96ad:9725:ca1e:2810%wlan0
+12-01 08:32:07.006 I/com.limelight.LimeLog(29824): LRU cache hit for tuple: (3390DB54-128E-242E-6E84-105C60B55F23, 881448767)
+12-01 08:32:07.006 I/com.limelight.LimeLog(29824): LRU cache hit for tuple: (3390DB54-128E-242E-6E84-105C60B55F23, 881448767)
+12-01 08:32:07.016 I/com.limelight.LimeLog(29824): https://192.168.0.115:47984/applist?uniqueid=0123456789ABCDEF&uuid=1827dff7-0bff-4725-87e7-999cf3d86927 -> <?xml version="1.0" encoding="utf-8"?>
+12-01 08:32:07.016 I/com.limelight.LimeLog(29824): <root status_code="200"><App><IsHdrSupported>1</IsHdrSupported><AppTitle>Desktop</AppTitle><ID>881448767</ID></App><App><IsHdrSupported>1</IsHdrSupported><AppTitle>Steam Big Picture</AppTitle><ID>1093255277</ID></App></root>
+12-01 08:32:09.636 I/com.limelight.LimeLog(29824): NSD: Service discovery stopped
+12-01 08:32:09.644 I/com.limelight.LimeLog(29824): Using Android O+ native mouse capture
+12-01 08:32:09.646 I/com.limelight.LimeLog(29824): Examining decoder capabilities of c2.xring.avc.decoder (round 1)
+12-01 08:32:09.646 I/com.limelight.LimeLog(29824): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:32:09.646 I/com.limelight.LimeLog(29824): Decoder c2.xring.avc.decoder supports required profile
+12-01 08:32:09.646 I/com.limelight.LimeLog(29824): Selected AVC decoder: c2.xring.avc.decoder
+12-01 08:32:09.646 I/com.limelight.LimeLog(29824): Examining decoder capabilities of c2.xring.hevc.decoder (round 1)
+12-01 08:32:09.646 I/com.limelight.LimeLog(29824): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:32:09.646 I/com.limelight.LimeLog(29824): Media performance class: 0
+12-01 08:32:09.646 I/com.limelight.LimeLog(29824): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:32:09.646 I/com.limelight.LimeLog(29824): Allowing HEVC based on FEATURE_LowLatency support
+12-01 08:32:09.646 I/com.limelight.LimeLog(29824): Selected HEVC decoder: c2.xring.hevc.decoder
+12-01 08:32:09.646 I/com.limelight.LimeLog(29824): Examining decoder capabilities of c2.xring.av1.decoder (round 1)
+12-01 08:32:09.646 I/com.limelight.LimeLog(29824): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:32:09.646 I/com.limelight.LimeLog(29824): Found AV1 decoder, but it's not whitelisted - c2.xring.av1.decoder
+12-01 08:32:09.646 I/com.limelight.LimeLog(29824): Forcing AV1 enabled despite non-whitelisted decoder
+12-01 08:32:09.646 I/com.limelight.LimeLog(29824): Selected AV1 decoder: c2.xring.av1.decoder
+12-01 08:32:09.647 I/com.limelight.LimeLog(29824): Decoder c2.xring.avc.decoder will use direct submit
+12-01 08:32:09.647 I/com.limelight.LimeLog(29824): Decoder c2.xring.avc.decoder wants 1 slices per frame
+12-01 08:32:09.647 I/com.limelight.LimeLog(29824): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:32:09.647 I/com.limelight.LimeLog(29824): Enabling HEVC RFI based on low latency option support
+12-01 08:32:09.647 I/com.limelight.LimeLog(29824): Decoder c2.xring.hevc.decoder will use reference frame invalidation for HEVC
+12-01 08:32:09.647 I/com.limelight.LimeLog(29824): Decoder c2.xring.hevc.decoder wants 1 slices per frame
+12-01 08:32:09.647 I/com.limelight.LimeLog(29824): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:32:09.647 I/com.limelight.LimeLog(29824): Enabling AV1 RFI based on low latency option support
+12-01 08:32:09.647 I/com.limelight.LimeLog(29824): Decoder c2.xring.av1.decoder will use reference frame invalidation for AV1
+12-01 08:32:09.647 I/com.limelight.LimeLog(29824): Requesting 1 slices per frame
+12-01 08:32:09.647 I/com.limelight.LimeLog(29824): Enumerated 0 gamepads
+12-01 08:32:09.647 I/com.limelight.LimeLog(29824): Current display mode: 2272x3408x120.00001
+12-01 08:32:09.647 I/com.limelight.LimeLog(29824): Examining display mode: 2272x3408x120.00001
+12-01 08:32:09.647 I/com.limelight.LimeLog(29824): Examining display mode: 2272x3408x144.00002
+12-01 08:32:09.647 I/com.limelight.LimeLog(29824): Examining display mode: 2272x3408x90.0
+12-01 08:32:09.647 I/com.limelight.LimeLog(29824): Examining display mode: 2272x3408x60.000004
+12-01 08:32:09.647 I/com.limelight.LimeLog(29824): Examining display mode: 2272x3408x50.0
+12-01 08:32:09.647 I/com.limelight.LimeLog(29824): Examining display mode: 2272x3408x48.000004
+12-01 08:32:09.647 I/com.limelight.LimeLog(29824): Examining display mode: 2272x3408x30.000002
+12-01 08:32:09.647 I/com.limelight.LimeLog(29824): Best display mode: 2272x3408x144.00002
+12-01 08:32:09.647 I/com.limelight.LimeLog(29824): Using setFrameRate() instead of preferredDisplayModeId due to matching resolution
+12-01 08:32:09.647 I/com.limelight.LimeLog(29824): Display refresh rate: 120.00001
+12-01 08:32:09.649 I/com.limelight.LimeLog(29824): Enumerated 0 gamepads
+12-01 08:32:11.153 I/com.limelight.LimeLog(29824): https://192.168.0.115:47984/resume?appid=881448767&mode=3408x2272x144&additionalStates=1&sops=1&rikey=C3F96C27D2390E0644A896C0BE4213B9&rikeyid=-849818930&localAudioPlayMode=0&surroundAudioInfo=196610&remoteControllersBitmap=0&gcmap=0&gcpersist=0&corever=1&uniqueid=0123456789ABCDEF&uuid=18fb8ee4-0fa4-42b7-bde0-9f2ca8b50b4c -> <?xml version="1.0" encoding="utf-8"?>
+12-01 08:32:11.153 I/com.limelight.LimeLog(29824): <root status_code="200"><sessionUrl0>rtspenc://192.168.0.115:48010</sessionUrl0><resume>1</resume></root>
+12-01 08:32:11.153 I/com.limelight.LimeLog(29824): Resumed existing game session
+12-01 08:32:11.153 I/moonlight-common-c(29824): RTSP port: 48010
+12-01 08:32:11.153 I/moonlight-common-c(29824): Initializing platform...
+12-01 08:32:11.154 I/moonlight-common-c(29824): done
+12-01 08:32:11.154 I/moonlight-common-c(29824): Resolving host name...
+12-01 08:32:11.156 I/moonlight-common-c(29824): done
+12-01 08:32:11.156 I/moonlight-common-c(29824): Initializing audio stream...
+12-01 08:32:11.156 I/moonlight-common-c(29824): done
+12-01 08:32:11.156 I/moonlight-common-c(29824): Starting RTSP handshake...
+12-01 08:32:11.173 I/moonlight-common-c(29824): Reference frame invalidation is not supported by this host
+12-01 08:32:11.179 I/moonlight-common-c(29824): Audio port: 48000
+12-01 08:32:11.186 I/moonlight-common-c(29824): Video port: 47998
+12-01 08:32:11.192 I/moonlight-common-c(29824): Control port: 47999
+12-01 08:32:11.214 I/moonlight-common-c(29824): done
+12-01 08:32:11.214 I/moonlight-common-c(29824): Initializing control stream...
+12-01 08:32:11.214 I/moonlight-common-c(29824): done
+12-01 08:32:11.214 I/moonlight-common-c(29824): Initializing video stream...
+12-01 08:32:11.215 I/moonlight-common-c(29824): done
+12-01 08:32:11.215 I/moonlight-common-c(29824): Initializing input stream...
+12-01 08:32:11.215 I/moonlight-common-c(29824): done
+12-01 08:32:11.215 I/moonlight-common-c(29824): Starting control stream...
+12-01 08:32:11.223 I/moonlight-common-c(29824): done
+12-01 08:32:11.223 I/moonlight-common-c(29824): Starting video stream...
+12-01 08:32:11.224 I/com.limelight.LimeLog(29824): Adaptive playback supported (FEATURE_AdaptivePlayback)
+12-01 08:32:11.224 I/com.limelight.LimeLog(29824): Decoder supports fused IDR frames (FEATURE_AdaptivePlayback)
+12-01 08:32:11.224 I/com.limelight.LimeLog(29824): Decoder configuration try: 0
+12-01 08:32:11.224 I/com.limelight.LimeLog(29824): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:32:11.257 I/com.limelight.LimeLog(29824): Configuring with format: {max-height=2272, color-transfer=3, max-width=3408, low-latency=1, mime=video/av01, width=3408, color-range=2, frame-rate=144, color-standard=1, height=2272}
+12-01 08:32:11.267 I/com.limelight.LimeLog(29824): Input format: {crop-right=175, crop-bottom=143, level=65536, mime=video/av01, profile=1, width=3408, crop-left=0, priority=-1, crop-top=0, frame-rate=144, max-input-size=12582912, height=2272}
+12-01 08:32:11.278 I/com.limelight.LimeLog(29824): Using codec c2.xring.av1.decoder for hardware decoding video/av01
+12-01 08:32:11.279 I/moonlight-common-c(29824): Selected receive buffer size: 2883584
+12-01 08:32:11.279 I/moonlight-common-c(29824): Actual receive buffer size: 5767168
+12-01 08:32:11.279 I/moonlight-common-c(29824): done
+12-01 08:32:11.279 I/moonlight-common-c(29824): Starting audio stream...
+12-01 08:32:11.279 I/com.limelight.LimeLog(29824): Audio channel config: 0xC
+12-01 08:32:11.297 I/com.limelight.LimeLog(29824): Audio track configuration: 1920 true
+12-01 08:32:11.299 I/moonlight-common-c(29824): done
+12-01 08:32:11.299 I/moonlight-common-c(29824): Starting input stream...
+12-01 08:32:11.299 I/moonlight-common-c(29824): done
+12-01 08:32:11.434 I/com.limelight.LimeLog(29824): Display HDR mode: disabled
+12-01 08:32:11.630 I/moonlight-common-c(29824): Received first video packet after 300 ms
+12-01 08:32:11.658 I/com.limelight.LimeLog(29824): Output format changed
+12-01 08:32:11.659 I/com.limelight.LimeLog(29824): New output format: {vendor.x.ext.vpu.surface.info.tuner.isSurface=1, max-height=2272, crop-right=3407, vendor.x.ext.vpu.surface.info.tuner.surfaceUsage=2304, vendor.x.ext.vdec.AppInfo.tuner.app-name=com.limelight.workbuddy.debug, sar-width=1, color-format=2130708361, mime=video/raw, hdr-static-info=java.nio.HeapByteBuffer[pos=0 lim=25 cap=25], priority=-1, color-standard=1, color-transfer=3, sar-height=1, hdr10-plus-info=java.nio.HeapByteBuffer[pos=0 lim=0 cap=0], crop-bottom=2271, max-width=3408, width=3408, crop-left=0, color-range=2, crop-top=0, rotation-degrees=0, frame-rate=144, height=2272}
+12-01 08:32:11.731 I/moonlight-common-c(29824): Received first audio packet after 400 ms
+12-01 08:32:11.731 I/moonlight-common-c(29824): Initial audio resync period: 500 milliseconds
+12-01 08:32:21.650 I/com.limelight.LimeLog(16106): Cached GL Renderer: Mali-G2-Ultra-NX MC16
+12-01 08:32:21.715 I/com.limelight.LimeLog(16106): Reading UID from disk
+12-01 08:32:21.715 I/com.limelight.LimeLog(16106): UID is now: f7d7efd9681cd5b5
+12-01 08:32:21.725 I/com.limelight.LimeLog(16106): Resetting PC state for new available network
+12-01 08:32:21.729 I/com.limelight.LimeLog(16106): Timing out polled state for Stream-PC
+12-01 08:32:21.733 I/com.limelight.LimeLog(16106): NSD: Service discovery started
+12-01 08:32:21.740 I/com.limelight.LimeLog(16106): NSD: Machine appeared: DESKTOP-C63PMNP
+12-01 08:32:21.741 I/com.limelight.LimeLog(16106): NSD: Machine resolved: DESKTOP-C63PMNP
+12-01 08:32:21.741 I/com.limelight.LimeLog(16106): mDNS: DESKTOP-C63PMNP has 1 IPv4 addresses
+12-01 08:32:21.741 I/com.limelight.LimeLog(16106): mDNS: DESKTOP-C63PMNP has 4 IPv6 addresses
+12-01 08:32:21.742 I/com.limelight.LimeLog(16106): Found link-local address: fe80::96ad:9725:ca1e:2810%wlan0
+12-01 08:32:21.742 I/com.limelight.LimeLog(16106): Ignoring non-matching global address: 2408:8240:e18:c6c0::1001
+12-01 08:32:21.742 I/com.limelight.LimeLog(16106): Ignoring non-matching global address: 2408:8240:e19:4000:a42:27d5:c500:9bc4
+12-01 08:32:21.742 I/com.limelight.LimeLog(16106): Ignoring non-matching global address: 2408:8240:e19:4000:fc42:cea6:802e:6519
+12-01 08:32:21.742 I/com.limelight.LimeLog(16106): Ignoring non-global address: fe80::96ad:9725:ca1e:2810%wlan0
+12-01 08:32:22.045 I/com.limelight.LimeLog(16106): New PC (Stream-PC) is UUID 3390DB54-128E-242E-6E84-105C60B55F23
+12-01 08:32:23.183 I/com.limelight.LimeLog(16106): NSD: Service discovery stopped
+12-01 08:32:23.199 I/com.limelight.LimeLog(16106): Art scaling divisor: 1.0
+12-01 08:32:23.201 I/com.limelight.LimeLog(16106): Loaded applist from cache
+12-01 08:32:23.203 I/com.limelight.LimeLog(16106): NSD: Service discovery started
+12-01 08:32:23.203 I/com.limelight.LimeLog(16106): NSD: Machine appeared: DESKTOP-C63PMNP
+12-01 08:32:23.205 I/com.limelight.LimeLog(16106): NSD: Machine resolved: DESKTOP-C63PMNP
+12-01 08:32:23.205 I/com.limelight.LimeLog(16106): mDNS: DESKTOP-C63PMNP has 1 IPv4 addresses
+12-01 08:32:23.205 I/com.limelight.LimeLog(16106): mDNS: DESKTOP-C63PMNP has 4 IPv6 addresses
+12-01 08:32:23.205 I/com.limelight.LimeLog(16106): Found link-local address: fe80::96ad:9725:ca1e:2810%wlan0
+12-01 08:32:23.205 I/com.limelight.LimeLog(16106): Ignoring non-matching global address: 2408:8240:e18:c6c0::1001
+12-01 08:32:23.205 I/com.limelight.LimeLog(16106): Ignoring non-matching global address: 2408:8240:e19:4000:a42:27d5:c500:9bc4
+12-01 08:32:23.205 I/com.limelight.LimeLog(16106): Ignoring non-matching global address: 2408:8240:e19:4000:fc42:cea6:802e:6519
+12-01 08:32:23.205 I/com.limelight.LimeLog(16106): Ignoring non-global address: fe80::96ad:9725:ca1e:2810%wlan0
+12-01 08:32:23.239 I/com.limelight.LimeLog(16106): LRU cache hit for tuple: (3390DB54-128E-242E-6E84-105C60B55F23, 881448767)
+12-01 08:32:23.239 I/com.limelight.LimeLog(16106): LRU cache hit for tuple: (3390DB54-128E-242E-6E84-105C60B55F23, 881448767)
+12-01 08:32:23.260 I/com.limelight.LimeLog(16106): https://192.168.0.115:47984/applist?uniqueid=0123456789ABCDEF&uuid=de50dff0-f6d4-4b9d-a949-bcafbafaf422 -> <?xml version="1.0" encoding="utf-8"?>
+12-01 08:32:23.260 I/com.limelight.LimeLog(16106): <root status_code="200"><App><IsHdrSupported>1</IsHdrSupported><AppTitle>Desktop</AppTitle><ID>881448767</ID></App><App><IsHdrSupported>1</IsHdrSupported><AppTitle>Steam Big Picture</AppTitle><ID>1093255277</ID></App></root>
+12-01 08:32:26.479 I/com.limelight.LimeLog(16106): NSD: Service discovery stopped
+12-01 08:32:26.491 I/com.limelight.LimeLog(16106): Using Android O+ native mouse capture
+12-01 08:32:26.493 I/com.limelight.LimeLog(16106): OpenGL ES version: 196610
+12-01 08:32:26.493 I/com.limelight.LimeLog(16106): Added omx.nvidia/c2.nvidia to reference frame invalidation support list
+12-01 08:32:26.493 I/com.limelight.LimeLog(16106): Added omx.qcom/c2.qti to reference frame invalidation support list
+12-01 08:32:26.509 I/com.limelight.LimeLog(16106): Examining decoder capabilities of c2.xring.avc.decoder (round 1)
+12-01 08:32:26.509 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:32:26.509 I/com.limelight.LimeLog(16106): Decoder c2.xring.avc.decoder supports required profile
+12-01 08:32:26.509 I/com.limelight.LimeLog(16106): Selected AVC decoder: c2.xring.avc.decoder
+12-01 08:32:26.509 I/com.limelight.LimeLog(16106): Examining decoder capabilities of c2.xring.hevc.decoder (round 1)
+12-01 08:32:26.509 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:32:26.509 I/com.limelight.LimeLog(16106): Media performance class: 0
+12-01 08:32:26.509 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:32:26.509 I/com.limelight.LimeLog(16106): Allowing HEVC based on FEATURE_LowLatency support
+12-01 08:32:26.509 I/com.limelight.LimeLog(16106): Selected HEVC decoder: c2.xring.hevc.decoder
+12-01 08:32:26.509 I/com.limelight.LimeLog(16106): Examining decoder capabilities of c2.xring.av1.decoder (round 1)
+12-01 08:32:26.509 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:32:26.509 I/com.limelight.LimeLog(16106): Found AV1 decoder, but it's not whitelisted - c2.xring.av1.decoder
+12-01 08:32:26.509 I/com.limelight.LimeLog(16106): Forcing AV1 enabled despite non-whitelisted decoder
+12-01 08:32:26.509 I/com.limelight.LimeLog(16106): Selected AV1 decoder: c2.xring.av1.decoder
+12-01 08:32:26.510 I/com.limelight.LimeLog(16106): Decoder c2.xring.avc.decoder will use direct submit
+12-01 08:32:26.510 I/com.limelight.LimeLog(16106): Decoder c2.xring.avc.decoder wants 1 slices per frame
+12-01 08:32:26.510 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:32:26.510 I/com.limelight.LimeLog(16106): Enabling HEVC RFI based on low latency option support
+12-01 08:32:26.510 I/com.limelight.LimeLog(16106): Decoder c2.xring.hevc.decoder will use reference frame invalidation for HEVC
+12-01 08:32:26.510 I/com.limelight.LimeLog(16106): Decoder c2.xring.hevc.decoder wants 1 slices per frame
+12-01 08:32:26.510 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:32:26.510 I/com.limelight.LimeLog(16106): Enabling AV1 RFI based on low latency option support
+12-01 08:32:26.510 I/com.limelight.LimeLog(16106): Decoder c2.xring.av1.decoder will use reference frame invalidation for AV1
+12-01 08:32:26.510 I/com.limelight.LimeLog(16106): Requesting 1 slices per frame
+12-01 08:32:26.512 I/com.limelight.LimeLog(16106): Enumerated 0 gamepads
+12-01 08:32:26.513 I/com.limelight.LimeLog(16106): Current display mode: 2272x3408x120.00001
+12-01 08:32:26.513 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x120.00001
+12-01 08:32:26.513 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x144.00002
+12-01 08:32:26.513 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x90.0
+12-01 08:32:26.513 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x60.000004
+12-01 08:32:26.513 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x50.0
+12-01 08:32:26.513 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x48.000004
+12-01 08:32:26.513 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x30.000002
+12-01 08:32:26.513 I/com.limelight.LimeLog(16106): Best display mode: 2272x3408x144.00002
+12-01 08:32:26.513 I/com.limelight.LimeLog(16106): Using setFrameRate() instead of preferredDisplayModeId due to matching resolution
+12-01 08:32:26.513 I/com.limelight.LimeLog(16106): Display refresh rate: 120.00001
+12-01 08:32:26.515 I/com.limelight.LimeLog(16106): Enumerated 0 gamepads
+12-01 08:32:26.633 I/com.limelight.LimeLog(16106): https://192.168.0.115:47984/resume?appid=881448767&mode=3408x2272x144&additionalStates=1&sops=1&rikey=75A1FFA09F0CDE168894F8AA8CAD80BF&rikeyid=1552033016&localAudioPlayMode=0&surroundAudioInfo=196610&remoteControllersBitmap=0&gcmap=0&gcpersist=0&corever=1&uniqueid=0123456789ABCDEF&uuid=9063276b-cbd6-473b-b834-5f11f2a167d7 -> <?xml version="1.0" encoding="utf-8"?>
+12-01 08:32:26.633 I/com.limelight.LimeLog(16106): <root status_code="200"><sessionUrl0>rtspenc://192.168.0.115:48010</sessionUrl0><resume>1</resume></root>
+12-01 08:32:26.634 I/com.limelight.LimeLog(16106): Resumed existing game session
+12-01 08:32:26.634 I/moonlight-common-c(16106): RTSP port: 48010
+12-01 08:32:26.634 I/moonlight-common-c(16106): Initializing platform...
+12-01 08:32:26.634 I/moonlight-common-c(16106): done
+12-01 08:32:26.634 I/moonlight-common-c(16106): Resolving host name...
+12-01 08:32:26.634 I/moonlight-common-c(16106): done
+12-01 08:32:26.634 I/moonlight-common-c(16106): Initializing audio stream...
+12-01 08:32:26.634 I/moonlight-common-c(16106): done
+12-01 08:32:26.634 I/moonlight-common-c(16106): Starting RTSP handshake...
+12-01 08:32:26.650 I/moonlight-common-c(16106): Reference frame invalidation is not supported by this host
+12-01 08:32:26.656 I/moonlight-common-c(16106): Audio port: 48000
+12-01 08:32:26.676 I/moonlight-common-c(16106): Video port: 47998
+12-01 08:32:26.684 I/moonlight-common-c(16106): Control port: 47999
+12-01 08:32:26.700 I/moonlight-common-c(16106): done
+12-01 08:32:26.700 I/moonlight-common-c(16106): Initializing control stream...
+12-01 08:32:26.700 I/moonlight-common-c(16106): done
+12-01 08:32:26.700 I/moonlight-common-c(16106): Initializing video stream...
+12-01 08:32:26.700 I/moonlight-common-c(16106): done
+12-01 08:32:26.700 I/moonlight-common-c(16106): Initializing input stream...
+12-01 08:32:26.700 I/moonlight-common-c(16106): done
+12-01 08:32:26.700 I/moonlight-common-c(16106): Starting control stream...
+12-01 08:32:26.707 I/moonlight-common-c(16106): done
+12-01 08:32:26.707 I/moonlight-common-c(16106): Starting video stream...
+12-01 08:32:26.707 I/com.limelight.LimeLog(16106): Adaptive playback supported (FEATURE_AdaptivePlayback)
+12-01 08:32:26.707 I/com.limelight.LimeLog(16106): Decoder supports fused IDR frames (FEATURE_AdaptivePlayback)
+12-01 08:32:26.707 I/com.limelight.LimeLog(16106): Decoder configuration try: 0
+12-01 08:32:26.707 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:32:26.715 I/com.limelight.LimeLog(16106): Configuring with format: {max-height=2272, color-transfer=3, max-width=3408, low-latency=1, mime=video/av01, width=3408, color-range=2, frame-rate=144, color-standard=1, height=2272}
+12-01 08:32:26.722 I/com.limelight.LimeLog(16106): Input format: {crop-right=175, crop-bottom=143, level=65536, mime=video/av01, profile=1, width=3408, crop-left=0, priority=-1, crop-top=0, frame-rate=144, max-input-size=12582912, height=2272}
+12-01 08:32:26.726 I/com.limelight.LimeLog(16106): Using codec c2.xring.av1.decoder for hardware decoding video/av01
+12-01 08:32:26.726 I/moonlight-common-c(16106): Selected receive buffer size: 2883584
+12-01 08:32:26.726 I/moonlight-common-c(16106): Actual receive buffer size: 5767168
+12-01 08:32:26.726 I/moonlight-common-c(16106): done
+12-01 08:32:26.726 I/moonlight-common-c(16106): Starting audio stream...
+12-01 08:32:26.726 I/com.limelight.LimeLog(16106): Audio channel config: 0xC
+12-01 08:32:26.733 I/com.limelight.LimeLog(16106): Audio track configuration: 1920 true
+12-01 08:32:26.734 I/moonlight-common-c(16106): done
+12-01 08:32:26.734 I/moonlight-common-c(16106): Starting input stream...
+12-01 08:32:26.734 I/moonlight-common-c(16106): done
+12-01 08:32:26.791 I/com.limelight.LimeLog(16106): Display HDR mode: disabled
+12-01 08:32:26.987 I/moonlight-common-c(16106): Received first video packet after 200 ms
+12-01 08:32:26.987 I/moonlight-common-c(16106): Leaving speculative RFI mode after OOS video data at frame 1
+12-01 08:32:26.994 I/moonlight-common-c(16106): Recovered 18 video data shards from frame 1
+12-01 08:32:27.021 I/com.limelight.LimeLog(16106): Output format changed
+12-01 08:32:27.021 I/com.limelight.LimeLog(16106): New output format: {vendor.x.ext.vpu.surface.info.tuner.isSurface=1, max-height=2272, crop-right=3407, vendor.x.ext.vpu.surface.info.tuner.surfaceUsage=2304, vendor.x.ext.vdec.AppInfo.tuner.app-name=com.limelight.workbuddy.debug, sar-width=1, color-format=2130708361, mime=video/raw, hdr-static-info=java.nio.HeapByteBuffer[pos=0 lim=25 cap=25], priority=-1, color-standard=1, color-transfer=3, sar-height=1, hdr10-plus-info=java.nio.HeapByteBuffer[pos=0 lim=0 cap=0], crop-bottom=2271, max-width=3408, width=3408, crop-left=0, color-range=2, crop-top=0, rotation-degrees=0, frame-rate=144, height=2272}
+12-01 08:32:40.085 I/moonlight-common-c(16106): Stopping input stream...
+12-01 08:32:40.087 I/moonlight-common-c(16106): done
+12-01 08:32:40.087 I/moonlight-common-c(16106): Stopping audio stream...
+12-01 08:32:40.087 I/moonlight-common-c(16106): No audio traffic was ever received from the host!
+12-01 08:32:40.092 I/moonlight-common-c(16106): ENet wait interrupted
+12-01 08:32:40.092 I/moonlight-common-c(16106): Control stream connection failed: 4
+12-01 08:32:40.102 I/com.limelight.LimeLog(16106): NSD: Service discovery started
+12-01 08:32:40.105 I/com.limelight.LimeLog(16106): NSD: Service discovery stopped
+12-01 08:32:40.127 W/com.limelight.LimeLog(16106): https://192.168.0.115:47984/applist?uniqueid=0123456789ABCDEF&uuid=f5b870ed-d4f4-4c25-8e6a-0996425893fe -> interrupted
+12-01 08:32:40.127 W/System.err(16106): java.io.InterruptedIOException: interrupted
+12-01 08:32:40.127 W/System.err(16106): 	at okio.Timeout.throwIfReached(Timeout.kt:109)
+12-01 08:32:40.127 W/System.err(16106): 	at okio.internal.DefaultSocket$SocketSink.write(DefaultSocket.kt:58)
+12-01 08:32:40.127 W/System.err(16106): 	at okio.RealBufferedSink.flush(RealBufferedSink.kt:293)
+12-01 08:32:40.127 W/System.err(16106): 	at okhttp3.internal.http1.Http1ExchangeCodec.finishRequest(Http1ExchangeCodec.kt:183)
+12-01 08:32:40.127 W/System.err(16106): 	at okhttp3.internal.connection.Exchange.finishRequest(Exchange.kt:102)
+12-01 08:32:40.127 W/System.err(16106): 	at okhttp3.internal.http.CallServerInterceptor.intercept(CallServerInterceptor.kt:83)
+12-01 08:32:40.127 W/System.err(16106): 	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+12-01 08:32:40.127 W/System.err(16106): 	at okhttp3.internal.connection.ConnectInterceptor.intercept(ConnectInterceptor.kt:34)
+12-01 08:32:40.127 W/System.err(16106): 	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+12-01 08:32:40.127 W/System.err(16106): 	at okhttp3.internal.cache.CacheInterceptor.intercept(CacheInterceptor.kt:98)
+12-01 08:32:40.127 W/System.err(16106): 	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+12-01 08:32:40.127 W/System.err(16106): 	at okhttp3.internal.http.BridgeInterceptor.intercept(BridgeInterceptor.kt:83)
+12-01 08:32:40.127 W/System.err(16106): 	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+12-01 08:32:40.127 W/System.err(16106): 	at okhttp3.internal.http.RetryAndFollowUpInterceptor.intercept(RetryAndFollowUpInterceptor.kt:72)
+12-01 08:32:40.127 W/System.err(16106): 	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+12-01 08:32:40.127 W/System.err(16106): 	at okhttp3.internal.connection.RealCall.getResponseWithInterceptorChain$okhttp(RealCall.kt:234)
+12-01 08:32:40.127 W/System.err(16106): 	at okhttp3.internal.connection.RealCall.execute(RealCall.kt:189)
+12-01 08:32:40.127 W/System.err(16106): 	at com.limelight.nvstream.http.NvHTTP.openHttpConnection(NvHTTP.java:433)
+12-01 08:32:40.127 W/System.err(16106): 	at com.limelight.nvstream.http.NvHTTP.openHttpConnectionToString(NvHTTP.java:460)
+12-01 08:32:40.127 W/System.err(16106): 	at com.limelight.nvstream.http.NvHTTP.openHttpConnectionToString(NvHTTP.java:455)
+12-01 08:32:40.127 W/System.err(16106): 	at com.limelight.nvstream.http.NvHTTP.getAppListRaw(NvHTTP.java:692)
+12-01 08:32:40.128 W/System.err(16106): 	at com.limelight.computers.ComputerManagerService$ApplistPoller$1.run(ComputerManagerService.java:882)
+12-01 08:32:40.128 W/System.err(16106): 	Suppressed: java.io.InterruptedIOException: interrupted
+12-01 08:32:40.128 W/System.err(16106): 		at okio.Timeout.throwIfReached(Timeout.kt:109)
+12-01 08:32:40.128 W/System.err(16106): 		at okio.internal.DefaultSocket$SocketSource.read(DefaultSocket.kt:119)
+12-01 08:32:40.128 W/System.err(16106): 		at okio.RealBufferedSource.indexOf(RealBufferedSource.kt:457)
+12-01 08:32:40.128 W/System.err(16106): 		at okio.RealBufferedSource.readUtf8LineStrict(RealBufferedSource.kt:350)
+12-01 08:32:40.128 W/System.err(16106): 		at okhttp3.internal.http1.HeadersReader.readLine(HeadersReader.kt:32)
+12-01 08:32:40.128 W/System.err(16106): 		at okhttp3.internal.http1.Http1ExchangeCodec.readResponseHeaders(Http1ExchangeCodec.kt:215)
+12-01 08:32:40.128 W/System.err(16106): 		at okhttp3.internal.connection.Exchange.readResponseHeaders(Exchange.kt:117)
+12-01 08:32:40.128 W/System.err(16106): 		at okhttp3.internal.http.CallServerInterceptor.intercept(CallServerInterceptor.kt:97)
+12-01 08:32:40.128 W/System.err(16106): 		... 16 more
+12-01 08:32:40.128 W/System.err(16106): java.io.InterruptedIOException: interrupted
+12-01 08:32:40.128 W/System.err(16106): 	at okio.Timeout.throwIfReached(Timeout.kt:109)
+12-01 08:32:40.128 W/System.err(16106): 	at okio.internal.DefaultSocket$SocketSink.write(DefaultSocket.kt:58)
+12-01 08:32:40.128 W/System.err(16106): 	at okio.RealBufferedSink.flush(RealBufferedSink.kt:293)
+12-01 08:32:40.128 W/System.err(16106): 	at okhttp3.internal.http1.Http1ExchangeCodec.finishRequest(Http1ExchangeCodec.kt:183)
+12-01 08:32:40.128 W/System.err(16106): 	at okhttp3.internal.connection.Exchange.finishRequest(Exchange.kt:102)
+12-01 08:32:40.128 W/System.err(16106): 	at okhttp3.internal.http.CallServerInterceptor.intercept(CallServerInterceptor.kt:83)
+12-01 08:32:40.128 W/System.err(16106): 	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+12-01 08:32:40.128 W/System.err(16106): 	at okhttp3.internal.connection.ConnectInterceptor.intercept(ConnectInterceptor.kt:34)
+12-01 08:32:40.128 W/System.err(16106): 	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+12-01 08:32:40.128 W/System.err(16106): 	at okhttp3.internal.cache.CacheInterceptor.intercept(CacheInterceptor.kt:98)
+12-01 08:32:40.128 W/System.err(16106): 	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+12-01 08:32:40.128 W/System.err(16106): 	at okhttp3.internal.http.BridgeInterceptor.intercept(BridgeInterceptor.kt:83)
+12-01 08:32:40.128 W/System.err(16106): 	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+12-01 08:32:40.128 W/System.err(16106): 	at okhttp3.internal.http.RetryAndFollowUpInterceptor.intercept(RetryAndFollowUpInterceptor.kt:72)
+12-01 08:32:40.128 W/System.err(16106): 	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+12-01 08:32:40.128 W/System.err(16106): 	at okhttp3.internal.connection.RealCall.getResponseWithInterceptorChain$okhttp(RealCall.kt:234)
+12-01 08:32:40.128 W/System.err(16106): 	at okhttp3.internal.connection.RealCall.execute(RealCall.kt:189)
+12-01 08:32:40.128 W/System.err(16106): 	at com.limelight.nvstream.http.NvHTTP.openHttpConnection(NvHTTP.java:433)
+12-01 08:32:40.128 W/System.err(16106): 	at com.limelight.nvstream.http.NvHTTP.openHttpConnectionToString(NvHTTP.java:460)
+12-01 08:32:40.128 W/System.err(16106): 	at com.limelight.nvstream.http.NvHTTP.openHttpConnectionToString(NvHTTP.java:455)
+12-01 08:32:40.128 W/System.err(16106): 	at com.limelight.nvstream.http.NvHTTP.getAppListRaw(NvHTTP.java:692)
+12-01 08:32:40.128 W/System.err(16106): 	at com.limelight.computers.ComputerManagerService$ApplistPoller$1.run(ComputerManagerService.java:882)
+12-01 08:32:40.128 W/System.err(16106): 	Suppressed: java.io.InterruptedIOException: interrupted
+12-01 08:32:40.128 W/System.err(16106): 		at okio.Timeout.throwIfReached(Timeout.kt:109)
+12-01 08:32:40.128 W/System.err(16106): 		at okio.internal.DefaultSocket$SocketSource.read(DefaultSocket.kt:119)
+12-01 08:32:40.128 W/System.err(16106): 		at okio.RealBufferedSource.indexOf(RealBufferedSource.kt:457)
+12-01 08:32:40.128 W/System.err(16106): 		at okio.RealBufferedSource.readUtf8LineStrict(RealBufferedSource.kt:350)
+12-01 08:32:40.128 W/System.err(16106): 		at okhttp3.internal.http1.HeadersReader.readLine(HeadersReader.kt:32)
+12-01 08:32:40.128 W/System.err(16106): 		at okhttp3.internal.http1.Http1ExchangeCodec.readResponseHeaders(Http1ExchangeCodec.kt:215)
+12-01 08:32:40.128 W/System.err(16106): 		at okhttp3.internal.connection.Exchange.readResponseHeaders(Exchange.kt:117)
+12-01 08:32:40.128 W/System.err(16106): 		at okhttp3.internal.http.CallServerInterceptor.intercept(CallServerInterceptor.kt:97)
+12-01 08:32:40.128 W/System.err(16106): 		... 16 more
+12-01 08:32:40.173 I/moonlight-common-c(16106): done
+12-01 08:32:40.173 I/moonlight-common-c(16106): Stopping video stream...
+12-01 08:32:40.181 I/moonlight-common-c(16106): done
+12-01 08:32:40.181 I/moonlight-common-c(16106): Stopping control stream...
+12-01 08:32:40.200 I/moonlight-common-c(16106): ENet peer acknowledged disconnection
+12-01 08:32:40.200 I/moonlight-common-c(16106): done
+12-01 08:32:40.200 I/moonlight-common-c(16106): Cleaning up input stream...
+12-01 08:32:40.200 I/moonlight-common-c(16106): done
+12-01 08:32:40.200 I/moonlight-common-c(16106): Cleaning up video stream...
+12-01 08:32:40.200 I/moonlight-common-c(16106): done
+12-01 08:32:40.200 I/moonlight-common-c(16106): Cleaning up control stream...
+12-01 08:32:40.200 I/moonlight-common-c(16106): done
+12-01 08:32:40.200 I/moonlight-common-c(16106): Cleaning up audio stream...
+12-01 08:32:40.208 I/moonlight-common-c(16106): done
+12-01 08:32:40.208 I/moonlight-common-c(16106): Cleaning up platform...
+12-01 08:32:40.208 I/moonlight-common-c(16106): done
+12-01 08:32:47.297 I/com.limelight.LimeLog(16106): NSD: Service discovery started
+12-01 08:32:47.306 I/com.limelight.LimeLog(16106): NSD: Machine appeared: DESKTOP-C63PMNP
+12-01 08:32:47.307 I/com.limelight.LimeLog(16106): NSD: Machine resolved: DESKTOP-C63PMNP
+12-01 08:32:47.307 I/com.limelight.LimeLog(16106): mDNS: DESKTOP-C63PMNP has 1 IPv4 addresses
+12-01 08:32:47.307 I/com.limelight.LimeLog(16106): mDNS: DESKTOP-C63PMNP has 4 IPv6 addresses
+12-01 08:32:47.307 I/com.limelight.LimeLog(16106): Found link-local address: fe80::96ad:9725:ca1e:2810%wlan0
+12-01 08:32:47.307 I/com.limelight.LimeLog(16106): Ignoring non-matching global address: 2408:8240:e18:c6c0::1001
+12-01 08:32:47.307 I/com.limelight.LimeLog(16106): Ignoring non-matching global address: 2408:8240:e19:4000:a42:27d5:c500:9bc4
+12-01 08:32:47.307 I/com.limelight.LimeLog(16106): Ignoring non-matching global address: 2408:8240:e19:4000:fc42:cea6:802e:6519
+12-01 08:32:47.307 I/com.limelight.LimeLog(16106): Ignoring non-global address: fe80::96ad:9725:ca1e:2810%wlan0
+12-01 08:32:47.329 I/com.limelight.LimeLog(16106): https://192.168.0.115:47984/applist?uniqueid=0123456789ABCDEF&uuid=5d8b5107-6f84-4d89-a24a-715287a85506 -> <?xml version="1.0" encoding="utf-8"?>
+12-01 08:32:47.329 I/com.limelight.LimeLog(16106): <root status_code="200"><App><IsHdrSupported>1</IsHdrSupported><AppTitle>Desktop</AppTitle><ID>881448767</ID></App><App><IsHdrSupported>1</IsHdrSupported><AppTitle>Steam Big Picture</AppTitle><ID>1093255277</ID></App></root>
+12-01 08:33:17.383 I/com.limelight.LimeLog(16106): https://192.168.0.115:47984/applist?uniqueid=0123456789ABCDEF&uuid=282d1845-7561-49ce-acdb-4a5c062f7469 -> <?xml version="1.0" encoding="utf-8"?>
+12-01 08:33:17.383 I/com.limelight.LimeLog(16106): <root status_code="200"><App><IsHdrSupported>1</IsHdrSupported><AppTitle>Desktop</AppTitle><ID>881448767</ID></App><App><IsHdrSupported>1</IsHdrSupported><AppTitle>Steam Big Picture</AppTitle><ID>1093255277</ID></App></root>
+12-01 08:33:33.505 I/com.limelight.LimeLog(16106): NSD: Service discovery stopped
+12-01 08:33:33.515 I/com.limelight.LimeLog(16106): Using Android O+ native mouse capture
+12-01 08:33:33.530 I/com.limelight.LimeLog(16106): Examining decoder capabilities of c2.xring.avc.decoder (round 1)
+12-01 08:33:33.530 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:33:33.530 I/com.limelight.LimeLog(16106): Decoder c2.xring.avc.decoder supports required profile
+12-01 08:33:33.530 I/com.limelight.LimeLog(16106): Selected AVC decoder: c2.xring.avc.decoder
+12-01 08:33:33.530 I/com.limelight.LimeLog(16106): Examining decoder capabilities of c2.xring.hevc.decoder (round 1)
+12-01 08:33:33.530 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:33:33.530 I/com.limelight.LimeLog(16106): Media performance class: 0
+12-01 08:33:33.530 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:33:33.530 I/com.limelight.LimeLog(16106): Allowing HEVC based on FEATURE_LowLatency support
+12-01 08:33:33.530 I/com.limelight.LimeLog(16106): Selected HEVC decoder: c2.xring.hevc.decoder
+12-01 08:33:33.530 I/com.limelight.LimeLog(16106): Examining decoder capabilities of c2.xring.av1.decoder (round 1)
+12-01 08:33:33.530 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:33:33.530 I/com.limelight.LimeLog(16106): Found AV1 decoder, but it's not whitelisted - c2.xring.av1.decoder
+12-01 08:33:33.530 I/com.limelight.LimeLog(16106): Forcing AV1 enabled despite non-whitelisted decoder
+12-01 08:33:33.530 I/com.limelight.LimeLog(16106): Selected AV1 decoder: c2.xring.av1.decoder
+12-01 08:33:33.531 I/com.limelight.LimeLog(16106): Decoder c2.xring.avc.decoder will use direct submit
+12-01 08:33:33.531 I/com.limelight.LimeLog(16106): Decoder c2.xring.avc.decoder wants 1 slices per frame
+12-01 08:33:33.531 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:33:33.531 I/com.limelight.LimeLog(16106): Enabling HEVC RFI based on low latency option support
+12-01 08:33:33.531 I/com.limelight.LimeLog(16106): Decoder c2.xring.hevc.decoder will use reference frame invalidation for HEVC
+12-01 08:33:33.531 I/com.limelight.LimeLog(16106): Decoder c2.xring.hevc.decoder wants 1 slices per frame
+12-01 08:33:33.531 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:33:33.531 I/com.limelight.LimeLog(16106): Enabling AV1 RFI based on low latency option support
+12-01 08:33:33.531 I/com.limelight.LimeLog(16106): Decoder c2.xring.av1.decoder will use reference frame invalidation for AV1
+12-01 08:33:33.531 I/com.limelight.LimeLog(16106): Requesting 1 slices per frame
+12-01 08:33:33.531 I/com.limelight.LimeLog(16106): Enumerated 0 gamepads
+12-01 08:33:33.531 I/com.limelight.LimeLog(16106): Current display mode: 2272x3408x120.00001
+12-01 08:33:33.532 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x120.00001
+12-01 08:33:33.532 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x144.00002
+12-01 08:33:33.532 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x90.0
+12-01 08:33:33.532 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x60.000004
+12-01 08:33:33.532 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x50.0
+12-01 08:33:33.532 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x48.000004
+12-01 08:33:33.532 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x30.000002
+12-01 08:33:33.532 I/com.limelight.LimeLog(16106): Best display mode: 2272x3408x144.00002
+12-01 08:33:33.532 I/com.limelight.LimeLog(16106): Using setFrameRate() instead of preferredDisplayModeId due to matching resolution
+12-01 08:33:33.532 I/com.limelight.LimeLog(16106): Display refresh rate: 120.00001
+12-01 08:33:33.533 I/com.limelight.LimeLog(16106): Enumerated 0 gamepads
+12-01 08:33:33.645 I/com.limelight.LimeLog(16106): https://192.168.0.115:47984/cancel?uniqueid=0123456789ABCDEF&uuid=c421e106-c3c3-44b4-9c37-d194607ea1d0 -> <?xml version="1.0" encoding="utf-8"?>
+12-01 08:33:33.645 I/com.limelight.LimeLog(16106): <root status_code="200"><cancel>1</cancel></root>
+12-01 08:33:36.192 I/com.limelight.LimeLog(16106): https://192.168.0.115:47984/launch?appid=1093255277&mode=3408x2272x144&additionalStates=1&sops=1&rikey=3081B1553BBC92CC02A48B779C4C9B75&rikeyid=-1518262325&localAudioPlayMode=0&surroundAudioInfo=196610&remoteControllersBitmap=0&gcmap=0&gcpersist=0&corever=1&uniqueid=0123456789ABCDEF&uuid=bde785dc-cd32-4ffd-8539-6b1251f95b22 -> <?xml version="1.0" encoding="utf-8"?>
+12-01 08:33:36.192 I/com.limelight.LimeLog(16106): <root status_code="200"><sessionUrl0>rtspenc://192.168.0.115:48010</sessionUrl0><gamesession>1</gamesession></root>
+12-01 08:33:36.192 I/com.limelight.LimeLog(16106): Launched new game session
+12-01 08:33:36.192 I/moonlight-common-c(16106): RTSP port: 48010
+12-01 08:33:36.192 I/moonlight-common-c(16106): Initializing platform...
+12-01 08:33:36.193 I/moonlight-common-c(16106): done
+12-01 08:33:36.193 I/moonlight-common-c(16106): Resolving host name...
+12-01 08:33:36.194 I/moonlight-common-c(16106): done
+12-01 08:33:36.194 I/moonlight-common-c(16106): Initializing audio stream...
+12-01 08:33:36.194 I/moonlight-common-c(16106): done
+12-01 08:33:36.194 I/moonlight-common-c(16106): Starting RTSP handshake...
+12-01 08:33:36.207 I/moonlight-common-c(16106): Reference frame invalidation is not supported by this host
+12-01 08:33:36.213 I/moonlight-common-c(16106): Audio port: 48000
+12-01 08:33:36.221 I/moonlight-common-c(16106): Video port: 47998
+12-01 08:33:36.227 I/moonlight-common-c(16106): Control port: 47999
+12-01 08:33:36.253 I/moonlight-common-c(16106): done
+12-01 08:33:36.253 I/moonlight-common-c(16106): Initializing control stream...
+12-01 08:33:36.253 I/moonlight-common-c(16106): done
+12-01 08:33:36.254 I/moonlight-common-c(16106): Initializing video stream...
+12-01 08:33:36.254 I/moonlight-common-c(16106): done
+12-01 08:33:36.254 I/moonlight-common-c(16106): Initializing input stream...
+12-01 08:33:36.254 I/moonlight-common-c(16106): done
+12-01 08:33:36.254 I/moonlight-common-c(16106): Starting control stream...
+12-01 08:33:36.261 I/moonlight-common-c(16106): done
+12-01 08:33:36.261 I/moonlight-common-c(16106): Starting video stream...
+12-01 08:33:36.261 I/com.limelight.LimeLog(16106): Adaptive playback supported (FEATURE_AdaptivePlayback)
+12-01 08:33:36.261 I/com.limelight.LimeLog(16106): Decoder supports fused IDR frames (FEATURE_AdaptivePlayback)
+12-01 08:33:36.261 I/com.limelight.LimeLog(16106): Decoder configuration try: 0
+12-01 08:33:36.261 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:33:36.296 I/com.limelight.LimeLog(16106): Configuring with format: {max-height=2272, color-transfer=3, max-width=3408, low-latency=1, mime=video/av01, width=3408, color-range=2, frame-rate=144, color-standard=1, height=2272}
+12-01 08:33:36.308 I/com.limelight.LimeLog(16106): Input format: {crop-right=175, crop-bottom=143, level=65536, mime=video/av01, profile=1, width=3408, crop-left=0, priority=-1, crop-top=0, frame-rate=144, max-input-size=12582912, height=2272}
+12-01 08:33:36.326 I/com.limelight.LimeLog(16106): Using codec c2.xring.av1.decoder for hardware decoding video/av01
+12-01 08:33:36.326 I/moonlight-common-c(16106): Selected receive buffer size: 2883584
+12-01 08:33:36.326 I/moonlight-common-c(16106): Actual receive buffer size: 5767168
+12-01 08:33:36.327 I/moonlight-common-c(16106): done
+12-01 08:33:36.327 I/moonlight-common-c(16106): Starting audio stream...
+12-01 08:33:36.327 I/com.limelight.LimeLog(16106): Audio channel config: 0xC
+12-01 08:33:36.343 I/com.limelight.LimeLog(16106): Audio track configuration: 1920 true
+12-01 08:33:36.343 I/moonlight-common-c(16106): done
+12-01 08:33:36.343 I/moonlight-common-c(16106): Starting input stream...
+12-01 08:33:36.344 I/moonlight-common-c(16106): done
+12-01 08:33:36.570 I/com.limelight.LimeLog(16106): Display HDR mode: disabled
+12-01 08:33:36.868 I/moonlight-common-c(16106): Received first video packet after 500 ms
+12-01 08:33:36.868 I/moonlight-common-c(16106): Leaving speculative RFI mode after OOS video data at frame 1
+12-01 08:33:36.926 I/moonlight-common-c(16106): Recovered 5 video data shards from frame 1
+12-01 08:33:36.949 I/com.limelight.LimeLog(16106): Output format changed
+12-01 08:33:36.950 I/com.limelight.LimeLog(16106): New output format: {vendor.x.ext.vpu.surface.info.tuner.isSurface=1, max-height=2272, crop-right=3407, vendor.x.ext.vpu.surface.info.tuner.surfaceUsage=2304, vendor.x.ext.vdec.AppInfo.tuner.app-name=com.limelight.workbuddy.debug, sar-width=1, color-format=2130708361, mime=video/raw, hdr-static-info=java.nio.HeapByteBuffer[pos=0 lim=25 cap=25], priority=-1, color-standard=1, color-transfer=3, sar-height=1, hdr10-plus-info=java.nio.HeapByteBuffer[pos=0 lim=0 cap=0], crop-bottom=2271, max-width=3408, width=3408, crop-left=0, color-range=2, crop-top=0, rotation-degrees=0, frame-rate=144, height=2272}
+12-01 08:33:40.227 I/moonlight-common-c(16106): Received first audio packet after 3700 ms
+12-01 08:33:40.227 I/moonlight-common-c(16106): Initial audio resync period: 500 milliseconds
+12-01 08:33:40.859 I/com.limelight.LimeLog(16106): Too much pending audio data: 100 ms
+12-01 08:33:40.860 I/com.limelight.LimeLog(16106): Too much pending audio data: 95 ms
+12-01 08:33:40.860 I/com.limelight.LimeLog(16106): Too much pending audio data: 90 ms
+12-01 08:33:40.860 I/com.limelight.LimeLog(16106): Too much pending audio data: 85 ms
+12-01 08:33:40.860 I/com.limelight.LimeLog(16106): Too much pending audio data: 80 ms
+12-01 08:33:40.861 I/com.limelight.LimeLog(16106): Too much pending audio data: 75 ms
+12-01 08:33:40.861 I/com.limelight.LimeLog(16106): Too much pending audio data: 70 ms
+12-01 08:33:40.861 I/com.limelight.LimeLog(16106): Too much pending audio data: 65 ms
+12-01 08:33:40.861 I/com.limelight.LimeLog(16106): Too much pending audio data: 60 ms
+12-01 08:33:40.862 I/com.limelight.LimeLog(16106): Too much pending audio data: 55 ms
+12-01 08:33:40.862 I/com.limelight.LimeLog(16106): Too much pending audio data: 50 ms
+12-01 08:33:40.862 I/com.limelight.LimeLog(16106): Too much pending audio data: 45 ms
+12-01 08:33:40.863 I/com.limelight.LimeLog(16106): Too much pending audio data: 40 ms
+12-01 08:33:40.864 I/com.limelight.LimeLog(16106): Too much pending audio data: 50 ms
+12-01 08:33:40.864 I/com.limelight.LimeLog(16106): Too much pending audio data: 45 ms
+12-01 08:33:40.864 I/com.limelight.LimeLog(16106): Too much pending audio data: 40 ms
+12-01 08:33:40.879 I/com.limelight.LimeLog(16106): Too much pending audio data: 40 ms
+12-01 08:33:46.235 I/moonlight-common-c(16106): Stopping input stream...
+12-01 08:33:46.236 I/moonlight-common-c(16106): done
+12-01 08:33:46.236 I/moonlight-common-c(16106): Stopping audio stream...
+12-01 08:33:46.241 I/moonlight-common-c(16106): ENet wait interrupted
+12-01 08:33:46.241 I/moonlight-common-c(16106): Control stream connection failed: 4
+12-01 08:33:46.244 I/moonlight-common-c(16106): done
+12-01 08:33:46.244 I/moonlight-common-c(16106): Stopping video stream...
+12-01 08:33:46.260 I/moonlight-common-c(16106): done
+12-01 08:33:46.260 I/moonlight-common-c(16106): Stopping control stream...
+12-01 08:33:46.315 I/moonlight-common-c(16106): ENet peer acknowledged disconnection
+12-01 08:33:46.316 I/moonlight-common-c(16106): done
+12-01 08:33:46.316 I/moonlight-common-c(16106): Cleaning up input stream...
+12-01 08:33:46.316 I/moonlight-common-c(16106): done
+12-01 08:33:46.316 I/moonlight-common-c(16106): Cleaning up video stream...
+12-01 08:33:46.316 I/moonlight-common-c(16106): done
+12-01 08:33:46.316 I/moonlight-common-c(16106): Cleaning up control stream...
+12-01 08:33:46.316 I/moonlight-common-c(16106): done
+12-01 08:33:46.316 I/moonlight-common-c(16106): Cleaning up audio stream...
+12-01 08:33:46.345 I/moonlight-common-c(16106): done
+12-01 08:33:46.345 I/moonlight-common-c(16106): Cleaning up platform...
+12-01 08:33:46.345 I/moonlight-common-c(16106): done
+12-01 08:33:48.401 I/com.limelight.LimeLog(16106): NSD: Service discovery started
+12-01 08:33:48.420 I/com.limelight.LimeLog(16106): NSD: Machine appeared: DESKTOP-C63PMNP
+12-01 08:33:48.421 I/com.limelight.LimeLog(16106): NSD: Machine resolved: DESKTOP-C63PMNP
+12-01 08:33:48.421 I/com.limelight.LimeLog(16106): mDNS: DESKTOP-C63PMNP has 1 IPv4 addresses
+12-01 08:33:48.421 I/com.limelight.LimeLog(16106): mDNS: DESKTOP-C63PMNP has 4 IPv6 addresses
+12-01 08:33:48.421 I/com.limelight.LimeLog(16106): Found link-local address: fe80::96ad:9725:ca1e:2810%wlan0
+12-01 08:33:48.421 I/com.limelight.LimeLog(16106): Ignoring non-matching global address: 2408:8240:e18:c6c0::1001
+12-01 08:33:48.421 I/com.limelight.LimeLog(16106): Ignoring non-matching global address: 2408:8240:e19:4000:a42:27d5:c500:9bc4
+12-01 08:33:48.421 I/com.limelight.LimeLog(16106): Ignoring non-matching global address: 2408:8240:e19:4000:fc42:cea6:802e:6519
+12-01 08:33:48.421 I/com.limelight.LimeLog(16106): Ignoring non-global address: fe80::96ad:9725:ca1e:2810%wlan0
+12-01 08:33:48.458 I/com.limelight.LimeLog(16106): LRU cache hit for tuple: (3390DB54-128E-242E-6E84-105C60B55F23, 881448767)
+12-01 08:33:48.458 I/com.limelight.LimeLog(16106): LRU cache hit for tuple: (3390DB54-128E-242E-6E84-105C60B55F23, 881448767)
+12-01 08:33:48.466 I/com.limelight.LimeLog(16106): https://192.168.0.115:47984/applist?uniqueid=0123456789ABCDEF&uuid=0698dac6-c3f7-4d95-84b0-fd0e8e7f93c3 -> <?xml version="1.0" encoding="utf-8"?>
+12-01 08:33:48.466 I/com.limelight.LimeLog(16106): <root status_code="200"><App><IsHdrSupported>1</IsHdrSupported><AppTitle>Desktop</AppTitle><ID>881448767</ID></App><App><IsHdrSupported>1</IsHdrSupported><AppTitle>Steam Big Picture</AppTitle><ID>1093255277</ID></App></root>
+12-01 08:33:48.466 I/com.limelight.LimeLog(16106): LRU cache hit for tuple: (3390DB54-128E-242E-6E84-105C60B55F23, 881448767)
+12-01 08:33:48.466 I/com.limelight.LimeLog(16106): LRU cache hit for tuple: (3390DB54-128E-242E-6E84-105C60B55F23, 881448767)
+12-01 08:34:18.518 I/com.limelight.LimeLog(16106): https://192.168.0.115:47984/applist?uniqueid=0123456789ABCDEF&uuid=31a951e8-2bb3-48db-9b2a-f065fb77fd20 -> <?xml version="1.0" encoding="utf-8"?>
+12-01 08:34:18.518 I/com.limelight.LimeLog(16106): <root status_code="200"><App><IsHdrSupported>1</IsHdrSupported><AppTitle>Desktop</AppTitle><ID>881448767</ID></App><App><IsHdrSupported>1</IsHdrSupported><AppTitle>Steam Big Picture</AppTitle><ID>1093255277</ID></App></root>
+12-01 08:34:22.801 I/com.limelight.LimeLog(16106): NSD: Service discovery stopped
+12-01 08:34:22.811 I/com.limelight.LimeLog(16106): Using Android O+ native mouse capture
+12-01 08:34:22.832 I/com.limelight.LimeLog(16106): Examining decoder capabilities of c2.xring.avc.decoder (round 1)
+12-01 08:34:22.832 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:34:22.832 I/com.limelight.LimeLog(16106): Decoder c2.xring.avc.decoder supports required profile
+12-01 08:34:22.832 I/com.limelight.LimeLog(16106): Selected AVC decoder: c2.xring.avc.decoder
+12-01 08:34:22.832 I/com.limelight.LimeLog(16106): Examining decoder capabilities of c2.xring.hevc.decoder (round 1)
+12-01 08:34:22.832 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:34:22.832 I/com.limelight.LimeLog(16106): Media performance class: 0
+12-01 08:34:22.832 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:34:22.832 I/com.limelight.LimeLog(16106): Allowing HEVC based on FEATURE_LowLatency support
+12-01 08:34:22.832 I/com.limelight.LimeLog(16106): Selected HEVC decoder: c2.xring.hevc.decoder
+12-01 08:34:22.832 I/com.limelight.LimeLog(16106): Examining decoder capabilities of c2.xring.av1.decoder (round 1)
+12-01 08:34:22.832 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:34:22.832 I/com.limelight.LimeLog(16106): Found AV1 decoder, but it's not whitelisted - c2.xring.av1.decoder
+12-01 08:34:22.832 I/com.limelight.LimeLog(16106): Forcing AV1 enabled despite non-whitelisted decoder
+12-01 08:34:22.832 I/com.limelight.LimeLog(16106): Selected AV1 decoder: c2.xring.av1.decoder
+12-01 08:34:22.833 I/com.limelight.LimeLog(16106): Decoder c2.xring.avc.decoder will use direct submit
+12-01 08:34:22.833 I/com.limelight.LimeLog(16106): Decoder c2.xring.avc.decoder wants 1 slices per frame
+12-01 08:34:22.833 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:34:22.833 I/com.limelight.LimeLog(16106): Enabling HEVC RFI based on low latency option support
+12-01 08:34:22.833 I/com.limelight.LimeLog(16106): Decoder c2.xring.hevc.decoder will use reference frame invalidation for HEVC
+12-01 08:34:22.833 I/com.limelight.LimeLog(16106): Decoder c2.xring.hevc.decoder wants 1 slices per frame
+12-01 08:34:22.833 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:34:22.833 I/com.limelight.LimeLog(16106): Enabling AV1 RFI based on low latency option support
+12-01 08:34:22.833 I/com.limelight.LimeLog(16106): Decoder c2.xring.av1.decoder will use reference frame invalidation for AV1
+12-01 08:34:22.833 I/com.limelight.LimeLog(16106): Requesting 1 slices per frame
+12-01 08:34:22.833 I/com.limelight.LimeLog(16106): Enumerated 0 gamepads
+12-01 08:34:22.833 I/com.limelight.LimeLog(16106): Current display mode: 2272x3408x120.00001
+12-01 08:34:22.833 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x120.00001
+12-01 08:34:22.833 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x144.00002
+12-01 08:34:22.833 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x90.0
+12-01 08:34:22.833 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x60.000004
+12-01 08:34:22.833 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x50.0
+12-01 08:34:22.833 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x48.000004
+12-01 08:34:22.833 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x30.000002
+12-01 08:34:22.833 I/com.limelight.LimeLog(16106): Best display mode: 2272x3408x144.00002
+12-01 08:34:22.833 I/com.limelight.LimeLog(16106): Using setFrameRate() instead of preferredDisplayModeId due to matching resolution
+12-01 08:34:22.833 I/com.limelight.LimeLog(16106): Display refresh rate: 120.00001
+12-01 08:34:22.834 I/com.limelight.LimeLog(16106): Enumerated 0 gamepads
+12-01 08:34:24.398 I/com.limelight.LimeLog(16106): https://192.168.0.115:47984/resume?appid=1093255277&mode=3408x2272x144&additionalStates=1&sops=1&rikey=6065524CD70F820A7233076E749ECC3A&rikeyid=-584981392&localAudioPlayMode=0&surroundAudioInfo=196610&remoteControllersBitmap=0&gcmap=0&gcpersist=0&corever=1&uniqueid=0123456789ABCDEF&uuid=096b889d-cbb2-4801-8ae2-8bb621102fdd -> <?xml version="1.0" encoding="utf-8"?>
+12-01 08:34:24.398 I/com.limelight.LimeLog(16106): <root status_code="200"><sessionUrl0>rtspenc://192.168.0.115:48010</sessionUrl0><resume>1</resume></root>
+12-01 08:34:24.399 I/com.limelight.LimeLog(16106): Resumed existing game session
+12-01 08:34:24.399 I/moonlight-common-c(16106): RTSP port: 48010
+12-01 08:34:24.399 I/moonlight-common-c(16106): Initializing platform...
+12-01 08:34:24.399 I/moonlight-common-c(16106): done
+12-01 08:34:24.399 I/moonlight-common-c(16106): Resolving host name...
+12-01 08:34:24.401 I/moonlight-common-c(16106): done
+12-01 08:34:24.401 I/moonlight-common-c(16106): Initializing audio stream...
+12-01 08:34:24.401 I/moonlight-common-c(16106): done
+12-01 08:34:24.401 I/moonlight-common-c(16106): Starting RTSP handshake...
+12-01 08:34:24.415 I/moonlight-common-c(16106): Reference frame invalidation is not supported by this host
+12-01 08:34:24.421 I/moonlight-common-c(16106): Audio port: 48000
+12-01 08:34:24.434 I/moonlight-common-c(16106): Video port: 47998
+12-01 08:34:24.446 I/moonlight-common-c(16106): Control port: 47999
+12-01 08:34:24.474 I/moonlight-common-c(16106): done
+12-01 08:34:24.474 I/moonlight-common-c(16106): Initializing control stream...
+12-01 08:34:24.475 I/moonlight-common-c(16106): done
+12-01 08:34:24.475 I/moonlight-common-c(16106): Initializing video stream...
+12-01 08:34:24.475 I/moonlight-common-c(16106): done
+12-01 08:34:24.475 I/moonlight-common-c(16106): Initializing input stream...
+12-01 08:34:24.475 I/moonlight-common-c(16106): done
+12-01 08:34:24.475 I/moonlight-common-c(16106): Starting control stream...
+12-01 08:34:24.484 I/moonlight-common-c(16106): done
+12-01 08:34:24.484 I/moonlight-common-c(16106): Starting video stream...
+12-01 08:34:24.484 I/com.limelight.LimeLog(16106): Adaptive playback supported (FEATURE_AdaptivePlayback)
+12-01 08:34:24.485 I/com.limelight.LimeLog(16106): Decoder supports fused IDR frames (FEATURE_AdaptivePlayback)
+12-01 08:34:24.485 I/com.limelight.LimeLog(16106): Decoder configuration try: 0
+12-01 08:34:24.485 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:34:24.530 I/com.limelight.LimeLog(16106): Configuring with format: {max-height=2272, color-transfer=3, max-width=3408, low-latency=1, mime=video/av01, width=3408, color-range=2, frame-rate=144, color-standard=1, height=2272}
+12-01 08:34:24.543 I/com.limelight.LimeLog(16106): Input format: {crop-right=175, crop-bottom=143, level=65536, mime=video/av01, profile=1, width=3408, crop-left=0, priority=-1, crop-top=0, frame-rate=144, max-input-size=12582912, height=2272}
+12-01 08:34:24.558 I/com.limelight.LimeLog(16106): Using codec c2.xring.av1.decoder for hardware decoding video/av01
+12-01 08:34:24.558 I/moonlight-common-c(16106): Selected receive buffer size: 2883584
+12-01 08:34:24.558 I/moonlight-common-c(16106): Actual receive buffer size: 5767168
+12-01 08:34:24.559 I/moonlight-common-c(16106): done
+12-01 08:34:24.559 I/moonlight-common-c(16106): Starting audio stream...
+12-01 08:34:24.559 I/com.limelight.LimeLog(16106): Audio channel config: 0xC
+12-01 08:34:24.575 I/com.limelight.LimeLog(16106): Audio track configuration: 1920 true
+12-01 08:34:24.575 I/moonlight-common-c(16106): done
+12-01 08:34:24.575 I/moonlight-common-c(16106): Starting input stream...
+12-01 08:34:24.576 I/moonlight-common-c(16106): done
+12-01 08:34:24.694 I/com.limelight.LimeLog(16106): Display HDR mode: disabled
+12-01 08:34:24.902 I/moonlight-common-c(16106): Received first video packet after 300 ms
+12-01 08:34:24.926 I/com.limelight.LimeLog(16106): Output format changed
+12-01 08:34:24.927 I/com.limelight.LimeLog(16106): New output format: {vendor.x.ext.vpu.surface.info.tuner.isSurface=1, max-height=2272, crop-right=3407, vendor.x.ext.vpu.surface.info.tuner.surfaceUsage=2304, vendor.x.ext.vdec.AppInfo.tuner.app-name=com.limelight.workbuddy.debug, sar-width=1, color-format=2130708361, mime=video/raw, hdr-static-info=java.nio.HeapByteBuffer[pos=0 lim=25 cap=25], priority=-1, color-standard=1, color-transfer=3, sar-height=1, hdr10-plus-info=java.nio.HeapByteBuffer[pos=0 lim=0 cap=0], crop-bottom=2271, max-width=3408, width=3408, crop-left=0, color-range=2, crop-top=0, rotation-degrees=0, frame-rate=144, height=2272}
+12-01 08:34:31.082 I/moonlight-common-c(16106): Unrecoverable frame 810: 17+0=17 received < 67 needed
+12-01 08:34:31.083 I/moonlight-common-c(16106): Network dropped 1 frame (frame 810)
+12-01 08:34:31.083 I/moonlight-common-c(16106): Waiting for IDR frame
+12-01 08:34:31.083 I/moonlight-common-c(16106): IDR frame request sent
+12-01 08:34:31.083 I/moonlight-common-c(16106): Waiting for IDR frame
+12-01 08:34:31.095 I/moonlight-common-c(16106): Waiting for IDR frame
+12-01 08:34:31.097 I/moonlight-common-c(16106): Waiting for IDR frame
+12-01 08:34:31.099 I/moonlight-common-c(16106): Waiting for IDR frame
+12-01 08:34:31.101 I/moonlight-common-c(16106): Waiting for IDR frame
+12-01 08:34:31.103 I/moonlight-common-c(16106): Waiting for IDR frame
+12-01 08:34:31.104 I/moonlight-common-c(16106): Waiting for IDR frame
+12-01 08:34:31.106 I/moonlight-common-c(16106): Waiting for IDR frame
+12-01 08:34:31.108 I/moonlight-common-c(16106): Waiting for IDR frame
+12-01 08:34:31.110 I/moonlight-common-c(16106): Waiting for IDR frame
+12-01 08:34:31.112 I/moonlight-common-c(16106): Waiting for IDR frame
+12-01 08:34:31.114 I/moonlight-common-c(16106): Waiting for IDR frame
+12-01 08:34:31.118 I/moonlight-common-c(16106): Waiting for IDR frame
+12-01 08:34:33.785 I/moonlight-common-c(16106): Stopping input stream...
+12-01 08:34:33.786 I/moonlight-common-c(16106): done
+12-01 08:34:33.786 I/moonlight-common-c(16106): Stopping audio stream...
+12-01 08:34:33.786 I/moonlight-common-c(16106): No audio traffic was ever received from the host!
+12-01 08:34:33.787 I/moonlight-common-c(16106): ENet wait interrupted
+12-01 08:34:33.788 I/moonlight-common-c(16106): Control stream connection failed: 4
+12-01 08:34:33.854 I/moonlight-common-c(16106): done
+12-01 08:34:33.854 I/moonlight-common-c(16106): Stopping video stream...
+12-01 08:34:33.889 I/moonlight-common-c(16106): done
+12-01 08:34:33.889 I/moonlight-common-c(16106): Stopping control stream...
+12-01 08:34:33.933 I/moonlight-common-c(16106): ENet peer acknowledged disconnection
+12-01 08:34:33.933 I/moonlight-common-c(16106): done
+12-01 08:34:33.933 I/moonlight-common-c(16106): Cleaning up input stream...
+12-01 08:34:33.933 I/moonlight-common-c(16106): done
+12-01 08:34:33.933 I/moonlight-common-c(16106): Cleaning up video stream...
+12-01 08:34:33.933 I/moonlight-common-c(16106): done
+12-01 08:34:33.933 I/moonlight-common-c(16106): Cleaning up control stream...
+12-01 08:34:33.933 I/moonlight-common-c(16106): done
+12-01 08:34:33.933 I/moonlight-common-c(16106): Cleaning up audio stream...
+12-01 08:34:33.950 I/moonlight-common-c(16106): done
+12-01 08:34:33.950 I/moonlight-common-c(16106): Cleaning up platform...
+12-01 08:34:33.950 I/moonlight-common-c(16106): done
+12-01 08:34:34.955 I/com.limelight.LimeLog(16106): NSD: Service discovery started
+12-01 08:34:34.975 I/com.limelight.LimeLog(16106): NSD: Machine appeared: DESKTOP-C63PMNP
+12-01 08:34:34.977 I/com.limelight.LimeLog(16106): NSD: Machine resolved: DESKTOP-C63PMNP
+12-01 08:34:34.977 I/com.limelight.LimeLog(16106): mDNS: DESKTOP-C63PMNP has 1 IPv4 addresses
+12-01 08:34:34.977 I/com.limelight.LimeLog(16106): mDNS: DESKTOP-C63PMNP has 4 IPv6 addresses
+12-01 08:34:34.977 I/com.limelight.LimeLog(16106): Found link-local address: fe80::96ad:9725:ca1e:2810%wlan0
+12-01 08:34:34.977 I/com.limelight.LimeLog(16106): Ignoring non-matching global address: 2408:8240:e18:c6c0::1001
+12-01 08:34:34.977 I/com.limelight.LimeLog(16106): Ignoring non-matching global address: 2408:8240:e19:4000:a42:27d5:c500:9bc4
+12-01 08:34:34.977 I/com.limelight.LimeLog(16106): Ignoring non-matching global address: 2408:8240:e19:4000:fc42:cea6:802e:6519
+12-01 08:34:34.977 I/com.limelight.LimeLog(16106): Ignoring non-global address: fe80::96ad:9725:ca1e:2810%wlan0
+12-01 08:34:35.047 I/com.limelight.LimeLog(16106): https://192.168.0.115:47984/applist?uniqueid=0123456789ABCDEF&uuid=79f26c22-4f31-482b-b173-29f624fe4440 -> <?xml version="1.0" encoding="utf-8"?>
+12-01 08:34:35.047 I/com.limelight.LimeLog(16106): <root status_code="200"><App><IsHdrSupported>1</IsHdrSupported><AppTitle>Desktop</AppTitle><ID>881448767</ID></App><App><IsHdrSupported>1</IsHdrSupported><AppTitle>Steam Big Picture</AppTitle><ID>1093255277</ID></App></root>
+12-01 08:35:05.165 I/com.limelight.LimeLog(16106): https://192.168.0.115:47984/applist?uniqueid=0123456789ABCDEF&uuid=4416fff8-f097-4a5f-8bb3-a64ff8d85434 -> <?xml version="1.0" encoding="utf-8"?>
+12-01 08:35:05.165 I/com.limelight.LimeLog(16106): <root status_code="200"><App><IsHdrSupported>1</IsHdrSupported><AppTitle>Desktop</AppTitle><ID>881448767</ID></App><App><IsHdrSupported>1</IsHdrSupported><AppTitle>Steam Big Picture</AppTitle><ID>1093255277</ID></App></root>
+12-01 08:35:30.794 W/com.limelight.LimeLog(16106): Stream-PC is offline (try 0)
+12-01 08:35:39.333 W/com.limelight.LimeLog(16106): Stream-PC is offline (try 1)
+12-01 08:35:46.358 W/com.limelight.LimeLog(16106): https://192.168.0.115:47984/applist?uniqueid=0123456789ABCDEF&uuid=1fea295c-2286-42a1-8a49-c5293efeaa81 -> Read timed out
+12-01 08:35:46.358 W/System.err(16106): java.net.SocketTimeoutException: Read timed out
+12-01 08:35:46.358 W/System.err(16106): 	at java.net.SocketInputStream.socketRead0(Native Method)
+12-01 08:35:46.358 W/System.err(16106): 	at java.net.SocketInputStream.socketRead(SocketInputStream.java:118)
+12-01 08:35:46.358 W/System.err(16106): 	at java.net.SocketInputStream.read(SocketInputStream.java:173)
+12-01 08:35:46.359 W/System.err(16106): 	at java.net.SocketInputStream.read(SocketInputStream.java:143)
+12-01 08:35:46.359 W/System.err(16106): 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.readFromSocket(ConscryptEngineSocket.java:1015)
+12-01 08:35:46.359 W/System.err(16106): 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.processDataFromSocket(ConscryptEngineSocket.java:979)
+12-01 08:35:46.359 W/System.err(16106): 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.-$$Nest$mprocessDataFromSocket(ConscryptEngineSocket.java:0)
+12-01 08:35:46.359 W/System.err(16106): 	at com.android.org.conscrypt.ConscryptEngineSocket.doHandshake(ConscryptEngineSocket.java:243)
+12-01 08:35:46.359 W/System.err(16106): 	at com.android.org.conscrypt.ConscryptEngineSocket.startHandshake(ConscryptEngineSocket.java:225)
+12-01 08:35:46.359 W/System.err(16106): 	at okhttp3.internal.connection.ConnectPlan.connectTls(ConnectPlan.kt:364)
+12-01 08:35:46.359 W/System.err(16106): 	at okhttp3.internal.connection.ConnectPlan.connectTlsEtc(ConnectPlan.kt:213)
+12-01 08:35:46.359 W/System.err(16106): 	at okhttp3.internal.connection.SequentialExchangeFinder.find(SequentialExchangeFinder.kt:38)
+12-01 08:35:46.359 W/System.err(16106): 	at okhttp3.internal.connection.RealCall.initExchange$okhttp(RealCall.kt:306)
+12-01 08:35:46.359 W/System.err(16106): 	at okhttp3.internal.connection.ConnectInterceptor.intercept(ConnectInterceptor.kt:32)
+12-01 08:35:46.359 W/System.err(16106): 	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+12-01 08:35:46.359 W/System.err(16106): 	at okhttp3.internal.cache.CacheInterceptor.intercept(CacheInterceptor.kt:98)
+12-01 08:35:46.359 W/System.err(16106): 	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+12-01 08:35:46.359 W/System.err(16106): 	at okhttp3.internal.http.BridgeInterceptor.intercept(BridgeInterceptor.kt:83)
+12-01 08:35:46.359 W/System.err(16106): 	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+12-01 08:35:46.359 W/System.err(16106): 	at okhttp3.internal.http.RetryAndFollowUpInterceptor.intercept(RetryAndFollowUpInterceptor.kt:72)
+12-01 08:35:46.359 W/System.err(16106): 	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+12-01 08:35:46.359 W/System.err(16106): 	at okhttp3.internal.connection.RealCall.getResponseWithInterceptorChain$okhttp(RealCall.kt:234)
+12-01 08:35:46.359 W/System.err(16106): 	at okhttp3.internal.connection.RealCall.execute(RealCall.kt:189)
+12-01 08:35:46.359 W/System.err(16106): 	at com.limelight.nvstream.http.NvHTTP.openHttpConnection(NvHTTP.java:433)
+12-01 08:35:46.359 W/System.err(16106): 	at com.limelight.nvstream.http.NvHTTP.openHttpConnectionToString(NvHTTP.java:460)
+12-01 08:35:46.359 W/System.err(16106): 	at com.limelight.nvstream.http.NvHTTP.openHttpConnectionToString(NvHTTP.java:455)
+12-01 08:35:46.359 W/System.err(16106): 	at com.limelight.nvstream.http.NvHTTP.getAppListRaw(NvHTTP.java:692)
+12-01 08:35:46.359 W/System.err(16106): 	at com.limelight.computers.ComputerManagerService$ApplistPoller$1.run(ComputerManagerService.java:882)
+12-01 08:35:46.359 W/System.err(16106): java.net.SocketTimeoutException: Read timed out
+12-01 08:35:46.360 W/System.err(16106): 	at java.net.SocketInputStream.socketRead0(Native Method)
+12-01 08:35:46.360 W/System.err(16106): 	at java.net.SocketInputStream.socketRead(SocketInputStream.java:118)
+12-01 08:35:46.360 W/System.err(16106): 	at java.net.SocketInputStream.read(SocketInputStream.java:173)
+12-01 08:35:46.360 W/System.err(16106): 	at java.net.SocketInputStream.read(SocketInputStream.java:143)
+12-01 08:35:46.360 W/System.err(16106): 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.readFromSocket(ConscryptEngineSocket.java:1015)
+12-01 08:35:46.360 W/System.err(16106): 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.processDataFromSocket(ConscryptEngineSocket.java:979)
+12-01 08:35:46.360 W/System.err(16106): 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.-$$Nest$mprocessDataFromSocket(ConscryptEngineSocket.java:0)
+12-01 08:35:46.360 W/System.err(16106): 	at com.android.org.conscrypt.ConscryptEngineSocket.doHandshake(ConscryptEngineSocket.java:243)
+12-01 08:35:46.360 W/System.err(16106): 	at com.android.org.conscrypt.ConscryptEngineSocket.startHandshake(ConscryptEngineSocket.java:225)
+12-01 08:35:46.360 W/System.err(16106): 	at okhttp3.internal.connection.ConnectPlan.connectTls(ConnectPlan.kt:364)
+12-01 08:35:46.360 W/System.err(16106): 	at okhttp3.internal.connection.ConnectPlan.connectTlsEtc(ConnectPlan.kt:213)
+12-01 08:35:46.360 W/System.err(16106): 	at okhttp3.internal.connection.SequentialExchangeFinder.find(SequentialExchangeFinder.kt:38)
+12-01 08:35:46.360 W/System.err(16106): 	at okhttp3.internal.connection.RealCall.initExchange$okhttp(RealCall.kt:306)
+12-01 08:35:46.360 W/System.err(16106): 	at okhttp3.internal.connection.ConnectInterceptor.intercept(ConnectInterceptor.kt:32)
+12-01 08:35:46.360 W/System.err(16106): 	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+12-01 08:35:46.360 W/System.err(16106): 	at okhttp3.internal.cache.CacheInterceptor.intercept(CacheInterceptor.kt:98)
+12-01 08:35:46.360 W/System.err(16106): 	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+12-01 08:35:46.360 W/System.err(16106): 	at okhttp3.internal.http.BridgeInterceptor.intercept(BridgeInterceptor.kt:83)
+12-01 08:35:46.360 W/System.err(16106): 	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+12-01 08:35:46.360 W/System.err(16106): 	at okhttp3.internal.http.RetryAndFollowUpInterceptor.intercept(RetryAndFollowUpInterceptor.kt:72)
+12-01 08:35:46.360 W/System.err(16106): 	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+12-01 08:35:46.360 W/System.err(16106): 	at okhttp3.internal.connection.RealCall.getResponseWithInterceptorChain$okhttp(RealCall.kt:234)
+12-01 08:35:46.360 W/System.err(16106): 	at okhttp3.internal.connection.RealCall.execute(RealCall.kt:189)
+12-01 08:35:46.360 W/System.err(16106): 	at com.limelight.nvstream.http.NvHTTP.openHttpConnection(NvHTTP.java:433)
+12-01 08:35:46.360 W/System.err(16106): 	at com.limelight.nvstream.http.NvHTTP.openHttpConnectionToString(NvHTTP.java:460)
+12-01 08:35:46.360 W/System.err(16106): 	at com.limelight.nvstream.http.NvHTTP.openHttpConnectionToString(NvHTTP.java:455)
+12-01 08:35:46.360 W/System.err(16106): 	at com.limelight.nvstream.http.NvHTTP.getAppListRaw(NvHTTP.java:692)
+12-01 08:35:46.360 W/System.err(16106): 	at com.limelight.computers.ComputerManagerService$ApplistPoller$1.run(ComputerManagerService.java:882)
+12-01 08:35:51.382 I/com.limelight.LimeLog(16106): NSD: Service discovery stopped
+12-01 08:35:51.391 I/com.limelight.LimeLog(16106): Using Android O+ native mouse capture
+12-01 08:35:51.415 I/com.limelight.LimeLog(16106): Examining decoder capabilities of c2.xring.avc.decoder (round 1)
+12-01 08:35:51.415 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:35:51.415 I/com.limelight.LimeLog(16106): Decoder c2.xring.avc.decoder supports required profile
+12-01 08:35:51.415 I/com.limelight.LimeLog(16106): Selected AVC decoder: c2.xring.avc.decoder
+12-01 08:35:51.415 I/com.limelight.LimeLog(16106): Examining decoder capabilities of c2.xring.hevc.decoder (round 1)
+12-01 08:35:51.415 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:35:51.415 I/com.limelight.LimeLog(16106): Media performance class: 0
+12-01 08:35:51.415 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:35:51.415 I/com.limelight.LimeLog(16106): Allowing HEVC based on FEATURE_LowLatency support
+12-01 08:35:51.415 I/com.limelight.LimeLog(16106): Selected HEVC decoder: c2.xring.hevc.decoder
+12-01 08:35:51.415 I/com.limelight.LimeLog(16106): Examining decoder capabilities of c2.xring.av1.decoder (round 1)
+12-01 08:35:51.415 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:35:51.415 I/com.limelight.LimeLog(16106): Found AV1 decoder, but it's not whitelisted - c2.xring.av1.decoder
+12-01 08:35:51.415 I/com.limelight.LimeLog(16106): Forcing AV1 enabled despite non-whitelisted decoder
+12-01 08:35:51.415 I/com.limelight.LimeLog(16106): Selected AV1 decoder: c2.xring.av1.decoder
+12-01 08:35:51.416 I/com.limelight.LimeLog(16106): Decoder c2.xring.avc.decoder will use direct submit
+12-01 08:35:51.416 I/com.limelight.LimeLog(16106): Decoder c2.xring.avc.decoder wants 1 slices per frame
+12-01 08:35:51.416 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:35:51.416 I/com.limelight.LimeLog(16106): Enabling HEVC RFI based on low latency option support
+12-01 08:35:51.416 I/com.limelight.LimeLog(16106): Decoder c2.xring.hevc.decoder will use reference frame invalidation for HEVC
+12-01 08:35:51.416 I/com.limelight.LimeLog(16106): Decoder c2.xring.hevc.decoder wants 1 slices per frame
+12-01 08:35:51.416 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:35:51.416 I/com.limelight.LimeLog(16106): Enabling AV1 RFI based on low latency option support
+12-01 08:35:51.416 I/com.limelight.LimeLog(16106): Decoder c2.xring.av1.decoder will use reference frame invalidation for AV1
+12-01 08:35:51.416 I/com.limelight.LimeLog(16106): Requesting 1 slices per frame
+12-01 08:35:51.416 I/com.limelight.LimeLog(16106): Enumerated 0 gamepads
+12-01 08:35:51.416 I/com.limelight.LimeLog(16106): Current display mode: 2272x3408x120.00001
+12-01 08:35:51.416 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x120.00001
+12-01 08:35:51.416 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x144.00002
+12-01 08:35:51.416 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x90.0
+12-01 08:35:51.416 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x60.000004
+12-01 08:35:51.416 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x50.0
+12-01 08:35:51.416 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x48.000004
+12-01 08:35:51.416 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x30.000002
+12-01 08:35:51.416 I/com.limelight.LimeLog(16106): Best display mode: 2272x3408x144.00002
+12-01 08:35:51.416 I/com.limelight.LimeLog(16106): Using setFrameRate() instead of preferredDisplayModeId due to matching resolution
+12-01 08:35:51.416 I/com.limelight.LimeLog(16106): Display refresh rate: 120.00001
+12-01 08:35:51.418 I/com.limelight.LimeLog(16106): Enumerated 0 gamepads
+12-01 08:35:58.480 W/System.err(16106): java.net.SocketTimeoutException: Read timed out
+12-01 08:35:58.480 W/System.err(16106): 	at java.net.SocketInputStream.socketRead0(Native Method)
+12-01 08:35:58.481 W/System.err(16106): 	at java.net.SocketInputStream.socketRead(SocketInputStream.java:118)
+12-01 08:35:58.481 W/System.err(16106): 	at java.net.SocketInputStream.read(SocketInputStream.java:173)
+12-01 08:35:58.481 W/System.err(16106): 	at java.net.SocketInputStream.read(SocketInputStream.java:143)
+12-01 08:35:58.481 W/System.err(16106): 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.readFromSocket(ConscryptEngineSocket.java:1015)
+12-01 08:35:58.481 W/System.err(16106): 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.processDataFromSocket(ConscryptEngineSocket.java:979)
+12-01 08:35:58.481 W/System.err(16106): 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.-$$Nest$mprocessDataFromSocket(ConscryptEngineSocket.java:0)
+12-01 08:35:58.481 W/System.err(16106): 	at com.android.org.conscrypt.ConscryptEngineSocket.doHandshake(ConscryptEngineSocket.java:243)
+12-01 08:35:58.481 W/System.err(16106): 	at com.android.org.conscrypt.ConscryptEngineSocket.startHandshake(ConscryptEngineSocket.java:225)
+12-01 08:35:58.481 W/System.err(16106): 	at okhttp3.internal.connection.ConnectPlan.connectTls(ConnectPlan.kt:364)
+12-01 08:35:58.481 W/System.err(16106): 	at okhttp3.internal.connection.ConnectPlan.connectTlsEtc(ConnectPlan.kt:213)
+12-01 08:35:58.481 W/System.err(16106): 	at okhttp3.internal.connection.SequentialExchangeFinder.find(SequentialExchangeFinder.kt:38)
+12-01 08:35:58.481 W/System.err(16106): 	at okhttp3.internal.connection.RealCall.initExchange$okhttp(RealCall.kt:306)
+12-01 08:35:58.481 W/System.err(16106): 	at okhttp3.internal.connection.ConnectInterceptor.intercept(ConnectInterceptor.kt:32)
+12-01 08:35:58.481 W/System.err(16106): 	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+12-01 08:35:58.481 W/System.err(16106): 	at okhttp3.internal.cache.CacheInterceptor.intercept(CacheInterceptor.kt:98)
+12-01 08:35:58.481 W/System.err(16106): 	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+12-01 08:35:58.481 W/System.err(16106): 	at okhttp3.internal.http.BridgeInterceptor.intercept(BridgeInterceptor.kt:83)
+12-01 08:35:58.481 W/System.err(16106): 	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+12-01 08:35:58.481 W/System.err(16106): 	at okhttp3.internal.http.RetryAndFollowUpInterceptor.intercept(RetryAndFollowUpInterceptor.kt:72)
+12-01 08:35:58.481 W/System.err(16106): 	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+12-01 08:35:58.481 W/System.err(16106): 	at okhttp3.internal.connection.RealCall.getResponseWithInterceptorChain$okhttp(RealCall.kt:234)
+12-01 08:35:58.481 W/System.err(16106): 	at okhttp3.internal.connection.RealCall.execute(RealCall.kt:189)
+12-01 08:35:58.481 W/System.err(16106): 	at com.limelight.nvstream.http.NvHTTP.openHttpConnection(NvHTTP.java:433)
+12-01 08:35:58.481 W/System.err(16106): 	at com.limelight.nvstream.http.NvHTTP.openHttpConnectionToString(NvHTTP.java:460)
+12-01 08:35:58.481 W/System.err(16106): 	at com.limelight.nvstream.http.NvHTTP.openHttpConnectionToString(NvHTTP.java:455)
+12-01 08:35:58.481 W/System.err(16106): 	at com.limelight.nvstream.http.NvHTTP.getServerInfo(NvHTTP.java:318)
+12-01 08:35:58.481 W/System.err(16106): 	at com.limelight.nvstream.NvConnection.startApp(NvConnection.java:226)
+12-01 08:35:58.481 W/System.err(16106): 	at com.limelight.nvstream.NvConnection.-$$Nest$mstartApp(NvConnection.java:0)
+12-01 08:35:58.481 W/System.err(16106): 	at com.limelight.nvstream.NvConnection$1.run(NvConnection.java:394)
+12-01 08:35:58.481 W/System.err(16106): 	at java.lang.Thread.run(Thread.java:1572)
+12-01 08:35:58.496 E/com.limelight.LimeLog(16106): Steam Big Picture failed: 0
+12-01 08:36:24.691 I/com.limelight.LimeLog(16106): Timing out polled state for Stream-PC
+12-01 08:36:24.693 I/com.limelight.LimeLog(16106): NSD: Service discovery started
+12-01 08:36:24.699 I/com.limelight.LimeLog(16106): NSD: Machine appeared: DESKTOP-C63PMNP
+12-01 08:36:24.700 I/com.limelight.LimeLog(16106): NSD: Machine resolved: DESKTOP-C63PMNP
+12-01 08:36:24.700 I/com.limelight.LimeLog(16106): mDNS: DESKTOP-C63PMNP has 1 IPv4 addresses
+12-01 08:36:24.700 I/com.limelight.LimeLog(16106): mDNS: DESKTOP-C63PMNP has 4 IPv6 addresses
+12-01 08:36:24.701 I/com.limelight.LimeLog(16106): Found link-local address: fe80::96ad:9725:ca1e:2810%wlan0
+12-01 08:36:24.701 I/com.limelight.LimeLog(16106): Ignoring non-matching global address: 2408:8240:e18:c6c0::1001
+12-01 08:36:24.701 I/com.limelight.LimeLog(16106): Ignoring non-matching global address: 2408:8240:e19:4000:a42:27d5:c500:9bc4
+12-01 08:36:24.701 I/com.limelight.LimeLog(16106): Ignoring non-matching global address: 2408:8240:e19:4000:fc42:cea6:802e:6519
+12-01 08:36:24.701 I/com.limelight.LimeLog(16106): Ignoring non-global address: fe80::96ad:9725:ca1e:2810%wlan0
+12-01 08:36:31.719 W/com.limelight.LimeLog(16106): Stream-PC is offline (try 0)
+12-01 08:36:40.286 W/com.limelight.LimeLog(16106): Stream-PC is offline (try 1)
+12-01 08:36:42.250 I/com.limelight.LimeLog(16106): NSD: Service discovery stopped
+12-01 08:36:42.258 I/com.limelight.LimeLog(16106): Using Android O+ native mouse capture
+12-01 08:36:42.260 I/com.limelight.LimeLog(16106): Examining decoder capabilities of c2.xring.avc.decoder (round 1)
+12-01 08:36:42.260 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:36:42.260 I/com.limelight.LimeLog(16106): Decoder c2.xring.avc.decoder supports required profile
+12-01 08:36:42.260 I/com.limelight.LimeLog(16106): Selected AVC decoder: c2.xring.avc.decoder
+12-01 08:36:42.260 I/com.limelight.LimeLog(16106): Examining decoder capabilities of c2.xring.hevc.decoder (round 1)
+12-01 08:36:42.260 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:36:42.260 I/com.limelight.LimeLog(16106): Media performance class: 0
+12-01 08:36:42.260 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:36:42.260 I/com.limelight.LimeLog(16106): Allowing HEVC based on FEATURE_LowLatency support
+12-01 08:36:42.260 I/com.limelight.LimeLog(16106): Selected HEVC decoder: c2.xring.hevc.decoder
+12-01 08:36:42.260 I/com.limelight.LimeLog(16106): Examining decoder capabilities of c2.xring.av1.decoder (round 1)
+12-01 08:36:42.260 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:36:42.260 I/com.limelight.LimeLog(16106): Found AV1 decoder, but it's not whitelisted - c2.xring.av1.decoder
+12-01 08:36:42.260 I/com.limelight.LimeLog(16106): Forcing AV1 enabled despite non-whitelisted decoder
+12-01 08:36:42.260 I/com.limelight.LimeLog(16106): Selected AV1 decoder: c2.xring.av1.decoder
+12-01 08:36:42.261 I/com.limelight.LimeLog(16106): Decoder c2.xring.avc.decoder will use direct submit
+12-01 08:36:42.261 I/com.limelight.LimeLog(16106): Decoder c2.xring.avc.decoder wants 1 slices per frame
+12-01 08:36:42.261 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:36:42.261 I/com.limelight.LimeLog(16106): Enabling HEVC RFI based on low latency option support
+12-01 08:36:42.261 I/com.limelight.LimeLog(16106): Decoder c2.xring.hevc.decoder will use reference frame invalidation for HEVC
+12-01 08:36:42.261 I/com.limelight.LimeLog(16106): Decoder c2.xring.hevc.decoder wants 1 slices per frame
+12-01 08:36:42.261 I/com.limelight.LimeLog(16106): Low latency decoding mode supported (FEATURE_LowLatency)
+12-01 08:36:42.261 I/com.limelight.LimeLog(16106): Enabling AV1 RFI based on low latency option support
+12-01 08:36:42.261 I/com.limelight.LimeLog(16106): Decoder c2.xring.av1.decoder will use reference frame invalidation for AV1
+12-01 08:36:42.261 I/com.limelight.LimeLog(16106): Requesting 1 slices per frame
+12-01 08:36:42.261 I/com.limelight.LimeLog(16106): Enumerated 0 gamepads
+12-01 08:36:42.261 I/com.limelight.LimeLog(16106): Current display mode: 2272x3408x120.00001
+12-01 08:36:42.261 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x120.00001
+12-01 08:36:42.261 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x144.00002
+12-01 08:36:42.261 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x90.0
+12-01 08:36:42.261 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x60.000004
+12-01 08:36:42.261 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x50.0
+12-01 08:36:42.261 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x48.000004
+12-01 08:36:42.261 I/com.limelight.LimeLog(16106): Examining display mode: 2272x3408x30.000002
+12-01 08:36:42.261 I/com.limelight.LimeLog(16106): Best display mode: 2272x3408x144.00002
+12-01 08:36:42.261 I/com.limelight.LimeLog(16106): Using setFrameRate() instead of preferredDisplayModeId due to matching resolution
+12-01 08:36:42.261 I/com.limelight.LimeLog(16106): Display refresh rate: 120.00001
+12-01 08:36:42.263 I/com.limelight.LimeLog(16106): Enumerated 0 gamepads
+12-01 08:36:49.324 W/System.err(16106): java.net.SocketTimeoutException: Read timed out
+12-01 08:36:49.324 W/System.err(16106): 	at java.net.SocketInputStream.socketRead0(Native Method)
+12-01 08:36:49.324 W/System.err(16106): 	at java.net.SocketInputStream.socketRead(SocketInputStream.java:118)
+12-01 08:36:49.324 W/System.err(16106): 	at java.net.SocketInputStream.read(SocketInputStream.java:173)
+12-01 08:36:49.324 W/System.err(16106): 	at java.net.SocketInputStream.read(SocketInputStream.java:143)
+12-01 08:36:49.324 W/System.err(16106): 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.readFromSocket(ConscryptEngineSocket.java:1015)
+12-01 08:36:49.324 W/System.err(16106): 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.processDataFromSocket(ConscryptEngineSocket.java:979)
+12-01 08:36:49.324 W/System.err(16106): 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.-$$Nest$mprocessDataFromSocket(ConscryptEngineSocket.java:0)
+12-01 08:36:49.324 W/System.err(16106): 	at com.android.org.conscrypt.ConscryptEngineSocket.doHandshake(ConscryptEngineSocket.java:243)
+12-01 08:36:49.324 W/System.err(16106): 	at com.android.org.conscrypt.ConscryptEngineSocket.startHandshake(ConscryptEngineSocket.java:225)
+12-01 08:36:49.324 W/System.err(16106): 	at okhttp3.internal.connection.ConnectPlan.connectTls(ConnectPlan.kt:364)
+12-01 08:36:49.324 W/System.err(16106): 	at okhttp3.internal.connection.ConnectPlan.connectTlsEtc(ConnectPlan.kt:213)
+12-01 08:36:49.324 W/System.err(16106): 	at okhttp3.internal.connection.SequentialExchangeFinder.find(SequentialExchangeFinder.kt:38)
+12-01 08:36:49.324 W/System.err(16106): 	at okhttp3.internal.connection.RealCall.initExchange$okhttp(RealCall.kt:306)
+12-01 08:36:49.324 W/System.err(16106): 	at okhttp3.internal.connection.ConnectInterceptor.intercept(ConnectInterceptor.kt:32)
+12-01 08:36:49.324 W/System.err(16106): 	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+12-01 08:36:49.324 W/System.err(16106): 	at okhttp3.internal.cache.CacheInterceptor.intercept(CacheInterceptor.kt:98)
+12-01 08:36:49.324 W/System.err(16106): 	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+12-01 08:36:49.324 W/System.err(16106): 	at okhttp3.internal.http.BridgeInterceptor.intercept(BridgeInterceptor.kt:83)
+12-01 08:36:49.324 W/System.err(16106): 	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+12-01 08:36:49.324 W/System.err(16106): 	at okhttp3.internal.http.RetryAndFollowUpInterceptor.intercept(RetryAndFollowUpInterceptor.kt:72)
+12-01 08:36:49.324 W/System.err(16106): 	at okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:332)
+12-01 08:36:49.324 W/System.err(16106): 	at okhttp3.internal.connection.RealCall.getResponseWithInterceptorChain$okhttp(RealCall.kt:234)
+12-01 08:36:49.324 W/System.err(16106): 	at okhttp3.internal.connection.RealCall.execute(RealCall.kt:189)
+12-01 08:36:49.324 W/System.err(16106): 	at com.limelight.nvstream.http.NvHTTP.openHttpConnection(NvHTTP.java:433)
+12-01 08:36:49.324 W/System.err(16106): 	at com.limelight.nvstream.http.NvHTTP.openHttpConnectionToString(NvHTTP.java:460)
+12-01 08:36:49.325 W/System.err(16106): 	at com.limelight.nvstream.http.NvHTTP.openHttpConnectionToString(NvHTTP.java:455)
+12-01 08:36:49.325 W/System.err(16106): 	at com.limelight.nvstream.http.NvHTTP.getServerInfo(NvHTTP.java:318)
+12-01 08:36:49.325 W/System.err(16106): 	at com.limelight.nvstream.NvConnection.startApp(NvConnection.java:226)
+12-01 08:36:49.325 W/System.err(16106): 	at com.limelight.nvstream.NvConnection.-$$Nest$mstartApp(NvConnection.java:0)
+12-01 08:36:49.325 W/System.err(16106): 	at com.limelight.nvstream.NvConnection$1.run(NvConnection.java:394)
+12-01 08:36:49.325 W/System.err(16106): 	at java.lang.Thread.run(Thread.java:1572)
+12-01 08:36:49.353 E/com.limelight.LimeLog(16106): Steam Big Picture failed: 0
+12-01 08:38:23.209 I/com.limelight.LimeLog(16106): https://192.168.0.115:47984/cancel?uniqueid=0123456789ABCDEF&uuid=dc68afc0-e500-463e-8789-4021857c56f1 -> <?xml version="1.0" encoding="utf-8"?>
+12-01 08:38:23.209 I/com.limelight.LimeLog(16106): <root status_code="200"><cancel>1</cancel></root>
